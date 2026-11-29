@@ -60,7 +60,7 @@
 					"canBeScrapped": true,
 					"cost": 1,
 					"description": "<p><span class=\"fontstyle0\">Armor Upgrades apply to all the types of armor except for Vault-Tec Security armor.&nbsp; All Armor Upgrades are </span><span class=\"fontstyle2\">installed with the Repair skill</span><span class=\"fontstyle0\">.</span></p>",
-					"effect": "<p>Unarmed attacks inflict +1 @fos[DC] damage</p>",
+					"effect": "<p>Unarmed attacks inflict +1 @fos[CD] damage</p>",
 					"favorite": false,
 					"health": {
 						"value": 0
@@ -492,7 +492,7 @@
 					"canBeScrapped": true,
 					"cost": 1,
 					"description": "<p><span class=\"fontstyle0\">Armor Upgrades apply to all the types of armor except for Vault-Tec Security armor.&nbsp; All Armor Upgrades are </span><span class=\"fontstyle2\">installed with the Repair skill</span><span class=\"fontstyle0\">.</span></p>",
-					"effect": "<p>When you aim and make a ranged attack, +1 @fos[DC] to the attack's damage</p>",
+					"effect": "<p>When you aim and make a ranged attack, +1 @fos[CD] to the attack's damage</p>",
 					"favorite": false,
 					"health": {
 						"value": 0

@@ -331,7 +331,7 @@
 					"canBeScrapped": true,
 					"cost": 150,
 					"description": "<p>Installed with the <b>Repair</b> skill</p>",
-					"effect": "<p>While armor is powered, your unarmed attacks inflict +2 @fos[DC] damage and now inflict Energy damage</p>",
+					"effect": "<p>While armor is powered, your unarmed attacks inflict +2 @fos[CD] damage and now inflict Energy damage</p>",
 					"favorite": false,
 					"health": {
 						"value": 0
@@ -601,7 +601,7 @@
 					"canBeScrapped": true,
 					"cost": 100,
 					"description": "<p>Installed with the <b>Repair</b> skill</p>",
-					"effect": "<p>While armor is powered, your unarmed attacks inflict +2 @fos[DC] damage </p>",
+					"effect": "<p>While armor is powered, your unarmed attacks inflict +2 @fos[CD] damage </p>",
 					"favorite": false,
 					"health": {
 						"value": 0

@@ -1,24 +1,24 @@
 <header class="sheet-header">
-    <img
-		class="profile-img"
-		data-edit="img"
-		src="{{item.img}}"
-		title="{{item.name}}"
-	/>
+	{{!-- Type icon and name on one line, sized together to fit the window --}}
+	<div class="item-title">
+		<img
+			class="profile-img"
+			data-edit="img"
+			src="{{item.img}}"
+			title="{{item.name}}"
+		/>
+		<input
+			class="item-title-name"
+			name="name"
+			placeholder="Name"
+			type="text"
+			value="{{item.name}}"
+		/>
+		<div class="chaty align-right">
+			<i class="fas fa-comment"></i>
+		</div>
+	</div>
     <div class="header-fields">
-        <div class="flex">
-            <h1 class="charname">
-				<input
-					name="name"
-					placeholder="Name"
-					type="text"
-					value="{{item.name}}"
-				/>
-			</h1>
-            <div class="chaty align-right">
-				<i class="fas fa-comment"></i>
-			</div>
-        </div>
 		{{#if system.weight includeZero=true}}
 			<div class="grid-4-columns">
 				<div class="resource">

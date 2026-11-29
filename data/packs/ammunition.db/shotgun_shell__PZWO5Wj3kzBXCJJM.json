@@ -12,12 +12,12 @@
 			"max": 0
 		},
 		"cost": 3,
-		"description": "<p><span class=\"fontstyle0\">The standard shotgun shell found in the wastelands is a 12 gauge 2 3/4&rdquo; cartridge filled with #0 buckshot. Relatively easy to find, those living in the wastes often keep a shotgun handy for close encounters.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 6+3dc # Shotgun Shell]]</p>",
+		"description": "<p><span class=\"fontstyle0\">The standard shotgun shell found in the wastelands is a 12 gauge 2 3/4&rdquo; cartridge filled with #0 buckshot. Relatively easy to find, those living in the wastes often keep a shotgun handy for close encounters.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 6+3dc # Shotgun Shell]]{6+3 CD}</p>",
 		"effect": "",
 		"favorite": false,
 		"fusionCore": false,
 		"quantity": 1,
-		"quantityRoll": "6+3dc",
+		"quantityRoll": "6+3 CD",
 		"rarity": 1,
 		"shots": {
 			"current": 1,

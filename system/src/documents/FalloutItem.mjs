@@ -157,7 +157,7 @@ export default class FalloutItem extends Item {
 	}
 
 	async rollQuantity(mode) {
-		const formula = this.system.quantityRoll;
+		const formula = fallout.utils.diceFormula(this.system.quantityRoll);
 
 		const roll = new Roll(formula);
 		const quantityRoll = await roll.evaluate();

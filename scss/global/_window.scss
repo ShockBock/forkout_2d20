@@ -239,31 +239,31 @@
 	}
 
 	.content-link {
-		background: $f-vault-dark-blue;
+		background: $c-link-bg;
 		border: unset;
+		color: $c-link;
 
 		.fas {
-			color: $c-font-prim;
+			color: $c-link;
 		}
 	}
 
 	a.inline-roll.roll {
-		background: #4c93d2;
+		background: $c-link-bg;
 		padding: 1px 4px;
-		border: 1px solid #182537;
+		border: none;
 		border-radius: 2px;
 		white-space: nowrap;
 		word-break: break-all;
-		color: #fffab6;
+		color: $c-link;
 		font-weight: 500;
 
-
 		&:hover {
-			text-shadow: 0 0 10px #b5cfe9;
+			text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 		}
 
 		i {
-			color: #3a5884;
+			color: $c-link;
 		}
 	}
 }

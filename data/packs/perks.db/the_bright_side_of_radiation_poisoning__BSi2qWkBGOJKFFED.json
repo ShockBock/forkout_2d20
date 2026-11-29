@@ -7,7 +7,7 @@
 	"img": "systems/fallout/assets/icons/items/perk.webp",
 	"name": "The Bright Side of Radiation Poisoning",
 	"system": {
-		"description": "<p>When you consume irradiated food or drink, heal additional HP equal to the roll on the @fos[DC]</p>",
+		"description": "<p>When you consume irradiated food or drink, heal additional HP equal to the roll on the @fos[CD]</p>",
 		"favorite": false,
 		"rank": {
 			"max": 1,

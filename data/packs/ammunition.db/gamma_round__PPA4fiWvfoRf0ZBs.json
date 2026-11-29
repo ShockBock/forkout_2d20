@@ -12,12 +12,12 @@
 			"max": 0
 		},
 		"cost": 10,
-		"description": "<p><span class=\"fontstyle0\">A large, plastic-coated battery, capable of containing the charge needed to power a Gamma Gun.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 4+2dc # Gamma Round]]</p>",
+		"description": "<p><span class=\"fontstyle0\">A large, plastic-coated battery, capable of containing the charge needed to power a Gamma Gun.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 4+2dc # Gamma Round]]{4+2 CD}</p>",
 		"effect": "",
 		"favorite": false,
 		"fusionCore": false,
 		"quantity": 1,
-		"quantityRoll": "4+2dc",
+		"quantityRoll": "4+2 CD",
 		"rarity": 2,
 		"shots": {
 			"current": 1,

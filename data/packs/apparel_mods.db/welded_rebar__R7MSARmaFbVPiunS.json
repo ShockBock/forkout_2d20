@@ -13,7 +13,7 @@
 		"canBeScrapped": true,
 		"cost": 25,
 		"description": "",
-		"effect": "<p>Enemies who attack you with a melee or unarmed attack and suffer a complication suffer 2 @fos[DC] damage</p>",
+		"effect": "<p>Enemies who attack you with a melee or unarmed attack and suffer a complication suffer 2 @fos[CD] damage</p>",
 		"favorite": false,
 		"health": {
 			"value": 0

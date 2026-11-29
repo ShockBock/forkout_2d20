@@ -187,7 +187,7 @@
 			},
 			"damageEffect": "",
 			"damageRating": 0,
-			"effect": "<p>+1 @fos[DC] damage</p>\n<p>Gain Vicious</p>\n<p>&nbsp;</p>",
+			"effect": "<p>+1 @fos[CD] damage</p>\n<p>Gain Vicious</p>\n<p>&nbsp;</p>",
 			"fireRate": 0,
 			"info": "",
 			"range": 0,

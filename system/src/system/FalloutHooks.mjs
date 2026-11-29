@@ -1,3 +1,4 @@
+import { classicWindowsHook } from "../hooks/classicWindowsHook.mjs";
 import { conditionTrackerHook } from "../hooks/conditionTrackerHook.mjs";
 import { diceSoNiceReadyHook } from "../hooks/diceSoNiceReadyHook.mjs";
 import { getChatLogEntryContextHook } from "../hooks/getChatLogEntryContextHook.mjs";
@@ -16,6 +17,7 @@ export const FalloutHooks = {
 		fallout.debug("Attaching hooks");
 
 		const listeners = [
+			classicWindowsHook,
 			conditionTrackerHook,
 			diceSoNiceReadyHook,
 			getChatLogEntryContextHook,

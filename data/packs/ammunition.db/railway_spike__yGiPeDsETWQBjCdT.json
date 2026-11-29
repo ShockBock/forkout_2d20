@@ -12,12 +12,12 @@
 			"max": 0
 		},
 		"cost": 1,
-		"description": "<p><span class=\"fontstyle0\">Iron spikes designed for fastening railway tracks in place. Not as easy to find as you might think, given their mundane origins.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 6+3dc # Railway Spike]]</p>",
+		"description": "<p><span class=\"fontstyle0\">Iron spikes designed for fastening railway tracks in place. Not as easy to find as you might think, given their mundane origins.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 6+3dc # Railway Spike]]{6+3 CD}</p>",
 		"effect": "",
 		"favorite": false,
 		"fusionCore": false,
 		"quantity": 1,
-		"quantityRoll": "6+3dc",
+		"quantityRoll": "6+3 CD",
 		"rarity": 2,
 		"shots": {
 			"current": 1,

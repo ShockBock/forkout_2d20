@@ -1,0 +1,277 @@
+/* --------------------------------------------------------------------------
+   Classic windows: item sheets and the other system windows that still had
+   the original blue (not the classic actor sheets or the AP tracker).
+   Seamless metal plate, a soft 7 px bevel (lit from the top right), a rivet in each corner and an
+   embossed Vault-Tec logo at the bottom.
+   -------------------------------------------------------------------------- */
+
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) {
+	--cw-bevel: 7px;
+	--cw-rivet: 15px;
+	--cw-logo-w: 150px;
+	--cw-logo-h: calc(var(--cw-logo-w) * 209 / 512);
+	--cw-logo-gap: 10px;
+	--cw-blue: rgba(0, 0, 0, 0.35);
+	--cw-header: 30px;
+	--cw-gutter: 10px;
+	background: #34322a url("../assets/ui/window/background_seamless.webp") repeat;
+	background-size: 1024px 1024px;
+	border: none;
+	border-radius: 2px;
+	isolation: isolate;
+	box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* A plain black title strip across the top. While the contents scroll
+   ("cw-scrolls", set by hooks/classicWindowsHook.mjs) the window is widened by
+   the scroll bar's black gutter (content-box sizing plus padding on the
+   right), so the contents keep their width; otherwise there is no gutter. */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) {
+	box-sizing: content-box;
+	padding: 0;
+}
+.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) {
+	padding-right: var(--cw-gutter);
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-header {
+	background: #000;
+	border: none;
+	margin: 0;
+}
+.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-header,
+.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-content {
+	margin-right: calc(var(--cw-gutter) * -1);
+}
+
+/* Foundry's resize handle (the diagonal arrows) without its box, so the
+   bottom-right rivet shows through */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-resizable-handle {
+	background: none;
+	border: none;
+}
+
+/* Everything below the title strip is one scrolling surface: the plate, its
+   bevel (lit from the top right) and the rivets just inside it all move with
+   the contents, so a tall window shows the bottom of its bevel only when
+   scrolled down to it. The scroll bar runs down the black gutter at the
+   right edge, outside the plate. */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-content {
+	--cw-rivet-img: url("../assets/ui/window/rivet.webp");
+	--cw-lit: rgba(255, 255, 255, 0.15);
+	--cw-shade: rgba(0, 0, 0, 0.65);
+	--cw-b: var(--cw-bevel);
+	background:
+		/* rivets */
+		var(--cw-rivet-img) left var(--cw-b) top var(--cw-b) / var(--cw-rivet) var(--cw-rivet) no-repeat local,
+		var(--cw-rivet-img) right var(--cw-b) top var(--cw-b) / var(--cw-rivet) var(--cw-rivet) no-repeat local,
+		var(--cw-rivet-img) left var(--cw-b) bottom var(--cw-b) / var(--cw-rivet) var(--cw-rivet) no-repeat local,
+		var(--cw-rivet-img) right var(--cw-b) bottom var(--cw-b) / var(--cw-rivet) var(--cw-rivet) no-repeat local,
+		/* bevel edges: a fine line, then a soft band */
+		linear-gradient(rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.21)) top / 100% 1px no-repeat local,
+		linear-gradient(rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.21)) right / 1px 100% no-repeat local,
+		linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)) bottom / 100% 1px no-repeat local,
+		linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)) left / 1px 100% no-repeat local,
+		linear-gradient(to bottom, var(--cw-lit), transparent) top / 100% var(--cw-b) no-repeat local,
+		linear-gradient(to left, var(--cw-lit), transparent) right / var(--cw-b) 100% no-repeat local,
+		linear-gradient(to top, var(--cw-shade), transparent) bottom / 100% var(--cw-b) no-repeat local,
+		linear-gradient(to right, var(--cw-shade), transparent) left / var(--cw-b) 100% no-repeat local,
+		/* plate */
+		#34322a url("../assets/ui/window/background_seamless.webp") 0 0 / 1024px 1024px repeat local;
+	margin: 0;
+	padding: calc(var(--cw-bevel) + 8px);
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-scrollbar, #782e22) #000;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form {
+	background: none;
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+	min-height: 100%;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form > .sheet-body {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Embossed logo: a grey map of the rendered logo (vault_tec_emboss_map.webp,
+   made from vault_tec_embossed.webp). Mid grey, most of the face, leaves the
+   plate as it is; a thin highlight lightens it a little; the edges shade it
+   strongly. It ends the window's contents, so it follows them down and is
+   scrolled to when the window is too short for both. */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form::after {
+	content: "";
+	display: block;
+	flex: none;
+	align-self: center;
+	width: var(--cw-logo-w);
+	height: var(--cw-logo-h);
+	margin: var(--cw-logo-gap) auto;
+	pointer-events: none;
+	background: url("../assets/ui/window/vault_tec_emboss_map.webp") center / contain no-repeat;
+	mix-blend-mode: hard-light;
+}
+
+/* Description editors fill the height the tab has free */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> .editor) {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor {
+	flex: 1 0 auto;
+	height: auto;
+	min-height: 150px;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor > :is(.editor-content, .editor-container) {
+	flex: 1 0 auto;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor .editor-content {
+	height: auto;
+	min-height: 150px;
+}
+
+/* Editor toolbar wraps rather than running off the edge */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu {
+	flex-wrap: wrap;
+	height: auto;
+}
+
+/* Editor toolbar in white (its drop-down lists keep their own colours) */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown),
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown) > :is(i, span) {
+	color: #fff;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu button.active {
+	background: rgba(255, 255, 255, 0.2);
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu .pm-dropdown ul {
+	color: initial;
+}
+
+/* The original blue on controls inside these windows */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :is(select, select option) {
+	background-color: var(--cw-blue);
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label:not(.active, .disable) {
+	background-color: var(--cw-blue);
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) select option {
+	background-color: #2a2822;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .color-prim-contra {
+	color: #2a2822;
+}
+
+/* White text instead of the original yellow (active tabs and toggles keep
+   their own colours) */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :where(
+	.window-content, input[type=text], input[type=number], textarea, select, select option,
+	label, h1, h2, h3, h4, h5, .resource-label, .field-label, .color-prim, .content-link,
+	.content-link .fas, .items-list, .item, .box, .tab-switch, .condition-meters,
+	.power-armor-parts, .chem-doses
+):not(.active) {
+	color: #fff;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :is(input[type=text], input[type=number]) {
+	border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .color-secondary {
+	color: rgba(255, 255, 255, 0.6);
+}
+/* Damage type toggles: off white, on green, disabled red (on black) */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label {
+	color: #fff;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.active {
+	color: greenyellow;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.disable {
+	color: indianred;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label label {
+	color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Item sheets: type icon and name on one line (Gothic 821, sized by the
+   sheet to fit the window, the icon as tall as the text), the name edited in
+   place; tabs share the width evenly; the four values centred.
+   -------------------------------------------------------------------------- */
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	overflow: visible;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title {
+	--item-title-size: 40px;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	column-gap: 8px;
+	margin: 0 0 6px;
+	padding: 0 0 4px;
+	border-bottom: 1px solid rgb(181, 179, 164);
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .profile-img {
+	position: absolute;
+	left: 0;
+	top: calc(50% - 2px);
+	transform: translateY(-50%);
+	flex: none;
+	width: var(--item-title-size);
+	height: var(--item-title-size);
+	margin: 0;
+	object-fit: contain;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name {
+	flex: none;
+	min-width: 0;
+	max-width: 100%;
+	text-align: center;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: #fff;
+	font-family: "Forkout Gothic", "Oswald", sans-serif;
+	font-size: var(--item-title-size);
+	line-height: 1.1;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name:is(:hover, :focus) {
+	outline: none;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .chaty {
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: auto;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .header-fields {
+	width: 100%;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns {
+	justify-items: center;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns .resource-label {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs {
+	display: flex;
+}
+.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs > .item {
+	flex: 1 1 auto;
+	text-align: center;
+	white-space: nowrap;
+}

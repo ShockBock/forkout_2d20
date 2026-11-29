@@ -489,8 +489,33 @@ export default class FalloutItemSheet
 	/* -------------------------------------------- */
 
 	/** @override */
+	/** Fallout 2 interface click (as on the character sheets) for the tabs. */
+	static TAB_SOUND = "systems/fallout/assets/sounds/classic/butin4.ogg";
+
+	/** Largest and smallest name size (px); the type icon matches it. */
+	static NAME_FONT = { max: 44, min: 16 };
+
 	activateListeners(html) {
 		super.activateListeners(html);
+
+		html.find(".sheet-tabs .item").on("click", () => {
+			foundry.audio.AudioHelper.play(
+				{ src: this.constructor.TAB_SOUND, volume: 0.8, loop: false, channel: "interface" },
+				false
+			);
+		});
+
+		// The name fits the window, now and as it is typed or resized
+		const title = html[0]?.querySelector?.(".item-title") ?? html.find(".item-title")[0];
+		if (title) {
+			const fit = () => this._fitTitle(title);
+			fit();
+			document.fonts?.ready.then(fit);
+			title.querySelector(".item-title-name")?.addEventListener("input", fit);
+			this._titleObserver?.disconnect();
+			this._titleObserver = new ResizeObserver(fit);
+			this._titleObserver.observe(title);
+		}
 
 		html.find("[data-action='delete-choice']").click(
 			async event => this._deleteChoiceItem(event)
@@ -1416,6 +1441,43 @@ export default class FalloutItemSheet
 			default:
 				super._onSubmit(event);
 		}
+	}
+
+	/**
+	 * Size the name (and the type icon with it) to fit the window. The name is
+	 * centred on the window with the icon at the left edge and the chat button
+	 * at the right, so the name may use the middle, clear of the larger of the
+	 * two on both sides; the name box is as wide as its text.
+	 */
+	_fitTitle(title) {
+		const input = title.querySelector(".item-title-name");
+		if (!input) {
+			return;
+		}
+		const { max, min } = this.constructor.NAME_FONT;
+		const gap = parseFloat(getComputedStyle(title).columnGap) || 0;
+		const chat = title.querySelector(".chaty")?.offsetWidth ?? 0;
+		const text = input.value || input.placeholder || "";
+		const ctx = (this._measure ??= document.createElement("canvas").getContext("2d"));
+		ctx.font = `${max}px ${getComputedStyle(input).fontFamily}`;
+		const width = Math.max(ctx.measureText(text).width, max);
+		const avail = title.clientWidth - (2 * gap) - 4;
+		if (!(avail > 0)) {
+			return;
+		}
+		// the icon is as wide as the text is tall: kept clear on both sides
+		let size = Math.floor(avail / ((width / max) + 2));
+		size = Math.min(size, Math.floor((avail - (2 * chat)) / (width / max)));
+		size = Math.max(min, Math.min(max, size));
+		title.style.setProperty("--item-title-size", `${size}px`);
+		input.style.width = `${Math.ceil((width * size) / max) + 4}px`;
+	}
+
+	/** @override */
+	async close(options) {
+		this._titleObserver?.disconnect();
+		this._titleObserver = null;
+		return super.close(options);
 	}
 
 	async _rollQuantity(event) {

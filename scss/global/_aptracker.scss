@@ -15,16 +15,13 @@
 		background-repeat: no-repeat;
 
 		&.gm {
-			@include element-color($c-action-points-gm, 2);
 			margin-left: 0px;
 		}
 
 		&.maxAP-box {
-			@include element-color($c-action-points-max, 3);
 		}
 
 		&.party {
-			@include element-color($c-action-points-party, 3);
 			margin-right: 0px;
 		}
 

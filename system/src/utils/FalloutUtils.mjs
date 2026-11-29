@@ -161,6 +161,14 @@ export default class FalloutUtils {
 		}
 	}
 
+	/**
+	 * A roll formula as Foundry reads it: combat dice may be written as the
+	 * rules do ("14+7 CD", "2DC") and become the system's dice ("14+7dc").
+	 */
+	static diceFormula(formula) {
+		return String(formula ?? "").replace(/(\d+)\s*(?:CD|DC)\b/gi, "$1dc");
+	}
+
 	static getLocalizedSkillAttribute(skill) {
 		return game.i18n.localize(
 			`FALLOUT.AbilityAbbr.${skill.system.defaultAttribute}`

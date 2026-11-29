@@ -12,12 +12,12 @@
 			"max": 0
 		},
 		"cost": 3,
-		"description": "<p><span class=\"fontstyle0\">The powerful .44 Magnum round was originally developed for revolvers. Its excellent stopping power makes it well suited for any inhabitant of the wasteland needing a round capable of stopping monsters, human or otherwise. All this is limited mainly by the scarcity of these rounds.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 4+2dc # .44 Magnum Round]]</p>",
+		"description": "<p><span class=\"fontstyle0\">The powerful .44 Magnum round was originally developed for revolvers. Its excellent stopping power makes it well suited for any inhabitant of the wasteland needing a round capable of stopping monsters, human or otherwise. All this is limited mainly by the scarcity of these rounds.</span></p>\n<p><strong>Quantity Found:</strong> [[/r 4+2dc # .44 Magnum Round]]{4+2 CD}</p>",
 		"effect": "",
 		"favorite": false,
 		"fusionCore": false,
 		"quantity": 1,
-		"quantityRoll": "4+2dc",
+		"quantityRoll": "4+2 CD",
 		"rarity": 3,
 		"shots": {
 			"current": 1,

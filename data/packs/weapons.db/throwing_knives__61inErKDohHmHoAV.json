@@ -209,7 +209,7 @@
 		"naturalWeapon": false,
 		"originalAmmoPerShot": 0,
 		"quantity": 1,
-		"quantityRoll": "4+2dc",
+		"quantityRoll": "4+2 CD",
 		"range": "close",
 		"rarity": 1,
 		"skill": "",

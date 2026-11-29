@@ -187,7 +187,7 @@
 			},
 			"damageEffect": "",
 			"damageRating": 0,
-			"effect": "<p>+2 @fos[DC] on Sneak Attacks</p>",
+			"effect": "<p>+2 @fos[CD] on Sneak Attacks</p>",
 			"fireRate": 0,
 			"info": "",
 			"range": 0,

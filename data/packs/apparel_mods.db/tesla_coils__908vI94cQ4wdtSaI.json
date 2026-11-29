@@ -13,7 +13,7 @@
 		"canBeScrapped": true,
 		"cost": 100,
 		"description": "<p>Installed with the <b>Science</b> skill</p>",
-		"effect": "<p>While armor is powered, whenever an enemy makes a melee attack against you, they suffer 4 @fos[DC] Energy damage</p>",
+		"effect": "<p>While armor is powered, whenever an enemy makes a melee attack against you, they suffer 4 @fos[CD] Energy damage</p>",
 		"favorite": false,
 		"health": {
 			"value": 0
