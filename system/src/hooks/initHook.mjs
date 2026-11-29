@@ -4,6 +4,7 @@ import * as apps from "../apps/_module.mjs";
 import * as documents from "../documents/_module.mjs";
 import * as sheets from "../sheets/_module.mjs";
 
+import { ActorDataModels, ItemDataModels } from "../data/FalloutDataModels.mjs";
 import { Dialog2d20 } from "../roller/Dialog2d20.mjs";
 import { DialogD6 } from "../roller/DialogD6.mjs";
 import { DieFalloutDamage } from "../roller/DieFalloutDamage.mjs";
@@ -144,6 +145,10 @@ function registerDiceSettings() {
 function registerDocumentClasses() {
 	CONFIG.Actor.documentClass = documents.FalloutActor;
 	CONFIG.Item.documentClass = documents.FalloutItem;
+
+	// each type's fields and defaults (data/FalloutDataModels.mjs)
+	Object.assign(CONFIG.Actor.dataModels, ActorDataModels);
+	Object.assign(CONFIG.Item.dataModels, ItemDataModels);
 }
 
 function registerDocumentSheets() {

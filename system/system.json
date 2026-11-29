@@ -33,6 +33,121 @@
 		"styles/classic-ui.css",
 		"styles/classic-windows.css"
 	],
+	"documentTypes": {
+		"Actor": {
+			"character": {
+				"htmlFields": [
+					"biography"
+				]
+			},
+			"creature": {
+				"htmlFields": [
+					"biography"
+				]
+			},
+			"npc": {
+				"htmlFields": [
+					"biography"
+				]
+			},
+			"robot": {
+				"htmlFields": [
+					"biography"
+				]
+			},
+			"scavenging_location": {},
+			"settlement": {},
+			"vehicle": {}
+		},
+		"Item": {
+			"addiction": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"ammo": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"apparel": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"apparel_mod": {
+				"htmlFields": [
+					"description",
+					"effect"
+				]
+			},
+			"books_and_magz": {
+				"htmlFields": [
+					"description",
+					"effect"
+				]
+			},
+			"consumable": {
+				"htmlFields": [
+					"description",
+					"effect"
+				]
+			},
+			"disease": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"miscellany": {
+				"htmlFields": [
+					"description",
+					"effect"
+				]
+			},
+			"object_or_structure": {},
+			"perk": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"robot_armor": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"robot_mod": {
+				"htmlFields": [
+					"description",
+					"effect"
+				]
+			},
+			"skill": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"special_ability": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"trait": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"weapon": {
+				"htmlFields": [
+					"description"
+				]
+			},
+			"weapon_mod": {
+				"htmlFields": [
+					"modEffects.effect"
+				]
+			}
+		}
+	},
 	"packs": [
 		{
 			"name": "addictions",
