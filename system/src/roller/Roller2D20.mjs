@@ -135,6 +135,7 @@ export class Roller2D20 {
 
 	static async rerollD20({
 		complicationTreshold = 20,
+		item = null,
 		critTreshold = 1,
 		dicesRolled = [],
 		rerollIndexes = [],
@@ -156,7 +157,9 @@ export class Roller2D20 {
 		this.showDiceSoNice(_roll);
 
 		await Roller2D20.parseD20Roll({
+			actor: item?.actor ?? null,
 			rollname: `${rollname} re-roll`,
+			item,
 			roll: _roll,
 			successTreshold: successTreshold,
 			critTreshold: critTreshold,
@@ -182,8 +185,11 @@ export class Roller2D20 {
 		let successesNum = Roller2D20.getNumOfSuccesses(dicesRolled);
 		let complicationsNum = Roller2D20.getNumOfComplications(dicesRolled);
 
+		const weaponUuid = item?.type === "weapon" ? item.uuid : null;
+
 		let rollData = {
 			actor: actor,
+			canRollDamage: !!weaponUuid,
 			complications: complicationsNum,
 			hitLocation: hitLocation,
 			hitLocationResult: hitLocationResult,
@@ -206,6 +212,7 @@ export class Roller2D20 {
 		falloutRoll.rerollIndexes = rerollIndexes;
 		falloutRoll.rollname = rollname;
 		falloutRoll.successTreshold = successTreshold;
+		falloutRoll.weaponUuid = weaponUuid;
 
 		let chatData = {
 			content: html,

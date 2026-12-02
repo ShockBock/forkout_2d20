@@ -88,10 +88,15 @@ export default class FalloutChat {
 				let falloutRoll = message.flags.falloutroll;
 
 				if (falloutRoll.diceFace === "d20") {
+					const item = falloutRoll.weaponUuid
+						? await fromUuid(falloutRoll.weaponUuid)
+						: null;
+
 					fallout.Roller2D20.rerollD20({
 						complicationTreshold: falloutRoll.complicationTreshold,
 						critTreshold: falloutRoll.critTreshold,
 						dicesRolled: falloutRoll.dicesRolled,
+						item,
 						rerollIndexes: rerollIndex,
 						rollname: falloutRoll.rollname,
 						successTreshold: falloutRoll.successTreshold,
@@ -115,6 +120,24 @@ export default class FalloutChat {
 					ui.notifications.notify("No dice face recognised");
 				}
 
+			});
+		});
+
+		html.querySelectorAll(".damage-button").forEach(element => {
+			const uuid = message.flags.falloutroll?.weaponUuid;
+			const weapon = uuid ? fromUuidSync(uuid) : null;
+			if (!weapon?.isOwner) {
+				element.remove();
+				return;
+			}
+			element.addEventListener("click", async () => {
+				const item = await fromUuid(uuid);
+				if (!item) {
+					return ui.notifications.warn(
+						game.i18n.localize("FALLOUT.ERRORS.WeaponNotFound")
+					);
+				}
+				item.rollWeaponDamage();
 			});
 		});
 

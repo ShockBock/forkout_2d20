@@ -73,5 +73,8 @@
 		{{/if}}
 
 		<button class="reroll-button">{{localize "FALLOUT.TEMPLATES.Re_roll"}}</button>
+		{{#if canRollDamage}}
+			<button class="damage-button">{{localize "FALLOUT.TEMPLATES.Roll_Damage"}}</button>
+		{{/if}}
 	</div>
 </div>

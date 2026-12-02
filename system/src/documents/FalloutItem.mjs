@@ -156,6 +156,25 @@ export default class FalloutItem extends Item {
 		}
 	}
 
+	/**
+	 * Open the damage dialog for this weapon, as the sheet's damage button does.
+	 */
+	async rollWeaponDamage() {
+		if (this.isWeaponBroken) {
+			return ui.notifications.warn(
+				game.i18n.localize("FALLOUT.ERRORS.ThisWeaponIsBroken")
+			);
+		}
+
+		const actor = this.actor;
+		fallout.DialogD6.createDialog({
+			rollName: this.name,
+			diceNum: this.currentWeaponDamage,
+			actor: actor ? (actor.token?.uuid ?? actor.uuid) : undefined,
+			weapon: this,
+		});
+	}
+
 	async rollQuantity(mode) {
 		const formula = fallout.utils.diceFormula(this.system.quantityRoll);
 

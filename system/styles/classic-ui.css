@@ -392,12 +392,45 @@
 	background-position: center;
 	font-size: 32px;
 }
-/* d20 reports: Re-roll centred under the report */
-.fallout-chat-message .content > .reroll-button {
+/* Roll reports: Re-roll and Roll Damage fill the chat width, Michroma,
+   centred; Roll Damage tinted red. */
+.fallout-chat-message .content > .reroll-button,
+.fallout-chat-message .content > .damage-button,
+.fallout-chat-message .content > .chat-buttons > button {
 	display: block;
-	width: auto;
-	margin: 4px auto 0;
-	padding: 0 16px;
+	width: 100%;
+	margin: 4px 0 0;
+	padding: 0 8px;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-weight: normal;
+	text-align: center;
+	justify-content: center;
+}
+/* Damage reports: Re-roll and Add stacked */
+.fallout-chat-message .content > .chat-buttons {
+	display: flex;
+	flex-direction: column;
+}
+.fallout-chat-message .content > .chat-buttons > button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+/* Re-roll / Add icon: the Vault Boy d6 face instead of the font glyph */
+.fallout-chat-message .content > .chat-buttons .fo-pip-boy {
+	display: inline-block;
+	width: 1.4em;
+	height: 1.4em;
+	background: url("../assets/chat/d6.webp") center / contain no-repeat;
+}
+.fallout-chat-message .content > .chat-buttons .fo-pip-boy::before { content: none; }
+.fallout-chat-message .content > .damage-button {
+	background: rgba(170, 20, 20, 0.22);
+	border-color: rgba(150, 20, 20, 0.65);
+}
+.fallout-chat-message .content > .damage-button:hover {
+	background: rgba(190, 25, 25, 0.36);
+	box-shadow: 0 0 5px rgba(200, 30, 30, 0.7);
 }
 
 /* --------------------------------------------------------------------------

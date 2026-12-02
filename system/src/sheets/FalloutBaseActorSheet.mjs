@@ -663,34 +663,7 @@ export default class FalloutBaseActorSheet
 	async _onWeaponDamageRoll(event) {
 		const li = $(event.currentTarget).parents(".item");
 		const item = this.actor.items.get(li.data("item-id"));
-
-		const numOfDice = item.currentWeaponDamage;
-
-		if (item.isWeaponBroken) {
-			return ui.notifications.warn(
-				game.i18n.localize("FALLOUT.ERRORS.ThisWeaponIsBroken")
-			);
-		}
-
-		let rollName = item.name;
-
-		let actorUUID;
-		let _token = this.actor.token;
-		if (_token) {
-			actorUUID = this.actor.token.uuid;
-		}
-		else {
-			actorUUID = this.actor.uuid;
-		}
-
-		// console.warn(fromUuidSync(actorUUID).actor)
-
-		fallout.DialogD6.createDialog({
-			rollName: rollName,
-			diceNum: numOfDice,
-			actor: actorUUID,
-			weapon: item,
-		});
+		return item?.rollWeaponDamage();
 	}
 
 	async _onWeaponRoll(event) {
