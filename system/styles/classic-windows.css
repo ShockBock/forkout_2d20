@@ -113,21 +113,35 @@
 	mix-blend-mode: hard-light;
 }
 
-/* Description editors fill the height the tab has free */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> .editor) {
+/* Description editors fill the height the tab has free: the tab is a
+   column, and the last block in it, when it holds the editor, grows down
+   through its wrappers (.description-field, .resource-row) to the editor. */
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> :last-child .editor),
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> .editor:last-child) {
 	flex: 1 0 auto;
 	display: flex;
 	flex-direction: column;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor {
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor),
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) :is(.description-field, .resource-row):has(.editor) {
 	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	height: auto;
+}
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) .editor,
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor:last-child {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
 	height: auto;
 	min-height: 150px;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor > :is(.editor-content, .editor-container) {
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) > :is(.editor-content, .editor-container) {
 	flex: 1 0 auto;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor .editor-content {
+.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) .editor-content {
 	height: auto;
 	min-height: 150px;
 }
