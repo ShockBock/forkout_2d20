@@ -98,6 +98,9 @@ All copyright assets included in the system are used with the explicit consent o
 - Robot Modules List quick view
 - Conditions
 - Action Points trackers for Overseer and the Party
+- Combat sounds from Fallout 2, on every scene: one sound when combat starts, one each time a combatant's turn ends, another when the last turn of a round ends, and one when a started combat is deleted.
+	* Each client plays them itself on Foundry's Interface channel, so every player's own Interface volume (in the Playlists sidebar) still applies. Nothing is broadcast.
+	* The GM sets the overall level under Game Settings > Forkout 2d20 > Sound > Interface volume (default 80%; 0% turns them off). Moving the slider plays the turn sound once at the new level, for the GM who moved it.
 - Location Die "`1dh`" (Thanks to @e4g13 for making images for the location die. Check out his cool fallout maps on http://www.patreon.com/e4g13)
 - A way to write fallout symbols in the journal entries:
 	* `@fos[DC]` or `@fos[CD]` for DC (Pip-Boy) die symbol

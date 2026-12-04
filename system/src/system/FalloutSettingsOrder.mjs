@@ -11,6 +11,7 @@ export const SETTINGS_ORDER = [
 
 /** Entries put last, in this order, under their own section headings. */
 export const SETTINGS_SECTIONS = [
+	{ title: "Sound", keys: ["combatSoundVolume"] },
 	{ title: "Float Speech", keys: ["floatSpeechFontSize", "floatSpeechHeight", "floatSpeechDuration"] },
 ];
 const SECTION_KEYS = SETTINGS_SECTIONS.flatMap(s => s.keys);

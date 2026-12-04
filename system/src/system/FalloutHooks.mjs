@@ -11,6 +11,7 @@ import { renderChatMessageHTMLHook } from "../hooks/renderChatMessageHTMLHook.mj
 import { renderGamePauseHook } from "../hooks/renderGamePauseHook.mjs";
 import { settlementActorUpdateHooks } from "../hooks/settlementActorUpdateHooks.mjs";
 import { setupHook } from "../hooks/setupHook.mjs";
+import { registerCombatSoundHooks } from "./FalloutCombatSounds.mjs";
 
 export const FalloutHooks = {
 	attach: () => {
@@ -35,5 +36,7 @@ export const FalloutHooks = {
 		for (const listener of listeners) {
 			listener.attach();
 		}
+
+		registerCombatSoundHooks();
 	},
 };

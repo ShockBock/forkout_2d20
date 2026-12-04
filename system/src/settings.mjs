@@ -1,5 +1,6 @@
 import { FalloutModuleArtConfig } from "./apps/FalloutModuleArtConfig.mjs";
 import { registerClockSettings } from "./system/FalloutClock.mjs";
+import { registerCombatSoundSettings } from "./system/FalloutCombatSounds.mjs";
 
 export default function registerSettings() {
 	// -------------------
@@ -171,6 +172,8 @@ export default function registerSettings() {
 		default: true,
 		type: Boolean,
 	});
+
+	registerCombatSoundSettings();
 
 	// Float speech: in-character chat over a token's head (FalloutChatBubbles)
 	game.settings.register(SYSTEM_ID, "floatSpeechFontSize", {
