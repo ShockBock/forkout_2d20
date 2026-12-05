@@ -157,6 +157,134 @@ export default class FalloutItem extends Item {
 	}
 
 	/**
+	 * Open the attack dialog for this weapon, as the sheet's weapon button does.
+	 */
+	async rollWeaponAttack() {
+		const actor = this.actor;
+		if (!actor) {
+			return;
+		}
+
+		if (this.isWeaponBroken) {
+			return ui.notifications.warn(
+				game.i18n.localize("FALLOUT.ERRORS.ThisWeaponIsBroken")
+			);
+		}
+
+		let attribute;
+		let rollName = this.name;
+		let skill;
+
+		if (this.isOwnedByCreature) {
+			const creatureAttribute = this.system.creatureAttribute ?? "";
+			const creatureSkill = this.system.creatureSkill ?? "";
+
+			if (creatureSkill === "" || creatureAttribute === "") {
+				return ui.notifications.warn(
+					game.i18n.localize("FALLOUT.ERRORS.WeaponHasMissingCreatureConfiguration")
+				);
+			}
+
+			attribute = actor.system[creatureAttribute];
+
+			skill = actor.system[creatureSkill];
+			skill.tag = true;
+		}
+		else {
+			const skillName = this.system.weaponType === "custom"
+				? this.system.skill ?? ""
+				: CONFIG.FALLOUT.WEAPON_SKILLS[this.system.weaponType];
+
+			const customAttribute = this.system.weaponType === "custom"
+				? this.system.attribute ?? ""
+				: false;
+
+			if (skillName === "") {
+				return ui.notifications.error(
+					game.i18n.localize("FALLOUT.ERRORS.UnableToDetermineWeaponSkill")
+				);
+			}
+
+			const skillItem = actor.items.find(i => i.name === skillName);
+
+			if (skillItem) {
+				skill = skillItem.system;
+			}
+			else {
+				skill = { value: 0, tag: false, defaultAttribute: "str"};
+			}
+
+			const attributeOverride = CONFIG.FALLOUT.WEAPON_ATTRIBUTE_OVERRIDE[
+				this.system.weaponType
+			];
+
+			if (customAttribute) {
+				attribute = actor.system.attributes[customAttribute];
+			}
+			else if (attributeOverride) {
+				attribute = actor.system.attributes[attributeOverride];
+			}
+			else {
+				attribute = actor.system.attributes[skill.defaultAttribute];
+			}
+
+			if (!attribute) {
+				return ui.notifications.error(
+					game.i18n.localize("FALLOUT.ERRORS.UnableToDetermineWeaponAttribute")
+				);
+			}
+		}
+
+		// REDUCE AMMO
+		const autoCalculateAmmo = game.settings.get(
+			"fallout", "automaticAmmunitionCalculation"
+		);
+
+		const actorCanUseAmmo =
+			["character", "robot"].includes(actor.type);
+
+		const ammoPopulated = this.system.ammo !== "";
+
+		if (autoCalculateAmmo && actorCanUseAmmo && ammoPopulated) {
+			const [ammo, shotsAvailable] = actor._getAvailableAmmoType(
+				this.system.ammo
+			);
+
+			if (!ammo) {
+				ui.notifications.warn(`Ammo ${this.system.ammo} not found`);
+				return;
+			}
+
+			if (shotsAvailable < this.system.ammoPerShot) {
+				ui.notifications.warn(`Not enough ${this.system.ammo} ammo`);
+				return;
+			}
+		}
+		else if (this.system.consumedOnUse && this.system.quantity < 1) {
+			ui.notifications.warn(`You don't have any ${this.name}'s left`);
+			return;
+		}
+
+		// Check for unreliable weapon quality
+		let complication = parseInt(actor.system.complication);
+		if (this.system.damage.weaponQuality.unreliable.value) {
+			complication -= 1;
+		}
+
+		fallout.Dialog2d20.createDialog({
+			rollName: rollName,
+			diceNum: 2,
+			attribute: attribute.value,
+			skill: skill.value,
+			tag: skill.tag,
+			complication: complication,
+			rollLocation: true,
+			actor: actor,
+			item: this,
+		});
+	}
+
+	/**
 	 * Open the damage dialog for this weapon, as the sheet's damage button does.
 	 */
 	async rollWeaponDamage() {

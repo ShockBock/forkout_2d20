@@ -12,6 +12,7 @@ export const readyHook = {
 			}
 
 			fallout.APTrackerV2.initialise();
+			fallout.ControlPanel.initialise();
 			fallout.utils.showNewReleaseNotes();
 		});
 	},

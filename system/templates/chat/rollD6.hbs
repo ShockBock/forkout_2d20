@@ -20,9 +20,13 @@
 			</strong>
 			{{{listDamageEffects weapon.system.damage.damageEffect}}}
 		</p>
-		<div class="dices-result" style="display: flex; flex-wrap: wrap;">
-			{{#each results as |dice|}}
-				<span class="dice-icon d6 face-{{dice.face}}{{#if reroll}} reroll{{/if}}{{#ifCond effect '==' 1}} effect{{/ifCond}}" data-index="{{@index}}">&nbsp;</span>
+		<div class="dices-result cd-rows" style="--cd-cols: {{diceRows.cols}};">
+			{{#each diceRows.rows as |row|}}
+				<div class="cd-row">
+					{{#each row as |dice|}}
+						<span class="dice-icon d6 face-{{dice.face}}{{#if dice.reroll}} reroll{{/if}}{{#ifCond dice.effect '==' 1}} effect{{/ifCond}}" data-index="{{dice.index}}">&nbsp;</span>
+					{{/each}}
+				</div>
 			{{/each}}
 		</div>
 		<div class="chat-buttons">

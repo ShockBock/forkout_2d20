@@ -1,4 +1,5 @@
 import { SYSTEM_ID } from "../config.mjs";
+import ControlPanel from "./ControlPanel.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -172,8 +173,9 @@ export default class APTrackerV2
 	static async initialise() {
 		fallout.debug("Initialising APTrackerV2");
 
+		// the AP counters are on the control panel now: this app keeps the
+		// AP logic and sockets but is never shown
 		if (this.instance) {
-			this.renderApTracker();
 			this.registerSocketEvents();
 		}
 
@@ -204,9 +206,7 @@ export default class APTrackerV2
 
 
 	static renderApTracker() {
-		if (APTrackerV2.#instance) {
-			APTrackerV2.#instance.render(true);
-		}
+		ControlPanel.refresh();
 	}
 
 

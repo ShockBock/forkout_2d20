@@ -115,6 +115,16 @@ export class RollerPanel {
 		});
 	}
 
+	/** Roll a counter's dials to a value set elsewhere. */
+	setValue(field, value) {
+		this.step(field, value - this.value(field));
+	}
+
+	/** Build the dials without the key and wheel handlers (for other panels). */
+	buildDials() {
+		this.#buildDials();
+	}
+
 	/* ------------------------------ dials ------------------------------ */
 
 	/** The digits a dial shows: one cell per value it can stand on. */

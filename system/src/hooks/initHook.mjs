@@ -13,6 +13,7 @@ import { FalloutHooks } from "../system/FalloutHooks.mjs";
 import { FalloutModuleArt } from "../utils/FalloutModuleArt.mjs";
 import { Roller2D20 } from "../roller/Roller2D20.mjs";
 import APTrackerV2 from "../apps/APTrackerV2.mjs";
+import ControlPanel from "../apps/ControlPanel.mjs";
 import FalloutChat from "../system/FalloutChat.mjs";
 import FalloutChatBubbles from "../canvas/FalloutChatBubbles.mjs";
 import FalloutCompendiums from "../documents/FalloutCompendiums.mjs";
@@ -47,6 +48,7 @@ export async function initHook() {
 	// accessible in global contexts.
 	globalThis.fallout = {
 		APTrackerV2,
+		ControlPanel,
 		Dialog2d20,
 		DialogD6,
 		FalloutLoading,

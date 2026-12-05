@@ -169,6 +169,25 @@ export class Roller2D20 {
 		});
 	}
 
+	/**
+	 * Split CD results into rows of at most six, as even as possible (7: 4+3,
+	 * 13: 5+4+4). Each die keeps its index for re-rolls; cols is the longest row.
+	 */
+	static diceRows(dice, perRow = 6) {
+		const rows = Math.max(1, Math.ceil(dice.length / perRow));
+		const base = Math.floor(dice.length / rows);
+		const extra = dice.length % rows;
+		const out = [];
+		const indexed = dice.map((die, index) => ({ ...die, index }));
+		let start = 0;
+		for (let r = 0; r < rows; r++) {
+			const n = base + (r < extra ? 1 : 0);
+			out.push(indexed.slice(start, start + n));
+			start += n;
+		}
+		return { cols: base + (extra ? 1 : 0), rows: out };
+	}
+
 	static async sendToChat({
 		actor = null,
 		complicationTreshold = 20,
@@ -406,6 +425,7 @@ export class Roller2D20 {
 
 		let rollData = {
 			damage,
+			diceRows: Roller2D20.diceRows(dicesRolled),
 			effects,
 			results: dicesRolled,
 			rollname,

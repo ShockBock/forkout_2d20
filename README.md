@@ -97,7 +97,14 @@ All copyright assets included in the system are used with the explicit consent o
 - Power Armor Health Monitor
 - Robot Modules List quick view
 - Conditions
-- Action Points trackers for Overseer and the Party
+- A control panel along the bottom of the screen, in place of Foundry's macro bar and the old AP windows:
+	* The green screen lists the favorite weapons of the token you control (or your own character's): click a weapon to make an attack roll, or its CD number to roll damage. The arrow keys beside it page through them, four at a time.
+	* The red key switches the token's Pip-Boy light on and off: a 60° beam, bright to the end of Close range and dim to the end of Medium. The zone width is the Foundout module's "Range zone width (hexes)" (a hex on a Foundout scene is 32 pixels; on other scenes one grid space); without Foundout a zone is 3 grid spaces. The light's color and opacity are under Game Settings > Forkout 2d20 > Control Panel. Opacity is Foundry's Color Intensity: how strongly the light tints what it falls on (default 100%); it doesn't change what any token can see. Lights already on follow a change of color, opacity or zone width. Switching off gives the token back its own light color, beam and intensity.
+	* Ten macro keys show the current page of Foundry's macro bar. They work like Foundry's slots: click to run, right-click to edit, remove or delete, drag to move, drop a macro or document onto a key. The PAGE counter and its keys (or the mouse wheel over the counter) change page, 1 to 5; the number keys still run the macros as before.
+	* PLAYER AP and OVERSEER AP counters with up and down keys. Only the GM changes Overseer AP. The gear on the PLAYER AP tape switches the counter to the party's maximum AP and back; it shows for the GM, and for players when "Players Can Setup Max AP" is on. Players see REDACTED instead of Overseer AP unless "Show Overseer AP To Players" is on.
+	* The panel scales with Foundry's interface scale, and shrinks to fit when the window is narrow.
+	* Hover over its top right corner for a resize handle: drag it to resize the panel, keeping its shape, with the bottom left corner staying put. Double-click the handle for the normal size. Each user's size is kept on their own computer.
+	* When the chat input moves out beside the sidebar (the sidebar open on any tab but Chat) and would cover the panel, the panel slides left to make room, and slides back when the chat input returns to the sidebar.
 - Combat sounds from Fallout 2, on every scene: one sound when combat starts, one each time a combatant's turn ends, another when the last turn of a round ends, and one when a started combat is deleted.
 	* Each client plays them itself on Foundry's Interface channel, so every player's own Interface volume (in the Playlists sidebar) still applies. Nothing is broadcast.
 	* The GM sets the overall level under Game Settings > Forkout 2d20 > Sound > Interface volume (default 80%; 0% turns them off). Moving the slider plays the turn sound once at the new level, for the GM who moved it.
