@@ -19,6 +19,7 @@ import FalloutChatBubbles from "../canvas/FalloutChatBubbles.mjs";
 import FalloutCompendiums from "../documents/FalloutCompendiums.mjs";
 import FalloutConditionTracker from "../system/FalloutConditionTracker.mjs";
 import * as FalloutClock from "../system/FalloutClock.mjs";
+import * as FalloutDaylight from "../system/FalloutDaylight.mjs";
 import { addSettingsSections, orderSystemSettings } from "../system/FalloutSettingsOrder.mjs";
 import FalloutLoading from "../apps/FalloutLoading.mjs";
 import FalloutMacros from "../system/FalloutMacros.mjs";
@@ -57,6 +58,7 @@ export async function initHook() {
 		chat: FalloutChat,
 		clock: FalloutClock,
 		compendiums: FalloutCompendiums,
+		daylight: FalloutDaylight,
 		conditionTracker: new FalloutConditionTracker(),
 		debug: Logger.debug,
 		error: Logger.error,
@@ -69,6 +71,7 @@ export async function initHook() {
 
 	registerSettings();
 	FalloutClock.initClock();
+	FalloutDaylight.initDaylight();
 	orderSystemSettings();
 	Hooks.on("renderSettingsConfig", addSettingsSections);
 	Hooks.once("setup", applyFloatSpeechSettings);

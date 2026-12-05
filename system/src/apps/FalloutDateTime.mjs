@@ -6,6 +6,7 @@ import {
 	monthNames,
 	timeOf,
 } from "../system/FalloutClock.mjs";
+import { isInterior, setInterior } from "../system/FalloutDaylight.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -25,6 +26,9 @@ function rateHint(r) {
 }
 
 const pad = n => String(n).padStart(2, "0");
+
+const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+const interiorHint = scene => `${scene?.name ?? ""}: no global illumination, even by day.`;
 
 /**
  * The game's date and time, and the clock speed (GM only). Opened from
@@ -58,11 +62,16 @@ export default class FalloutDateTime extends ApplicationV2 {
 		this._settingHooks = ["createSetting", "updateSetting"].map(
 			hook => [hook, Hooks.on(hook, setting => this.#showSetting(setting))]
 		);
+		// the interior toggle follows the viewed scene and changes made elsewhere
+		this._sceneHooks = [
+			["updateScene", Hooks.on("updateScene", scene => this.#showInterior(scene))],
+			["canvasReady", Hooks.on("canvasReady", () => this.#showInterior(canvas.scene))],
+		];
 	}
 
 	_onClose(options) {
 		Hooks.off("updateWorldTime", this._timeHook);
-		for (const [hook, id] of this._settingHooks) {
+		for (const [hook, id] of [...this._settingHooks, ...this._sceneHooks]) {
 			Hooks.off(hook, id);
 		}
 		super._onClose(options);
@@ -80,6 +89,16 @@ export default class FalloutDateTime extends ApplicationV2 {
 		if (box) {
 			box.checked = game.settings.get(SYSTEM_ID, key);
 		}
+	}
+
+	#showInterior(scene) {
+		const group = this.element?.querySelector(".fallout-interior");
+		if (!group || (scene !== canvas.scene)) {
+			return;
+		}
+		group.hidden = !scene;
+		group.querySelector("[name=interior]").checked = isInterior(scene);
+		group.querySelector(".hint").textContent = interiorHint(scene);
 	}
 
 	async _renderHTML() {
@@ -131,6 +150,13 @@ export default class FalloutDateTime extends ApplicationV2 {
 					<div class="form-fields"><input type="checkbox" id="fallout-dt-paused" name="clockPaused" ${timePaused ? "checked" : ""}></div>
 				</div>
 				<p class="hint">Runs while unpaused; stops in combat or when paused here.</p>
+			</fieldset>
+			<fieldset class="fallout-interior" ${canvas?.scene ? "" : "hidden"}>
+				<div class="form-group">
+					<label for="fallout-dt-interior">Interior/Underground</label>
+					<div class="form-fields"><input type="checkbox" id="fallout-dt-interior" name="interior" ${isInterior(canvas?.scene) ? "checked" : ""}></div>
+					<p class="hint">${esc(interiorHint(canvas?.scene))}</p>
+				</div>
 			</fieldset>
 			<fieldset class="fallout-weather">
 				<div class="form-group">
@@ -195,6 +221,10 @@ export default class FalloutDateTime extends ApplicationV2 {
 			if (value !== game.settings.get(SYSTEM_ID, key)) {
 				await game.settings.set(SYSTEM_ID, key, value);
 			}
+		}
+
+		if (event?.target?.name === "interior") {
+			await setInterior(canvas.scene, formData.object.interior);
 		}
 
 		if (weather && (weather !== game.settings.get(SYSTEM_ID, "weather"))) {

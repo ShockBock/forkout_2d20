@@ -105,6 +105,10 @@ All copyright assets included in the system are used with the explicit consent o
 	* The panel scales with Foundry's interface scale, and shrinks to fit when the window is narrow.
 	* Hover over its top right corner for a resize handle: drag it to resize the panel, keeping its shape, with the bottom left corner staying put. Double-click the handle for the normal size. Each user's size is kept on their own computer.
 	* When the chat input moves out beside the sidebar (the sidebar open on any tab but Chat) and would cover the panel, the panel slides left to make room, and slides back when the chat input returns to the sidebar.
+- Daylight follows the game clock: every scene's Global Illumination (Foundry's scene lighting setting) is on from 06:00 to 19:30 and off at night, so at night characters see only as far as their sight range and the lights around them.
+	* Tick **Interior/Underground** for a scene that gets no daylight: its Global Illumination stays off, day or night. The checkbox is for the scene you're viewing, in the Date and Time window (the "Date and Time" macro, or Game Settings > Forkout 2d20 > Set Date and Time) and under Pause In-game Time in Game Settings > Forkout 2d20.
+	* Only the GM's game sets it: when day turns to night or back, when a scene is made or its Interior/Underground box changes, and when the world loads. A Global Illumination change made by hand in a scene's configuration lasts until the next of those.
+	* This includes Foundout map scenes, which otherwise keep Global Illumination always on.
 - Combat sounds from Fallout 2, on every scene: one sound when combat starts, one each time a combatant's turn ends, another when the last turn of a round ends, and one when a started combat is deleted.
 	* Each client plays them itself on Foundry's Interface channel, so every player's own Interface volume (in the Playlists sidebar) still applies. Nothing is broadcast.
 	* The GM sets the overall level under Game Settings > Forkout 2d20 > Sound > Interface volume (default 80%; 0% turns them off). Moving the slider plays the turn sound once at the new level, for the GM who moved it.
