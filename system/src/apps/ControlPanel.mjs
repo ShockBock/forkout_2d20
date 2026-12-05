@@ -216,9 +216,16 @@ export default class ControlPanel {
 	}
 
 
+	/** For the GM, an NPC or creature lists every attack, as on its ABILITIES tab. */
+	get showsAttacks() {
+		return game.user.isGM && ["npc", "creature"].includes(this.actor?.type);
+	}
+
+
 	get favoriteWeapons() {
 		const items = this.actor?.items ?? [];
-		return items.filter(i => i.type === "weapon" && i.system.favorite);
+		const all = this.showsAttacks;
+		return items.filter(i => i.type === "weapon" && (all || i.system.favorite));
 	}
 
 
@@ -515,7 +522,8 @@ export default class ControlPanel {
 			</a>
 		</li>`).join("");
 
-		message.textContent = !actor ? loc("NoActor") : (weapons.length ? "" : loc("NoWeapons"));
+		message.textContent = !actor ? loc("NoActor") : (weapons.length ? ""
+			: loc(this.showsAttacks ? "NoAttacks" : "NoWeapons"));
 		el.querySelector(".cp-weapon-up").classList.toggle("disabled", this.weaponPage <= 0);
 		el.querySelector(".cp-weapon-down").classList.toggle("disabled", this.weaponPage >= pages - 1);
 	}
