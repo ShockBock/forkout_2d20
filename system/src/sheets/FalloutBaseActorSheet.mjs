@@ -3,27 +3,59 @@ import {
 	prepareActiveEffectCategories,
 } from "../effects.mjs";
 
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+const { FormDataExtended, Tabs } = foundry.applications.ux;
+
 /**
- * Extend the basic ActorSheet with some very simple modifications
- * @extends {ActorSheet}
+ * Base of the actor sheets, on Foundry's ActorSheetV2.
+ *
+ * Subclasses keep the shape they had as old-style (V1) sheets:
+ * - a `template` getter naming one Handlebars template;
+ * - getData() building its context, and activateListeners(html) with html a
+ *   jQuery of the window;
+ * - _onSubmit(event) / _updateObject(event, formData) with the flat form data
+ *   (dotted keys), from _getSubmitData();
+ * - this._tabs[0], Foundry's Tabs helper over ".sheet-tabs" / ".sheet-body"
+ *   (the active tab is kept across re-renders);
+ * - SHEET_CLASSES, the classes the template's root gets as {{cssClass}}.
  */
 export default class FalloutBaseActorSheet
-	extends foundry.appv1.sheets.ActorSheet {
+	extends HandlebarsApplicationMixin(ActorSheetV2) {
 
-	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "sheet", "actor"],
-			width: 865,
-			height: 955,
-			tabs: [
-				{
-					navSelector: ".sheet-tabs",
-					contentSelector: ".sheet-body",
-					initial: this.initialTab,
-				},
-			],
-		});
+	static DEFAULT_OPTIONS = {
+		classes: ["fallout", "sheet", "actor"],
+		position: { width: 865, height: 955 },
+		window: { resizable: true },
+		form: {
+			handler: FalloutBaseActorSheet.#onSubmitForm,
+			submitOnChange: true,
+			closeOnSubmit: false,
+		},
+	};
+
+	/** Classes of the template's root element ({{cssClass}}). */
+	static SHEET_CLASSES = ["fallout", "sheet", "actor"];
+
+	/** Elements whose scroll position is kept across re-renders. */
+	static SCROLL_SELECTORS = [".window-content", ".sheet-body > .tab"];
+
+	get sheetClasses() {
+		return this.constructor.SHEET_CLASSES;
+	}
+
+	/**
+	 * The window gets the sheet's own classes, not every parent class's (V2
+	 * would merge them, and e.g. .fallout.sheet.actor sets a minimum width).
+	 */
+	_initializeApplicationOptions(options) {
+		options = super._initializeApplicationOptions(options);
+		const inherited = new Set(FalloutBaseActorSheet.SHEET_CLASSES);
+		options.classes = [
+			...options.classes.filter(c => !inherited.has(c)),
+			...this.constructor.SHEET_CLASSES,
+		];
+		return options;
 	}
 
 	get initialTab() {
@@ -38,9 +70,16 @@ export default class FalloutBaseActorSheet
 		return [];
 	}
 
-	/** @override */
 	get template() {
 		return `systems/fallout/templates/actor/${this.actor.type}-sheet.hbs`;
+	}
+
+	_configureRenderParts(options) {
+		return { main: { template: this.template } };
+	}
+
+	async _prepareContext(options) {
+		return this.getData(options);
 	}
 
 	/** @inheritdoc */
@@ -63,6 +102,8 @@ export default class FalloutBaseActorSheet
 
 		const context = {
 			actor: actorData,
+			document: this.actor,
+			cssClass: [...this.sheetClasses, this.isEditable ? "editable" : "locked"].join(" "),
 			editable: this.isEditable,
 			effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
 			FALLOUT: CONFIG.FALLOUT,
@@ -207,15 +248,80 @@ export default class FalloutBaseActorSheet
 
 	/* -------------------------------------------- */
 
-	/** @override */
-	activateListeners(html) {
-		super.activateListeners(html);
+	/** Remember the scroll positions before the contents are replaced. */
+	async _preRender(context, options) {
+		await super._preRender(context, options);
+		this._scrollMemory = {};
+		for (const selector of this.constructor.SCROLL_SELECTORS) {
+			this.element?.querySelectorAll(selector).forEach((el, i) => {
+				this._scrollMemory[`${selector}|${el.dataset.tab ?? i}`] = el.scrollTop;
+			});
+		}
+	}
 
+	async _onRender(context, options) {
+		await super._onRender(context, options);
+
+		this._tabs = [new Tabs({
+			navSelector: ".sheet-tabs",
+			contentSelector: ".sheet-body",
+			initial: this._activeTab ?? this.initialTab,
+			callback: (event, tabs, active) => {
+				this._activeTab = active;
+			},
+		})];
+		this._tabs[0].bind(this.element);
+
+		for (const selector of this.constructor.SCROLL_SELECTORS) {
+			this.element.querySelectorAll(selector).forEach((el, i) => {
+				const top = this._scrollMemory?.[`${selector}|${el.dataset.tab ?? i}`];
+				if (top) {
+					el.scrollTop = top;
+				}
+			});
+		}
+
+		this.activateListeners($(this.element));
+	}
+
+	/* -------------------------------------------- */
+	/*  Form submission, as the old sheets had it   */
+	/* -------------------------------------------- */
+
+	static async #onSubmitForm(event, form, formData) {
+		return this._onSubmit(event);
+	}
+
+	async _onSubmit(event) {
+		if (!this.isEditable) {
+			return;
+		}
+		return this._updateObject(event, this._getSubmitData());
+	}
+
+	/** The form's data, flat (dotted keys), without fields Active Effects set. */
+	_getSubmitData(updateData = {}) {
+		// a plain spread: mergeObject would expand the dotted keys
+		const data = { ...new FormDataExtended(this.form).object, ...updateData };
+		for (const key of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
+			delete data[key];
+		}
+		return data;
+	}
+
+	async _updateObject(event, formData) {
+		return this.actor.update(formData);
+	}
+
+	/* -------------------------------------------- */
+
+	activateListeners(html) {
 		// SWITCH TABS
 		html.find(".tab-switch").click(evt => {
 			evt.preventDefault();
 			const el = evt.currentTarget;
 			const tab = el.dataset.tab;
+			this._activeTab = tab;
 			this._tabs[0].activate(tab);
 		});
 
@@ -422,7 +528,7 @@ export default class FalloutBaseActorSheet
 
 
 		// ! DON'T LET NUMBER FIELDS EMPTY
-		const numInputs = document.querySelectorAll("input[type=number]");
+		const numInputs = html[0].querySelectorAll("input[type=number]");
 		numInputs.forEach(function(input) {
 			input.addEventListener("change", function(e) {
 				if (e.target.value === "") {

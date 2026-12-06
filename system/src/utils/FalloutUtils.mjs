@@ -312,7 +312,7 @@ export default class FalloutUtils {
 	// they login
 	static async showNewReleaseNotes() {
 		if (game.user.isGM) {
-			const savedVersion = game.settings.get("fallout", "systemVersion");
+			const savedVersion = game.settings.get(SYSTEM_ID, "systemVersion");
 			const systemVersion = game.system.version;
 
 			if (systemVersion !== savedVersion) {
@@ -321,7 +321,7 @@ export default class FalloutUtils {
 				);
 
 				game.settings.set(
-					"fallout", "systemVersion",
+					SYSTEM_ID, "systemVersion",
 					systemVersion
 				);
 			}

@@ -1,6 +1,7 @@
 import { SYSTEM_ID } from "../config.mjs";
+import FalloutApplication from "./FalloutApplication.mjs";
 
-export default class FalloutPartySleep extends Application {
+export default class FalloutPartySleep extends FalloutApplication {
 
 	constructor(object, options={}) {
 		super(object, options);
@@ -9,25 +10,19 @@ export default class FalloutPartySleep extends Application {
 		this.safeLocation = false;
 	}
 
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			id: "party-sleep",
-			classes: ["fallout", "party-sleep"],
-			template: "systems/fallout/templates/apps/party-sleep.hbs",
-			width: 300,
-			height: "auto",
-			// width: "auto",
-			submitOnChange: false,
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		id: "party-sleep",
+		classes: ["party-sleep"],
+		position: { width: 300 },
+	};
+
+	static TEMPLATE = "systems/fallout/templates/apps/party-sleep.hbs";
 
 	get title() {
 		return `${game.i18n.localize("FALLOUT.APP.PartySleep.title")}`;
 	}
 
 	activateListeners(html) {
-		super.activateListeners(html);
-
 		html.find("#lengthOfSleep").on("input", event => {
 			event.preventDefault();
 			this.lengthOfSleep = parseInt(event.target.value);

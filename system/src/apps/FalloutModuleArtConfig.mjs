@@ -1,6 +1,7 @@
 import { FalloutModuleArt } from "../utils/FalloutModuleArt.mjs";
+import FalloutApplication from "./FalloutApplication.mjs";
 
-export class FalloutModuleArtConfig extends FormApplication {
+export class FalloutModuleArtConfig extends FalloutApplication {
 
 	/** @inheritdoc */
 	constructor(object={}, options={}) {
@@ -14,16 +15,14 @@ export class FalloutModuleArtConfig extends FormApplication {
 
 	/* -------------------------------------------- */
 
-	/** @inheritdoc */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			title: game.i18n.localize("FALLOUT.APP.ModuleArtConfig.title"),
-			template: "systems/fallout/templates/apps/module-art-config.hbs",
-			popOut: true,
-			width: 600,
-			height: "auto",
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		window: { title: "FALLOUT.APP.ModuleArtConfig.title" },
+		position: { width: 600 },
+		form: { closeOnSubmit: true },
+	};
+
+	static TEMPLATE = "systems/fallout/templates/apps/module-art-config.hbs";
 
 	/* -------------------------------------------- */
 
@@ -60,6 +59,6 @@ export class FalloutModuleArtConfig extends FormApplication {
 			SYSTEM_ID, "moduleArtConfiguration",
 			foundry.utils.expandObject(formData)
 		);
-		return SettingsConfig.reloadConfirm({world: true});
+		return foundry.applications.settings.SettingsConfig.reloadConfirm({world: true});
 	}
 }

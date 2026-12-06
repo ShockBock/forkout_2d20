@@ -1,22 +1,19 @@
-export default class ScavengingTableSettings extends FormApplication {
+import FalloutApplication from "./FalloutApplication.mjs";
+
+export default class ScavengingTableSettings extends FalloutApplication {
 	constructor(object, options) {
 		super(object, options);
 
 		this.selectedTables = game.settings.get(SYSTEM_ID, "scavengingCategoryTables") ?? {};
 	}
 
-	/** @inheritdoc */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			title: game.i18n.localize("FALLOUT.Form.ScavengingSettings.title"),
-			template: "systems/fallout/templates/apps/scavenging-settings.hbs",
-			width: 450,
-			height: "auto",
-			resizable: false,
-			closeOnSubmit: false,
-			submitOnChange: true,
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		window: { title: "FALLOUT.Form.ScavengingSettings.title" },
+		position: { width: 450 },
+	};
+
+	static TEMPLATE = "systems/fallout/templates/apps/scavenging-settings.hbs";
 
 	get selectedCompendium() {
 		return game.settings.get(SYSTEM_ID, "scavengingCompendium") ?? "";
@@ -51,10 +48,6 @@ export default class ScavengingTableSettings extends FormApplication {
 		});
 	}
 
-	activateListeners(html) {
-		super.activateListeners(html);
-	}
-
 	async getData() {
 		const data = await super.getData();
 
@@ -86,7 +79,7 @@ export default class ScavengingTableSettings extends FormApplication {
 	}
 
 	async _onChangeInput(event) {
-		const currentTarget = event.currentTarget;
+		const currentTarget = event.target;
 		const name = currentTarget.name;
 		const value = currentTarget.value;
 

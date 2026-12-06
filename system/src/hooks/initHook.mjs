@@ -12,15 +12,15 @@ import { DieFalloutLocation } from "../roller/DieFalloutLocation.mjs";
 import { FalloutHooks } from "../system/FalloutHooks.mjs";
 import { FalloutModuleArt } from "../utils/FalloutModuleArt.mjs";
 import { Roller2D20 } from "../roller/Roller2D20.mjs";
-import APTrackerV2 from "../apps/APTrackerV2.mjs";
 import ControlPanel from "../apps/ControlPanel.mjs";
 import FalloutChat from "../system/FalloutChat.mjs";
 import FalloutChatBubbles from "../canvas/FalloutChatBubbles.mjs";
 import FalloutCompendiums from "../documents/FalloutCompendiums.mjs";
 import FalloutConditionTracker from "../system/FalloutConditionTracker.mjs";
 import * as FalloutClock from "../system/FalloutClock.mjs";
+import PartyAP from "../system/PartyAP.mjs";
 import * as FalloutDaylight from "../system/FalloutDaylight.mjs";
-import { addSettingsSections, orderSystemSettings } from "../system/FalloutSettingsOrder.mjs";
+import { orderSystemSettings } from "../system/FalloutSettingsOrder.mjs";
 import FalloutLoading from "../apps/FalloutLoading.mjs";
 import FalloutMacros from "../system/FalloutMacros.mjs";
 import FalloutUtils from "../utils/FalloutUtils.mjs";
@@ -28,7 +28,7 @@ import Logger from "../utils/Logger.mjs";
 
 import preloadHandlebarsTemplates from "../templates.mjs";
 import registerHandlebarsHelpers from "../handlebars.mjs";
-import registerSettings, { applyFloatSpeechSettings } from "../settings.mjs";
+import registerSettings from "../settings.mjs";
 import registerTextEditorEnrichers from "../enrichers.mjs";
 
 export async function initHook() {
@@ -48,11 +48,13 @@ export async function initHook() {
 	// Add utility classes to the global game object so that they're more easily
 	// accessible in global contexts.
 	globalThis.fallout = {
-		APTrackerV2,
+		// the old AP tracker window's name, for world macros that still use it
+		APTrackerV2: PartyAP,
 		ControlPanel,
 		Dialog2d20,
 		DialogD6,
 		FalloutLoading,
+		PartyAP,
 		Roller2D20,
 		apps,
 		chat: FalloutChat,
@@ -70,11 +72,7 @@ export async function initHook() {
 	};
 
 	registerSettings();
-	FalloutClock.initClock();
-	FalloutDaylight.initDaylight();
 	orderSystemSettings();
-	Hooks.on("renderSettingsConfig", addSettingsSections);
-	Hooks.once("setup", applyFloatSpeechSettings);
 
 	const useVariableInitiative = game.settings.get(SYSTEM_ID, "useVariableInitiative");
 	CONFIG.Combat.initiative = {
@@ -162,59 +160,39 @@ function registerDocumentSheets() {
 	documentCollections.Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
 	documentCollections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutCreatureSheet, {
-		label: "Fallout Creature Sheet (original)",
-		types: ["creature"],
-	});
-
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutClassicCreatureSheet, {
-		label: "Fallout Creature Sheet (classic green screen)",
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutClassicCreatureSheet, {
+		label: "Fallout Creature Sheet",
 		makeDefault: true,
 		types: ["creature"],
 	});
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutNpcSheet, {
-		label: "Fallout NPC Sheet (original)",
-		types: ["npc"],
-	});
-
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutClassicNpcSheet, {
-		label: "Fallout NPC Sheet (classic green screen)",
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutClassicNpcSheet, {
+		label: "Fallout NPC Sheet",
 		makeDefault: true,
 		types: ["npc"],
 	});
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutPcSheet, {
-		label: "Fallout Character Sheet (original)",
-		types: ["character", "robot"],
-	});
-
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutClassicPcSheet, {
-		label: "Fallout Character Sheet (classic green screen)",
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutClassicPcSheet, {
+		label: "Fallout Character Sheet",
 		makeDefault: true,
 		types: ["character", "robot"],
 	});
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutScavengingLocationSheet, {
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutScavengingLocationSheet, {
 		makeDefault: true,
 		types: ["scavenging_location"],
 	});
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutSettlementSheet, {
-		label: "Fallout Settlement Sheet (original)",
-		types: ["settlement"],
-	});
-
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutClassicSettlementSheet, {
-		label: "Fallout Settlement Sheet (classic green screen)",
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutClassicSettlementSheet, {
+		label: "Fallout Settlement Sheet",
 		makeDefault: true,
 		types: ["settlement"],
 	});
 
-	documentCollections.Actors.registerSheet("fallout", sheets.FalloutVehicleSheet, {
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutVehicleSheet, {
 		makeDefault: true,
 		types: ["vehicle"],
 	});
 
-	documentCollections.Items.registerSheet("fallout", sheets.FalloutItemSheet, { makeDefault: true });
+	documentCollections.Items.registerSheet(SYSTEM_ID, sheets.FalloutItemSheet, { makeDefault: true });
 }

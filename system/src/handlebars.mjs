@@ -8,6 +8,33 @@ export default function registerHandlebarsHelpers() {
 			: effect.icon;
 	});
 
+	/**
+	 * A rich text field for the newer (V2) sheets, in place of Foundry's
+	 * {{editor}}: the enriched text with an edit button (Foundry's
+	 * <prose-mirror> element), or the text alone when not editable.
+	 * Usage: {{falloutEditor enrichedHTML target="system.description" editable=editable}}
+	 */
+	Handlebars.registerHelper("falloutEditor", function(content, options) {
+		const { target, editable = false } = options.hash;
+		const enriched = content ?? "";
+		if (!editable) {
+			return new Handlebars.SafeString(
+				`<div class="editor"><div class="editor-content">${enriched}</div></div>`
+			);
+		}
+		const root = options.data.root;
+		const doc = root.document ?? root.item ?? root.actor;
+		const editor = customElements.get("prose-mirror").create({
+			name: target,
+			value: foundry.utils.getProperty(doc ?? {}, target) ?? "",
+			enriched,
+			toggled: true,
+			documentUUID: doc?.uuid,
+		});
+		editor.classList.add("editor");
+		return new Handlebars.SafeString(editor.outerHTML);
+	});
+
 	Handlebars.registerHelper("concat", function() {
 		let outStr = "";
 		for (let arg in arguments) {

@@ -1,5 +1,6 @@
 import { FalloutModuleArtConfig } from "./apps/FalloutModuleArtConfig.mjs";
 import { registerClockSettings } from "./system/FalloutClock.mjs";
+import { registerDaylightSettings } from "./system/FalloutDaylight.mjs";
 import { registerCombatSoundSettings } from "./system/FalloutCombatSounds.mjs";
 import ControlPanel from "./apps/ControlPanel.mjs";
 
@@ -41,6 +42,7 @@ export default function registerSettings() {
 	// -----------------
 	//
 	registerClockSettings();
+	registerDaylightSettings();
 	game.settings.register(SYSTEM_ID, "weather", {
 		name: "Weather",
 		scope: "world",

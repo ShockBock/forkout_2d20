@@ -9,8 +9,8 @@
  * (or once a real second when that is sooner). It stands still during a
  * started combat, whose rounds move it on.
  *
- * Moved here from the Foundout module (fo2-maps), which keeps only its day and
- * night darkness, following this time.
+ * Moved here from the Foundout module (fo2-maps). Day and night (global light
+ * and darkness) follow it in FalloutDaylight.
  */
 
 /** Where the clock starts in a new world (worldTime 0 is the year 0). */

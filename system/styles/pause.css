@@ -1,0 +1,33 @@
+/* Forkout 2d20: Pause screen. (Was part of classic-ui.css.) */
+
+/* --------------------------------------------------------------------------
+   Pause: the classic video, centred on the screen, no bar
+   -------------------------------------------------------------------------- */
+
+#pause.classic-pause {
+	top: 50%;
+	left: 50%;
+	width: auto;
+	height: auto;
+	margin: 0;
+	background: none;
+	transform: translate(-50%, -50%);
+	animation: none;
+}
+#pause.classic-pause video {
+	display: block;
+	width: 480px;
+	height: 270px;
+	border: none;
+	box-shadow: none;
+	background: none;
+}
+/* The caption stays for screen readers only */
+#pause.classic-pause figcaption {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

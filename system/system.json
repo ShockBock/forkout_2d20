@@ -2,7 +2,7 @@
 	"id": "fallout",
 	"title": "Forkout 2d20",
 	"description": "Forkout 2d20: a classic Fallout 1/2 styled fork of the unofficial Fallout 2d20 system by Muttley, for the Fallout RPG from Modiphius Entertainment Ltd.",
-	"version": "12.10.0",
+	"version": "12.11.0",
 	"compatibility": {
 		"minimum": "14",
 		"verified": "14"
@@ -28,9 +28,15 @@
 		"fallout.mjs"
 	],
 	"styles": [
-		"css/fallout.css",
+		"styles/fallout.css",
+		"styles/fonts.css",
 		"styles/classic-sheet.css",
-		"styles/classic-ui.css",
+		"styles/roll-dialogs.css",
+		"styles/chat.css",
+		"styles/pause.css",
+		"styles/float-speech.css",
+		"styles/settings.css",
+		"styles/control-panel.css",
 		"styles/classic-windows.css"
 	],
 	"documentTypes": {
@@ -350,39 +356,9 @@
 	],
 	"languages": [
 		{
-			"lang": "de",
-			"name": "Deutsch",
-			"path": "i18n/de.json",
-			"flags": {}
-		},
-		{
 			"lang": "en",
 			"name": "English",
 			"path": "i18n/en.json",
-			"flags": {}
-		},
-		{
-			"lang": "es",
-			"name": "Español",
-			"path": "i18n/es.json",
-			"flags": {}
-		},
-		{
-			"lang": "fr",
-			"name": "Français",
-			"path": "i18n/fr.json",
-			"flags": {}
-		},
-		{
-			"lang": "pl",
-			"name": "Polski",
-			"path": "i18n/pl.json",
-			"flags": {}
-		},
-		{
-			"lang": "pt-BR",
-			"name": "Português (Brasil)",
-			"path": "i18n/pt_BR.json",
 			"flags": {}
 		}
 	],
@@ -394,8 +370,8 @@
 				"json"
 			],
 			"paths": [
-				"css",
 				"i18n",
+				"styles",
 				"templates"
 			]
 		}

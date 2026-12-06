@@ -1,21 +1,20 @@
-export default class SourceFilterSettings extends FormApplication {
+import FalloutApplication from "./FalloutApplication.mjs";
+
+export default class SourceFilterSettings extends FalloutApplication {
 	constructor(object, options) {
 		super(object, options);
 
 		this.filtered = game.settings.get(SYSTEM_ID, "sourceFilters") ?? [];
 	}
 
-	/** @inheritdoc */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			title: game.i18n.localize("FALLOUT.Form.SourceFilters.title"),
-			template: "systems/fallout/templates/apps/source-filter.hbs",
-			width: 450,
-			height: "auto",
-			resizable: false,
-			closeOnSubmit: true,
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		window: { title: "FALLOUT.Form.SourceFilters.title" },
+		position: { width: 450 },
+		form: { closeOnSubmit: true },
+	};
+
+	static TEMPLATE = "systems/fallout/templates/apps/source-filter.hbs";
 
 	static registerSetting() {
 		game.settings.register(SYSTEM_ID, "sourceFilters", {
@@ -31,8 +30,6 @@ export default class SourceFilterSettings extends FormApplication {
 
 	activateListeners(html) {
 		html.find(".delete-choice").click(event => this._deleteChoiceItem(event));
-
-		super.activateListeners(html);
 	}
 
 	async getData() {
@@ -78,7 +75,10 @@ export default class SourceFilterSettings extends FormApplication {
 	}
 
 	async _onChangeInput(event) {
-		const options = event.target.list.options;
+		const options = event.target.list?.options;
+		if (!options) {
+			return;
+		}
 		const value = event.target.value;
 
 		let uuid = null;

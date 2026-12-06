@@ -36,22 +36,29 @@ export const ClassicSheetMixin = Base => class extends Base {
 	/** Folded sections (by data-fold), kept across re-renders. */
 	_folded = new Set();
 
-	/** @override */
-	static get defaultOptions() {
-		const options = super.defaultOptions;
-		options.classes = [...options.classes, "classic-actor"];
-		// Native artwork size, shrunk to fit the screen if needed.
-		const header = 30;
-		const { width, height } = this.BACKDROP;
+	/** Classes added to the window and the template's root. */
+	static CLASSIC_CLASSES = ["classic-actor"];
+
+	/** Each tab's scroll position is kept across re-renders. */
+	static SCROLL_SELECTORS = [".classic-screen-main .tab"];
+
+	/** The window starts at the artwork's size, shrunk to fit the screen. */
+	_initializeApplicationOptions(options) {
+		options = super._initializeApplicationOptions(options);
+		options.classes = [...options.classes, ...this.constructor.CLASSIC_CLASSES];
+		const header = 36; // the window title bar
+		const { width, height } = this.constructor.BACKDROP;
 		const scale = Math.min(1,
-			((window.innerHeight || 1080) - 20 - header) / height,
+			((window.innerHeight || 1080) - 14 - header) / height,
 			((window.innerWidth || 1920) - 120) / width
 		);
-		options.width = Math.round(width * scale);
-		options.height = Math.round(height * scale) + header;
-		options.resizable = true;
-		options.scrollY = [".classic-screen-main .tab"];
+		options.position.width = Math.round(width * scale);
+		options.position.height = Math.round(height * scale) + header;
 		return options;
+	}
+
+	get sheetClasses() {
+		return [...super.sheetClasses, ...this.constructor.CLASSIC_CLASSES];
 	}
 
 	/** Buttons from the top down: { tab, label } or null for a blank one. */
@@ -321,9 +328,8 @@ export const ClassicSheetMixin = Base => class extends Base {
 	}
 
 	_fitBackdrop() {
-		const el = this.element?.[0];
-		const content = el?.querySelector(".window-content");
-		const form = content?.querySelector("form.classic-sheet");
+		const content = this.element?.querySelector(".window-content");
+		const form = content?.querySelector(".classic-sheet");
 		if (!form) {
 			return;
 		}

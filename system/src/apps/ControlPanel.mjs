@@ -606,9 +606,9 @@ export default class ControlPanel {
 					this.maxMode = !this.maxMode;
 					return this.refresh();
 				case "party":
-					return fallout.APTrackerV2.adjustAP(this.maxMode ? "maxAP" : "partyAP", delta);
+					return fallout.PartyAP.adjustAP(this.maxMode ? "maxAP" : "partyAP", delta);
 				case "gm":
-					return fallout.APTrackerV2.adjustAP("gmAP", delta);
+					return fallout.PartyAP.adjustAP("gmAP", delta);
 			}
 		});
 

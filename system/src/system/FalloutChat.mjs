@@ -172,3 +172,7 @@ export default class FalloutChat {
 		});
 	}
 }
+
+export function registerChatHooks() {
+	Hooks.on("renderChatMessageHTML", FalloutChat.onRenderChatMessageHTML);
+}

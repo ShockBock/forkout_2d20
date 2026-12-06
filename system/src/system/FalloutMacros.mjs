@@ -185,8 +185,8 @@ export default class FalloutMacros {
 					startingAp++;
 				}
 
-				fallout.APTrackerV2.setAP("partyAP", 0);
-				fallout.APTrackerV2.setAP("gmAP", startingAp);
+				fallout.PartyAP.setAP("partyAP", 0);
+				fallout.PartyAP.setAP("gmAP", startingAp);
 
 				return ui.notifications.info(
 					game.i18n.format("FALLOUT.MACRO.Success", {
@@ -282,4 +282,14 @@ export default class FalloutMacros {
 export async function createItemMacro(data, slot) {
 	// TODO Implement proper item macro creation
 	return false;
+}
+
+/** An item dropped on the macro bar becomes a macro that rolls it. */
+export function registerMacroHooks() {
+	Hooks.on("hotbarDrop", (bar, data, slot) => {
+		if (data.type === "Item") {
+			createItemMacro(data, slot);
+			return false;
+		}
+	});
 }

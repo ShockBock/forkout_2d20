@@ -1,15 +1,14 @@
-![GitHub Release](https://img.shields.io/github/release-date/Muttley/foundryvtt-fallout)
-![All Versions](https://img.shields.io/github/downloads/Muttley/foundryvtt-fallout/total)
-![Latest Version](https://img.shields.io/github/downloads/Muttley/foundryvtt-fallout/latest/fallout.zip)
-![Forge Installs](https://img.shields.io/badge/dynamic/json?label=Forge%20Installs&query=package.installs&suffix=%25&url=https%3A%2F%2Fforge-vtt.com%2Fapi%2Fbazaar%2Fpackage%2Ffallout)
-[![Crowdin](https://badges.crowdin.net/foundryvtt-fallout/localized.svg)](https://crowdin.com/project/foundryvtt-fallout)
-[![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/muttley)
+![Latest Release](https://img.shields.io/github/v/release/ShockBock/forkout_2d20)
+![Release Date](https://img.shields.io/github/release-date/ShockBock/forkout_2d20)
+![Downloads](https://img.shields.io/github/downloads/ShockBock/forkout_2d20/total)
 
-# Fallout: The Roleplaying Game for Foundry VTT
+# Forkout 2d20
+
+Forkout 2d20 is a fork of Muttley's [Fallout: The Roleplaying Game system for Foundry VTT](https://github.com/Muttley/foundryvtt-fallout), with a classic Fallout look. The rules, actor and item types, compendiums, roll commands and journal symbols are the original system's: see [its README](https://github.com/Muttley/foundryvtt-fallout#readme). This page covers only what Forkout adds or changes. [CHANGELOG.md](CHANGELOG.md) lists every change by release; the GM also sees it as Release Notes the first time a new version loads.
 
 ## Installing Forkout 2d20
 
-Forkout 2d20 is a fork of this system with a classic Fallout look. To install it, open Foundry's **Game Systems** tab, click **Install System**, paste this manifest URL into the **Manifest URL** box at the bottom, and click **Install**:
+To install it, open Foundry's **Game Systems** tab, click **Install System**, paste this manifest URL into the **Manifest URL** box at the bottom, and click **Install**:
 
 ```
 https://github.com/ShockBock/forkout_2d20/releases/latest/download/system.json
@@ -19,84 +18,28 @@ The URL always points at the newest release, so Foundry offers updates as they c
 
 Forkout uses the same system ID (`fallout`) as the original system, so the two can't be installed side by side: installing one replaces the other.
 
-*In 2077, the storm of nuclear war reduced most of the planet to cinders. From the ashes of nuclear devastation, a new civilization will struggle to arise. A civilization you will shape.*
+## What Forkout adds
 
-*How will you re-shape the world? Will you join with a plucky band of survivors to fight off all-comers and carve out your own settlement? Will you team up with pre-existing factions like the Brotherhood of Steel or Super Mutants to enforce your own ideals on the Wasteland? Ghoul or robot, paladin or raider, it’s your choice - and the consequences are yours. Welcome to the Wasteland. Welcome to the world of Fallout.*
-
----
-
-This community contributed and maintained system for playing [Fallout: The Roleplaying Game][1] with the [Foundry VTT][2] virtual tabletop software has been produced with the explicit consent of [Modiphius Entertainment][3].
-
-All copyright assets included in the system are used with the explicit consent of [Modiphius Entertainment][3]. The system developers hold no claims to these underlying copyrighted assets.
-
-*Many thanks to Modiphius for allowing the inclusion of many player facing item compendiums, which contain various classes of item from the core rulebook. Their generosity means the system comes with compendiums containing 1031 items from the core rulebook.*
-
----
-
-## System Features
-
-### Actor Types
-
-- Character
-- Creature
-- NPC
-- Robot
-- Settlement
-
-### Item Types
-
-- Addiction
-- Ammo
-- Apparel
-- Apparel Mod
-- Books and Magazines
-- Consumables (Food, Beverage, Chem, Other)
-- Disease
-- Miscellany
-- Perk
-- Robot Armor
-- Robot Modules
-- Skill
-- Special Ability
-- Trait
-- Weapon
-- Weapon Mod
-
-### Features
-
-- The following compendiums containing items from the core rulebook are included with the kind permission of Modiphius Entertainment:
-	* Addictions item compendium (12 items)
-	* Ammunition item compendium (20 items)
-	* Apparel item compendium (161 items)
-	* Apparel Mods item compendium (161 items)
-	* Books and Magazines item compendium (95 items)
-	* Consumables item compendium (137 items)
-	* Disease item compendium (20 items)
-	* Miscellany item compendium (19 items)
-	* Perks item compendium (190 items)
-	* Robot Modules item compendium (13 items)
-	* Skills item compendium (17 items)
-	* Traits item compendium (10 items)
-	* Weapon Mods item compendium (145 items)
-	* Weapons item compendium (68 items)
-- Dice Roller Macros for D20 and DC Rolls. You can find them in the fallout-macros compendium. Includes Re-roll and Add Dice options. Calculates the number of successes/damage/effects. It can be triggered separately or from the Attributes/Skills/Weapons. (Dice So Nice module supported)
-- Ability to consume Consumable items and have thirst, hunger, hp, rads, etc. adjusted accordingly.
-	* Addiction and Alchoholism checks are automatically rolled when the correct type of items are consumed.
-- Hunger, thirst, sleep and fatigue levels can be automatically updated with the in-game world time.
-	* Without any modules installed, only the Party Sleep tool will advance world time
-	* If you have the Simple Calendar (or similar) module installed, the GM can adjust world time and have the character's condition statuses update following the core rules (p.190)
-- Custom CD roll: "`/r 1dc`" and modifiers to count the effects ("`/r 1dcef`") or count total results summed ("`/r 1dcsum`")
-- Pipboy Screen for Characters and Robots (player sheets)
-- Calculating Resistances depending on the equipped apparel
-- Marking Injuries visually on the body parts
-- Calculating Encumbrance
-- Smart Item Sorting by Type
-- Adding Melee Bonus to Unarmed and melee weapons
-- Automatically switching to Creature Attributes and Skills for Creature Weapons that are of "Creature Attack" Type. Also automatically marks them as Tagged when rolling.
-- Favorite Weapons List quick view
-- Power Armor Health Monitor
-- Robot Modules List quick view
-- Conditions
+- Classic green-screen sheets for characters, robots, NPCs, creatures and settlements, the only actor sheets:
+	* Two green CRT screens on a Fallout-style backdrop, with a button row for the tabs (click sounds; blank buttons buzz).
+	* Shift+wheel zooms a screen; right-drag pans it.
+	* The character sheet shows the game date and time.
+- Classic windows for item sheets and the other small windows: riveted metal plate, Vault-Tec logo, white text, a plain black title strip.
+- A game clock: it starts on 28 June 2162 and runs while the game is unpaused and outside combat.
+	* The Date and Time window (the "Date and Time (GM)" macro, or Game Settings > Forkout 2d20 > Set Date and Time) sets the date, time, clock speed and weather.
+	* **Pause In-game Time** stops the clock while the game runs; "In-game time paused" shows at the top of the screen.
+	* Hunger, Thirst and Sleep follow the clock (core rules pp. 190-192). Hot and cold weather speed up Thirst and Hunger.
+- Daylight follows the game clock: every scene's Global Illumination (Foundry's scene lighting setting) is on from 06:00 to 19:30 and off at night, so at night characters see only as far as their sight range and the lights around them.
+	* Tick **Interior/Underground** for a scene that gets no daylight: its Global Illumination stays off, day or night. The checkbox is for the scene you're viewing, in the Date and Time window (the "Date and Time" macro, or Game Settings > Forkout 2d20 > Set Date and Time) and under Pause In-game Time in Game Settings > Forkout 2d20.
+	* Only the GM's game sets it: when day turns to night or back, when a scene is made or its Interior/Underground box changes, and when the world loads. A Global Illumination change made by hand in a scene's configuration lasts until the next of those.
+	* This includes Foundout map scenes, which otherwise keep Global Illumination always on.
+	* Scenes darken at night, smoothly over dawn (05:00 to 07:00) and dusk (18:00 to 21:00): the scene you're viewing and the active scene. **Darken Scenes at Night** and **Darkness at Night** (0 as bright as day, 1 pitch black) are under Game Settings > Forkout 2d20 > Day and Night. Lights you place still shine.
+	* Interior/Underground scenes, and scenes whose darkness is locked in their configuration, keep the darkness you set.
+	* Worlds that used Foundout's own day-and-night settings keep their values.
+- Roll panels built on control-panel artwork:
+	* 2d20 rolls: rotary counters for Attribute, Skill and Complication, a lit Tag switch, and d20 hexagons.
+	* Damage for weapons with a Fire Rate: a two-drum damage counter, Fire Rate limited by the ammunition carried, and extra dice. Only fire-rate shots spend ammo.
+- Chat roll reports restyled; attack cards have a Roll Damage button; combat dice are spelled CD throughout.
 - A control panel along the bottom of the screen, in place of Foundry's macro bar and the old AP windows:
 	* The green screen lists the favorite weapons of the token you control (or your own character's): click a weapon to make an attack roll, or its CD number to roll damage. The arrow keys beside it page through them, four at a time. When the GM selects an NPC or creature, the screen lists all its attacks, as on its ABILITIES tab, favorite or not.
 	* The red key switches the token's Pip-Boy light on and off: a 60° beam, bright to the end of Close range and dim to the end of Medium. The zone width is the Foundout module's "Range zone width (hexes)" (a hex on a Foundout scene is 32 pixels; on other scenes one grid space); without Foundout a zone is 3 grid spaces. The light's color and opacity are under Game Settings > Forkout 2d20 > Control Panel. Opacity is Foundry's Color Intensity: how strongly the light tints what it falls on (default 100%); it doesn't change what any token can see. Lights already on follow a change of color, opacity or zone width. Switching off gives the token back its own light color, beam and intensity.
@@ -105,66 +48,26 @@ All copyright assets included in the system are used with the explicit consent o
 	* The panel scales with Foundry's interface scale, and shrinks to fit when the window is narrow.
 	* Hover over its top right corner for a resize handle: drag it to resize the panel, keeping its shape, with the bottom left corner staying put. Double-click the handle for the normal size. Each user's size is kept on their own computer.
 	* When the chat input moves out beside the sidebar (the sidebar open on any tab but Chat) and would cover the panel, the panel slides left to make room, and slides back when the chat input returns to the sidebar.
-- Daylight follows the game clock: every scene's Global Illumination (Foundry's scene lighting setting) is on from 06:00 to 19:30 and off at night, so at night characters see only as far as their sight range and the lights around them.
-	* Tick **Interior/Underground** for a scene that gets no daylight: its Global Illumination stays off, day or night. The checkbox is for the scene you're viewing, in the Date and Time window (the "Date and Time" macro, or Game Settings > Forkout 2d20 > Set Date and Time) and under Pause In-game Time in Game Settings > Forkout 2d20.
-	* Only the GM's game sets it: when day turns to night or back, when a scene is made or its Interior/Underground box changes, and when the world loads. A Global Illumination change made by hand in a scene's configuration lasts until the next of those.
-	* This includes Foundout map scenes, which otherwise keep Global Illumination always on.
 - Combat sounds from Fallout 2, on every scene: one sound when combat starts, one each time a combatant's turn ends, another when the last turn of a round ends, and one when a started combat is deleted.
 	* Each client plays them itself on Foundry's Interface channel, so every player's own Interface volume (in the Playlists sidebar) still applies. Nothing is broadcast.
 	* The GM sets the overall level under Game Settings > Forkout 2d20 > Sound > Interface volume (default 80%; 0% turns them off). Moving the slider plays the turn sound once at the new level, for the GM who moved it.
-- Location Die "`1dh`" (Thanks to @e4g13 for making images for the location die. Check out his cool fallout maps on http://www.patreon.com/e4g13)
-- A way to write fallout symbols in the journal entries:
-	* `@fos[DC]` or `@fos[CD]` for DC (Pip-Boy) die symbol
-	* `@fos[PH]` for Physical damage type
-	* `@fos[EN]` for Energy damage type
-	* `@fos[PO]` for Poison damage type
-	* `@fos[RA]` for Radiation damage type
-
-## FAQ
-
-- Apparel resistances are visible on the pip-boy figure for that specific body part. Resistances on the left of the pip-boy are general bonuses that are added to all body parts.
-- Power Armor needs to be equipped and powered in order to apply it's resistances.
-- Power Armor frame as an Active Effect `system.attributes.str.value, Override, 11`
-- You can drag skills to the NPCs from the included skills compendium.
-- Right click on the Skill name in order to choose a different Attribute to roll with. This will prop Delete skill on NPCs.(still looking for the right design solution for this)
-- Characters can't equip robot armor so those are stashed under the GEAR tab. (and vice versa)
-- You can stash items by clicking on the stash icon in the character’s items list.Stashed items do not count against total weight you carry.
-
-## Disclaimer
-
-This might change in the future but for now:
-
-### Power Armor Frame
-
-There is no item of this type but you can use Foundry's Active Effect on the character sheet to create one "Passive Effect" with this values:
-
-system.attributes.str.value, Override, 11
-
-Players can then toggle it depending if they are in or out of the Power Armor.
-
-### Power Armor and other Apparel
-
-Allowing players to have Power Armor and Armor equipped at the same time on different body parts is intentional. Still, when calculating resistances for the body part these will not stack! Only Clothing stacks with other apparel types on the same body part.
-
-_In some situations GMs might allow that you could be in a power armor frame with only power-armor-torso for example but still receive "Armor" bonuses on the other parts of your body. Your game table should decide about that and it is up to the players to equip/unequip their apparel accordingly._
-
-### Weapon mods and Apparel mods
-
-Weapon mods and Apparel mods can be added to the character sheet as items.
-To add them to your Weapons and Apparel you will need to write their names in your weapon/apparel item sheets.
-Since there is no native Foundry support for Items to contain other Items I am looking for some sort of work around, but for now you will need to be a good player and take care of those numbers and effects on your own. Pen and Paper style.
+- Float speech: in-character chat appears over the speaker's token, colored by disposition. Font size, height and duration are under Game Settings > Forkout 2d20 > Float Speech.
+- A looping "Game Paused" video in place of Foundry's pause banner.
+- Actor and token names follow each other: sheet, prototype token, linked tokens, and unlinked tokens with their own actors.
+- New icons, dice faces, token art and fonts, shipped with the system.
+- English only.
 
 ## License
 
-Foundry VTT: Limited License Agreement for module development.
+This community contributed and maintained system for playing [Fallout: The Roleplaying Game][1] with the [Foundry VTT][2] virtual tabletop software has been produced with the explicit consent of [Modiphius Entertainment][3]. All copyright assets included in the system are used with the explicit consent of [Modiphius Entertainment][3]. The system developers hold no claims to these underlying copyrighted assets.
 
-All copyright assets used with explicit consent from Modiphius Entertainment. The system developers hold no claims to underlying copyrighted assets.
+Foundry VTT: Limited License Agreement for module development.
 
 ## Thanks to
 
-- @e4g13 for making new images for the location die. Check out his cool fallout maps on http://www.patreon.com/e4g13
-
-- This system uses various icons from [Game-icons.net](https://game-icons.net/), including icons created by **Caro Asercion**, [Delapouite](https://delapouite.com/), [Lorc](https://lorcblog.blogspot.com/) and **Skoll**
+- Muttley and the contributors to the [original system](https://github.com/Muttley/foundryvtt-fallout).
+- @e4g13 for the location die images.
+- Icons from [Game-icons.net](https://game-icons.net/), including icons created by **Caro Asercion**, [Delapouite](https://delapouite.com/), [Lorc](https://lorcblog.blogspot.com/) and **Skoll**.
 
 [1]: https://www.modiphius.net/pages/fallout-the-roleplaying-game
 [2]: https://foundryvtt.com

@@ -3,13 +3,6 @@ import FalloutBaseActorSheet from "./FalloutBaseActorSheet.mjs";
 export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 
 	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			submitOnChange: true,
-		});
-	}
-
-	/** @override */
 	get initialTab() {
 		return "status";
 	}
@@ -108,31 +101,26 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 
 
 	/** @override */
-	async _onDropActor(event, data) {
+	async _onDropActor(event, droppedActor) {
 		if (!game.user.isGM) {
 			return;
 		}
 
-		const droppedActor = data?.uuid ? await fromUuid(data.uuid) : null;
-
 		// Only NPCs can be dropped
-		if (droppedActor.type !== "npc") {
+		if (droppedActor?.type !== "npc") {
 			return;
 		}
 
-		if (droppedActor) {
-			this._addSettler(droppedActor);
-		}
+		this._addSettler(droppedActor);
 	}
 
 
 	/** @override */
-	async _onDropItem(event, data) {
+	async _onDropItem(event, item) {
 		if (!this.actor.isOwner) {
 			return false;
 		}
 
-		const item = await Item.implementation.fromDropData(data);
 		const source = item.toObject();
 
 		if (this.actor.uuid === item.parent?.uuid) {
@@ -140,12 +128,12 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 		}
 
 		if (source.type !== "object_or_structure") {
-			return super._onDropItem(event, data);
+			return super._onDropItem(event, item);
 		}
 
 		const dropTarget = event.target.closest("[data-item-id]");
 		if (!dropTarget) {
-			return super._onDropItem(event, data);
+			return super._onDropItem(event, item);
 		}
 
 		const target = this.actor.items.get(dropTarget.dataset.itemId);
@@ -160,10 +148,10 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 		if (targetIsCorrectType && targetIsContainer && sourceIsNotStructure) {
 			source.system.parentItem = target._id;
 
-			return this._onDropItemCreate(source);
+			return this.actor.createEmbeddedDocuments("Item", [source]);
 		}
 		else {
-			return super._onDropItem(event, data);
+			return super._onDropItem(event, item);
 		}
 	}
 

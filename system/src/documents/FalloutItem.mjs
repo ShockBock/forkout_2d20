@@ -237,7 +237,7 @@ export default class FalloutItem extends Item {
 
 		// REDUCE AMMO
 		const autoCalculateAmmo = game.settings.get(
-			"fallout", "automaticAmmunitionCalculation"
+			SYSTEM_ID, "automaticAmmunitionCalculation"
 		);
 
 		const actorCanUseAmmo =

@@ -2,11 +2,12 @@
 foundry/
 node_modules/
 scratch/
-system/css/
 system/i18n/
 system/packs/
 
 .env
 *.code-workspace
-fallout-compiled*
 foundry-config.yaml
+
+# Art sources and retired assets: kept locally, not in the repo or the release
+art-src/

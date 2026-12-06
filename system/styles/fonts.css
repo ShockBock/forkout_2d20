@@ -1,0 +1,41 @@
+/* Forkout 2d20: every font the system ships, declared once.
+   Forkout Dial: Ubuntu, digits only (Ubuntu Font Licence, Ubuntu-LICENCE.txt).
+   Forkout Mono: Ubuntu Mono (same licence).
+   Forkout Michroma: Michroma (OFL, Michroma-OFL.txt).
+   Forkout Gothic: Gothic 821 Condensed.
+   Forkout Speech: JH_FALLOUT (Joiro Hatagaya 2002). */
+
+@font-face {
+	font-family: "Forkout Dial";
+	src: url("../assets/fonts/UbuntuDigits.ttf") format("truetype");
+	font-weight: 100 900;
+	font-stretch: 75% 100%;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Forkout Michroma";
+	src: url("../assets/fonts/Michroma-Regular.ttf") format("truetype");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Forkout Gothic";
+	src: url("../assets/fonts/Gothic821Condensed.otf") format("opentype");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Forkout Speech";
+	src: url("../assets/fonts/JH_FALLOUT.TTF") format("truetype");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Forkout Mono";
+	src: url("../assets/fonts/UbuntuMono.ttf") format("truetype");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}

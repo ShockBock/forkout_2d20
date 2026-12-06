@@ -10,22 +10,31 @@ const LIMITS = {
 /** Highest number of d20s the panel offers. */
 const MAX_DICE = 6;
 
-export class Dialog2d20 extends Dialog {
+const { DialogV2 } = foundry.applications.api;
 
-	constructor(
-		rollName,
-		diceNum,
-		attribute,
-		skill,
-		tag,
-		complication,
-		rollLocation,
-		actor,
-		item,
-		dialogData={},
-		options={}
-	) {
-		super(dialogData, options);
+/**
+ * The 2d20 roll panel: the control-panel artwork with its dials, tag switch
+ * and d20 hexagons. createDialog() opens it and resolves with the roll (or
+ * null when the window is closed without rolling).
+ */
+export class Dialog2d20 extends DialogV2 {
+
+	constructor({
+		rollName, diceNum, attribute, skill, tag, complication, rollLocation, actor, item, content,
+	}) {
+		super({
+			window: { title: rollName },
+			classes: ["dice-icon", "forkout-roller-app", "themed", "themed-light"],
+			position: { width: 640 },
+			content,
+			buttons: [{
+				action: "roll",
+				label: "ROLL",
+				icon: "fas fa-check",
+				default: true,
+				callback: () => this.rollButton(),
+			}],
+		});
 		this.rollName = rollName;
 		this.diceNum = diceNum;
 		this.attribute = attribute;
@@ -35,23 +44,19 @@ export class Dialog2d20 extends Dialog {
 		this.rollLocation = rollLocation;
 		this.actor = actor;
 		this.item = item;
-		this.options.classes = ["dice-icon", "forkout-roller-app"];
 		this.deferred = new Deferred();
 	}
 
-	activateListeners(html) {
-		super.activateListeners(html);
+	_onRender(context, options) {
+		super._onRender(context, options);
+		const html = $(this.element);
 
-		html.ready(e => {
-			this.markDiceNumber(html, this.diceNum);
-		});
+		this.markDiceNumber(html);
 
-		html.on("click", ".dice-icon", (e, i, a) => {
-			let index = e.currentTarget.dataset.index;
-			this.diceNum = parseInt(index);
-			this.markDiceNumber(html, this.diceNum);
+		html.on("click", ".dice-icon", e => {
+			this.diceNum = parseInt(e.currentTarget.dataset.index);
+			this.markDiceNumber(html);
 		});
-		this.data.buttons.roll.callback=this.rollButton.bind(this);
 
 		new RollerPanel(html, LIMITS).activate();
 
@@ -62,15 +67,16 @@ export class Dialog2d20 extends Dialog {
 		});
 
 		html.on("click", ".fr-roll", () => {
-			this.element.find('.dialog-button[data-button="roll"]').trigger("click");
+			this.element.querySelector('button[data-action="roll"]')?.click();
 		});
 	}
 
 	rollButton() {
-		let attr = this.element.find('[name="attribute"]').val();
-		let skill = this.element.find('[name="skill"]').val();
-		let complication = this.element.find('[name="complication"]').val();
-		let isTag = this.element.find('[name="tag"]').is(":checked");
+		const field = name => this.element.querySelector(`[name="${name}"]`);
+		const attr = field("attribute").value;
+		const skill = field("skill").value;
+		const complication = field("complication").value;
+		const isTag = field("tag").checked;
 
 		this.rolling = true;
 		fallout.Roller2D20.rollD20({
@@ -85,7 +91,7 @@ export class Dialog2d20 extends Dialog {
 			actor: this.actor,
 		}).then(result => this.deferred.resolve(result));
 
-		if (this.actor && game.settings.get("fallout", "automaticAmmunitionCalculation")) {
+		if (this.actor && game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation")) {
 			const actorType = this.actor?.type;
 			if (actorType !== "character" && actorType !== "robot" && actorType !== "vehicle") {
 				return;
@@ -113,60 +119,26 @@ export class Dialog2d20 extends Dialog {
 		}
 	}
 
-	async close(options={}) {
-		super.close(options);
+	_onClose(options) {
+		super._onClose(options);
 		if (!this.rolling) {
 			this.deferred.resolve(null);
 		}
 	}
 
 	markDiceNumber(html) {
-		$(html).find(".dice-icon").removeClass("marked");
-		$(html).find(`[data-index="${this.diceNum}"]`).addClass("marked");
+		html.find(".dice-icon").removeClass("marked");
+		html.find(`[data-index="${this.diceNum}"]`).addClass("marked");
 	}
 
 	static async createDialog({ rollName = "Roll D20", diceNum = 2, attribute = 0, skill = 0, tag = false, complication = 20, rollLocation=false, actor=null, item=null } = {}) {
 		diceNum = Math.max(1, Math.min(MAX_DICE, parseInt(diceNum) || 2));
-		let dialogData = {};
+		const data = { rollName, diceNum, attribute, skill, tag, complication, rollLocation, actor, item };
 
-		dialogData.rollName = rollName;
-		dialogData.diceNum = diceNum;
-		dialogData.attribute = attribute;
-		dialogData.skill = skill;
-		dialogData.tag = tag;
-		dialogData.complication = complication;
-		dialogData.rollLocation = rollLocation;
-		dialogData.actor = actor;
-		dialogData.item = item;
+		const content = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialog2d20.hbs", data);
 
-		const html = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialog2d20.hbs", dialogData);
-
-		let d = new Dialog2d20(
-			rollName,
-			diceNum,
-			attribute,
-			skill,
-			tag,
-			complication,
-			rollLocation,
-			actor,
-			item,
-			{
-				title: rollName,
-				content: html,
-				buttons: {
-					roll: {
-						icon: '<i class="fas fa-check"></i>',
-						label: "ROLL",
-					},
-				},
-				default: "roll",
-			},
-			{ width: 640 }
-		);
-		d.options.classes.push("themed", "themed-light");
-
-		d.render(true);
+		const d = new Dialog2d20({ ...data, content });
+		d.render({ force: true });
 		return d.deferred.promise;
 	}
 }

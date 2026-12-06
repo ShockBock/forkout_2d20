@@ -28,7 +28,7 @@ function rateHint(r) {
 const pad = n => String(n).padStart(2, "0");
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
-const interiorHint = scene => `${scene?.name ?? ""}: no global illumination, even by day.`;
+const interiorHint = scene => `${scene?.name ?? ""}: no global illumination, darkness not set by the clock.`;
 
 /**
  * The game's date and time, and the clock speed (GM only). Opened from

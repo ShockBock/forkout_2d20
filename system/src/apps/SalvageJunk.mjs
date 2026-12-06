@@ -1,4 +1,6 @@
-export default class SalvageJunk extends FormApplication {
+import FalloutApplication from "./FalloutApplication.mjs";
+
+export default class SalvageJunk extends FalloutApplication {
 	constructor(object, options={}) {
 		super(object, options);
 
@@ -15,20 +17,14 @@ export default class SalvageJunk extends FormApplication {
 		this.junkToProcess = this.minJunk;
 	}
 
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "salvage-junk"],
-			width: 400,
-			height: "auto",
-			submitOnChange: true,
-			closeOnSubmit: false,
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		classes: ["salvage-junk"],
+		position: { width: 400 },
+		form: { submitOnChange: true },
+	};
 
-	/** @inheritdoc */
-	get template() {
-		return "systems/fallout/templates/apps/salvage-junk.hbs";
-	}
+	static TEMPLATE = "systems/fallout/templates/apps/salvage-junk.hbs";
 
 	/** @inheritdoc */
 	get title() {
@@ -36,8 +32,6 @@ export default class SalvageJunk extends FormApplication {
 	}
 
 	activateListeners(html) {
-		super.activateListeners(html);
-
 		html.find(".start-salvaging-button").click(async event => {
 			await this._onStartSalvaging();
 			this.close();

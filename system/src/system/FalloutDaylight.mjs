@@ -1,20 +1,50 @@
 /**
+ * Day and night, by the game clock.
+ *
  * Daylight: Foundry's global illumination (each scene's environment.globalLight.enabled)
- * follows the game clock. It is on by day and off by night, and always off in a scene
- * flagged interior/underground (flags.fallout.interior).
+ * is on by day and off by night, and always off in a scene flagged interior/underground
+ * (flags.fallout.interior). It is written when day turns to night or back, when a scene
+ * is made or its interior flag changes, and once when the world loads. A change made by
+ * hand in a scene's configuration lasts until the next of those.
  *
- * Only the active GM writes the scenes. They are written when day turns to night or back,
- * when a scene is made or its interior flag changes, and once when the world loads.
- * A change made by hand in a scene's configuration lasts until the next of those.
+ * Darkness: the viewed and the active scene darken at night (world setting
+ * "nightDarkness"), smoothly over dawn and dusk, while "nightDarkening" is on. Interior
+ * scenes and scenes whose darkness is locked in their configuration are left alone.
  *
- * The Foundout module (fo2-maps) leaves the global light of its scenes to this module
- * while fallout.daylight exists.
+ * Only the active GM writes the scenes. Both moved here from the Foundout module
+ * (fo2-maps), whose old darkness settings are carried over once.
  */
 import { dateOf } from "./FalloutClock.mjs";
 
-/** The sun is up from SUNRISE to SUNSET (hours; the middle of Foundout's dawn and dusk). */
+/** Hours of dawn and dusk: night until DAWN[0], day from DAWN[1] to DUSK[0], night after DUSK[1]. */
+export const DAWN = [5, 7];
+export const DUSK = [18, 21];
+
+/** The sun is up from SUNRISE to SUNSET (hours; the middle of dawn and dusk). */
 export const SUNRISE = 6;
 export const SUNSET = 19.5;
+
+export function registerDaylightSettings() {
+	game.settings.register(SYSTEM_ID, "nightDarkening", {
+		name: "Darken Scenes at Night",
+		hint: "By the game clock. Interior scenes and scenes with locked darkness are left alone.",
+		scope: "world",
+		config: true,
+		type: Boolean,
+		default: true,
+		onChange: () => syncDarkness(),
+	});
+	game.settings.register(SYSTEM_ID, "nightDarkness", {
+		name: "Darkness at Night",
+		hint: "0: as bright as day. 1: pitch black.",
+		scope: "world",
+		config: true,
+		type: Number,
+		range: { min: 0, max: 1, step: 0.05 },
+		default: 0.7,
+		onChange: () => syncDarkness(),
+	});
+}
 
 const FLAG = "interior";
 
@@ -64,6 +94,69 @@ async function writeGlobalLight(scenes) {
 	}
 }
 
+/* ----------------------------------- darkness ----------------------------------- */
+
+/**
+ * Scene darkness (0 by day, up to nightDarkness at night) at an hour of the day,
+ * with minutes as a fraction: smooth over dawn and dusk.
+ */
+export function darknessAt(h, night = game.settings.get(SYSTEM_ID, "nightDarkness")) {
+	const ease = t => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t)))) / 2;
+	if ((h >= DAWN[1]) && (h <= DUSK[0])) {
+		return 0;
+	}
+	if ((h > DAWN[0]) && (h < DAWN[1])) {
+		return night * (1 - ease((h - DAWN[0]) / (DAWN[1] - DAWN[0])));
+	}
+	if ((h > DUSK[0]) && (h < DUSK[1])) {
+		return night * ease((h - DUSK[0]) / (DUSK[1] - DUSK[0]));
+	}
+	return night;
+}
+
+let darknessQueue = Promise.resolve();
+
+/**
+ * Set the darkness of the viewed and the active scene for the current time.
+ * @param {number} [animate=0]  Milliseconds to fade over
+ */
+export function syncDarkness(animate = 0) {
+	// one update at a time: each compares with the darkness the one before it wrote
+	darknessQueue = darknessQueue.then(() => writeDarkness(animate))
+		.catch(err => console.warn(`${SYSTEM_ID} | darkness`, err));
+	return darknessQueue;
+}
+
+async function writeDarkness(animate) {
+	if (!writer() || !game.settings.get(SYSTEM_ID, "nightDarkening")) {
+		return;
+	}
+	const d = dateOf();
+	const target = Math.round(darknessAt(d.hour + (d.minute / 60)) * 1000) / 1000;
+	for (const scene of new Set([canvas?.scene, game.scenes.active].filter(s => s))) {
+		if (isInterior(scene) || scene.environment.darknessLock) {
+			continue;
+		}
+		if (Math.abs(scene.environment.darknessLevel - target) < 0.002) {
+			continue;
+		}
+		await scene.update({ "environment.darknessLevel": target }, { animateDarkness: animate });
+	}
+}
+
+/** Carry the Foundout module's old darkness settings over, once. */
+async function adoptFoundoutSettings() {
+	const stored = game.settings.storage.get("world");
+	const mine = key => stored.getSetting(`${SYSTEM_ID}.${key}`);
+	const theirs = key => stored.getSetting(`fo2-maps.${key}`);
+	for (const [old, key] of [["dayNight", "nightDarkening"], ["nightDarkness", "nightDarkness"]]) {
+		const from = theirs(old);
+		if (from && !mine(key)) {
+			await game.settings.set(SYSTEM_ID, key, JSON.parse(from.value));
+		}
+	}
+}
+
 /* -------------------------------- Game Settings -------------------------------- */
 
 /**
@@ -84,7 +177,7 @@ export function addInteriorToggle(app, element) {
 		<p class="hint"></p>`;
 	const box = group.querySelector("input");
 	box.checked = isInterior(scene);
-	group.querySelector(".hint").textContent = `${scene.name}: no global illumination, even by day.`;
+	group.querySelector(".hint").textContent = `${scene.name}: no global illumination, darkness not set by the clock.`;
 	box.addEventListener("change", () => setInterior(scene, box.checked));
 	after.after(group);
 }
@@ -93,7 +186,9 @@ export function addInteriorToggle(app, element) {
 
 export function initDaylight() {
 	let wasDay = null;
-	Hooks.on("updateWorldTime", () => {
+	Hooks.on("updateWorldTime", (time, dt) => {
+		// a big jump (setting the date) fades quickly; small steps follow smoothly
+		syncDarkness(Math.abs(dt) > 3600 ? 1000 : 400);
 		const day = isDay();
 		if (day !== wasDay) {
 			wasDay = day;
@@ -104,11 +199,17 @@ export function initDaylight() {
 	Hooks.on("updateScene", (scene, changes) => {
 		if (foundry.utils.hasProperty(changes, `flags.${SYSTEM_ID}.${FLAG}`)) {
 			syncGlobalLight([scene]);
+			syncDarkness(0);
 		}
 	});
 	Hooks.on("renderSettingsConfig", addInteriorToggle);
-	Hooks.once("ready", () => {
+	Hooks.on("canvasReady", () => syncDarkness(0));
+	Hooks.once("ready", async () => {
 		wasDay = isDay();
 		syncGlobalLight();
+		if (writer()) {
+			await adoptFoundoutSettings();
+		}
+		syncDarkness(0);
 	});
 }

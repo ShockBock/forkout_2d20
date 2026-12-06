@@ -18,19 +18,34 @@ function actorOf(uuid) {
 	return null;
 }
 
-export class DialogD6 extends Dialog {
+const { DialogV2 } = foundry.applications.api;
 
-	constructor(rollName, diceNum, actor, weapon, falloutRoll, dialogData = {}, options = {}) {
-		super(dialogData, options);
+/**
+ * The CD damage roll: the gun panel (weapons with a Fire Rate), the plain
+ * weapon damage form, or the simple dice count (adding dice to a roll).
+ */
+export class DialogD6 extends DialogV2 {
+
+	constructor({ rollName, diceNum, actor, weapon, falloutRoll, content, width, panelLimits }) {
+		super({
+			window: { title: rollName },
+			classes: panelLimits ? ["dice-icon", "forkout-roller-app"] : ["dice-icon"],
+			position: { width },
+			content,
+			buttons: [{
+				action: "roll",
+				label: "ROLL",
+				icon: "fas fa-check",
+				default: !!panelLimits,
+				callback: () => this.roll(),
+			}],
+		});
 		this.rollName = rollName;
 		this.diceNum = diceNum;
 		this.actor = actor;
 		this.weapon = weapon;
 		this.falloutRoll = falloutRoll;
-		this.options.classes = ["dice-icon"];
-		if (options.panelLimits) {
-			this.options.classes.push("forkout-roller-app");
-		}
+		this.panelLimits = panelLimits;
 	}
 
 	/**
@@ -42,7 +57,7 @@ export class DialogD6 extends Dialog {
 	static fireRateLimit(weapon, actorUuid) {
 		const rate = Math.max(0, parseInt(weapon?.system?.fireRate) || 0);
 		const result = { max: rate, weapon: rate, ammo: null };
-		if (!game.settings.get("fallout", "automaticAmmunitionCalculation") || !weapon?.system?.ammo) {
+		if (!game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation") || !weapon?.system?.ammo) {
 			return result;
 		}
 		const actor = actorOf(actorUuid);
@@ -56,20 +71,21 @@ export class DialogD6 extends Dialog {
 		return result;
 	}
 
-	activateListeners(html) {
-		const me = this;
-
-		super.activateListeners(html);
-
-		const panelLimits = this.options.panelLimits;
-		if (panelLimits) {
-			new RollerPanel(html, panelLimits).activate();
-			html.on("click", ".fr-roll", () => {
-				this.element.find('.dialog-button[data-button="roll"]').trigger("click");
+	_onRender(context, options) {
+		super._onRender(context, options);
+		if (this.panelLimits) {
+			new RollerPanel($(this.element), this.panelLimits).activate();
+			$(this.element).on("click", ".fr-roll", () => {
+				this.element.querySelector('button[data-action="roll"]')?.click();
 			});
 		}
+	}
 
-		html.on("click", ".roll", async event => {
+	async roll() {
+		const me = this;
+		const html = $(this.element);
+		const panelLimits = this.panelLimits;
+		{
 			let extraDiceNum = parseInt(html.find(".extra-dice")[0]?.value ?? 0);
 			let fireRate = parseInt(html.find(".fire-rate")[0]?.value ?? 0);
 			let diceNum = parseInt(html.find(".damage-dice")[0]?.value ?? 1);
@@ -91,7 +107,7 @@ export class DialogD6 extends Dialog {
 
 			let additionalAmmo = 0;
 			// CHECK IF THERE IS ENOUGH AMMO TO TRIGGER THE ROLL
-			if (game.settings.get("fallout", "automaticAmmunitionCalculation")) {
+			if (game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation")) {
 				if (me.weapon?.system.ammo) {
 					// the gun panel: only Fire Rate shots cost ammo, whatever
 					// the Damage dial was turned to
@@ -128,7 +144,7 @@ export class DialogD6 extends Dialog {
 			}
 
 			// REDUCE AMMO FOR CHARACTER AND ROBOT
-			if (game.settings.get("fallout", "automaticAmmunitionCalculation")) {
+			if (game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation")) {
 				if (!me.actor) {
 					return;
 				}
@@ -147,15 +163,7 @@ export class DialogD6 extends Dialog {
 					}
 				}
 			}
-		});
-	}
-
-	async rollD6() {
-
-	}
-
-	async addD6() {
-
+		}
 	}
 
 	static async createDialog({
@@ -206,23 +214,14 @@ export class DialogD6 extends Dialog {
 			html = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialogd6-simple.hbs", dialogData);
 		}
 
-		let d = new DialogD6(rollName, diceNum, actor, weapon, falloutRoll, {
-			title: rollName,
-			content: html,
-			buttons: {
-				roll: {
-					icon: '<i class="fas fa-check"></i>',
-					label: "ROLL",
-				},
-			},
-			close: () => { },
-			default: panelLimits ? "roll" : undefined,
-		}, {width: dialogWidth, panelLimits});
-		d.render(true);
+		new DialogD6({
+			rollName, diceNum, actor, weapon, falloutRoll,
+			content: html, width: dialogWidth, panelLimits,
+		}).render({ force: true });
 	}
 
 	async checkAmmo(diceNum, initDmg) {
-		if (!game.settings.get("fallout", "automaticAmmunitionCalculation")) {
+		if (!game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation")) {
 			return 0;
 		}
 

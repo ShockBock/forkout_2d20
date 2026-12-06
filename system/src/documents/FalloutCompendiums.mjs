@@ -19,7 +19,7 @@ export default class FalloutCompendiums {
 		}
 
 		if (filterSources === true) {
-			sources = game.settings.get("fallout", "sourceFilters") ?? [];
+			sources = game.settings.get(SYSTEM_ID, "sourceFilters") ?? [];
 
 			if (sources.length > 0) {
 				fallout.debug("[FalloutCompendiums] Compendium documents will be filtered by source");

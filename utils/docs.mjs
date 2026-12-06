@@ -3,7 +3,7 @@ import { marked } from "marked";
 
 import stringify from "json-stable-stringify-pretty";
 
-const issueUrl = "https://github.com/Muttley/foundryvtt-fallout/issues";
+const issueUrl = "https://github.com/ShockBock/forkout_2d20/issues";
 
 const docs = [
 	{

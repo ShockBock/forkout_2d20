@@ -258,9 +258,6 @@ FALLOUT.HitLocation.RightLeg: Right Leg
 FALLOUT.HitLocation.RightWing: Right Wing (as Leg)
 FALLOUT.HitLocation.Torso: Torso
 FALLOUT.HitLocation.Wheel: Wheel
-FALLOUT.Item.Origin.FixedTraits.label: Fixed Traits
-FALLOUT.Item.Origin.Traits.label: Origin Traits
-FALLOUT.Item.Origin.Traits.prompt: Select Trait...
 FALLOUT.Item.Perk.isCompanion: Is a Companion
 FALLOUT.Item.Perk.level: Level
 FALLOUT.Item.Perk.Magazine.label: Magazines
@@ -855,7 +852,6 @@ TYPES.Item.consumable: Consumable
 TYPES.Item.disease: Disease
 TYPES.Item.miscellany: Miscellany
 TYPES.Item.object_or_structure: Object/Structure
-TYPES.Item.origin: Origin
 TYPES.Item.perk: Perk
 TYPES.Item.robot_armor: Robot Armor
 TYPES.Item.robot_mod: Robot Module

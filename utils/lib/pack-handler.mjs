@@ -1,6 +1,5 @@
 import {ClassicLevel} from "classic-level";
 import {globSync} from "glob";
-import Datastore from "nedb-promises";
 import fs, { readdirSync } from "fs";
 import path from "path";
 import yaml from "js-yaml";
@@ -27,8 +26,6 @@ export default class PackHandler {
 		switch (this.outputFormat) {
 			case "leveldb":
 				return await this._packLevelDb();
-			case "nedb":
-				return await this._packNeDb();
 		}
 	}
 
@@ -40,8 +37,6 @@ export default class PackHandler {
 		switch (this.inputFormat) {
 			case "leveldb":
 				return await this._unpackLevelDb();
-			case "nedb":
-				return await this._unpackNeDb();
 		}
 	}
 
@@ -83,10 +78,10 @@ export default class PackHandler {
 
 		if (task === "pack") {
 			inputFormats = ["json", "yaml"];
-			outputFormats = ["leveldb", "nedb"];
+			outputFormats = ["leveldb"];
 		}
 		else if (task === "unpack") {
-			inputFormats = ["leveldb", "nedb"];
+			inputFormats = ["leveldb"];
 			outputFormats = ["json", "yaml"];
 		}
 
@@ -176,50 +171,6 @@ export default class PackHandler {
 		}
 	}
 
-	async _packNeDb() {
-		const isDataDirectory = this.source.endsWith(".db")
-			&& fs.existsSync(this.source)
-			&& fs.lstatSync(this.source).isDirectory();
-
-		let dbDirectories = [this.source];
-		if (!isDataDirectory) {
-			dbDirectories = globSync(`${this.source}/*.db`);
-		}
-
-		for (const inputDbDirectory of dbDirectories) {
-			const packFileName = path.basename(inputDbDirectory);
-
-			if (!await fs.existsSync(this.destination)) {
-				fs.mkdirSync(this.destination, {recursive: true});
-			}
-
-			const outputDbFile = path.join(this.destination, packFileName);
-
-			Logger.info(`NeDb::Pack ${inputDbDirectory} into ${outputDbFile}`);
-
-			const dbFileExists = await fs.existsSync(outputDbFile)
-				&& fs.lstatSync(outputDbFile).isFile();
-
-			if (dbFileExists) {
-				Logger.warn(`DB file ${outputDbFile} already exists and will be replaced`);
-				fs.unlinkSync(outputDbFile);
-			}
-
-			const db = Datastore.create(outputDbFile);
-
-			const files = fs.readdirSync(inputDbDirectory);
-			let inserted = 0;
-			for (const file of files) {
-				const rawData = fs.readFileSync(path.join(inputDbDirectory, file));
-				const dbEntry = file.endsWith(".yml") ? yaml.load(rawData) : JSON.parse(rawData);
-
-				await db.insert(dbEntry);
-				inserted++;
-			}
-			Logger.info(`Inserted ${inserted}/${files.length} records into ${outputDbFile}`);
-		}
-	}
-
 	async _unpackLevelDb() {
 		const isDirectory = fs.existsSync(this.source)
 			&& fs.lstatSync(this.source).isDirectory();
@@ -289,61 +240,6 @@ export default class PackHandler {
 			}
 
 			await db.close();
-		}
-	}
-
-	async _unpackNeDb() {
-		const isDirectory = fs.existsSync(this.source)
-			&& fs.lstatSync(this.source).isDirectory();
-
-		let dbFiles = [this.source];
-		if (isDirectory) {
-			dbFiles = globSync(`${this.source}/*.db`);
-		}
-
-		for (const dbFile of dbFiles) {
-			const db = Datastore.create(dbFile);
-
-			const basename = path.basename(dbFile);
-
-			const outputDir = path.join(this.destination, basename);
-
-			if (!fs.existsSync(outputDir)) {
-				fs.mkdirSync(outputDir, {recursive: true});
-			}
-
-			const docs = await db.find({});
-
-			for (const doc of docs) {
-				const name = doc.name
-					? `${doc.name.replace(/[^a-z0-9]/gi, "_").toLowerCase()}__${doc._id}`
-					: doc._id;
-
-				// Tidy up some junky top-level fields we don't want to store
-				delete doc._stats;
-				delete doc.ownership;
-				delete doc.flags;
-				delete doc.sort;
-
-				const basefileName = `${outputDir}/${name}`;
-				switch (this.outputFormat) {
-					case "yaml":
-						Logger.log(`Writing ${basefileName}.yml`);
-						let yamlData = yaml.dump(doc);
-						yamlData += "\n";
-
-						fs.writeFileSync(`${basefileName}.yml`, yamlData);
-						break;
-					case "json":
-						Logger.log(`Writing ${basefileName}.json`);
-
-						let jsonData = stringify(doc, {space: "\t", undef: true});
-						jsonData += "\n";
-
-						fs.writeFileSync(`${basefileName}.json`, jsonData);
-						break;
-				}
-			}
 		}
 	}
 }

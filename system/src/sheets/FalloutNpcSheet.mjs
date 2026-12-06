@@ -5,21 +5,11 @@ import FalloutBaseActorSheet from "./FalloutBaseActorSheet.mjs";
  */
 export default class FalloutNpcSheet extends FalloutBaseActorSheet {
 
-	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "sheet", "npc"],
-			width: 815,
-			height: 790,
-			tabs: [
-				{
-					navSelector: ".sheet-tabs",
-					contentSelector: ".sheet-body",
-					initial: this.initialTab,
-				},
-			],
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		position: { width: 815, height: 790 },
+	};
+
+	static SHEET_CLASSES = ["fallout", "sheet", "npc"];
 
 	/** @override */
 	get initialTab() {

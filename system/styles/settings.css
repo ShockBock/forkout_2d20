@@ -1,0 +1,31 @@
+/* Forkout 2d20: Game Settings headings and the in-game time pause banner. (Was part of classic-ui.css.) */
+
+/* Game Settings: section headings in the Forkout 2d20 tab */
+.fallout-settings-section {
+	margin: 1rem 0 0.25rem;
+	padding-bottom: 0.25rem;
+	border-bottom: 1px solid currentColor;
+	font-size: var(--font-size-16);
+}
+
+/* "In-game time paused": top centre, in the float speech style */
+#fallout-clock-paused {
+	position: fixed;
+	top: 8px;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	text-align: center;
+	pointer-events: none;
+	color: var(--speech-friendly);
+	font-family: "Forkout Speech", monospace;
+	font-size: var(--float-speech-size, 16px);
+	line-height: 1.15;
+	text-shadow:
+		-1px -1px 0 #000, 0 -1px 0 #000, 1px -1px 0 #000,
+		-1px 0 0 #000, 1px 0 0 #000,
+		-1px 1px 0 #000, 0 1px 0 #000, 1px 1px 0 #000;
+}
+#fallout-clock-paused[hidden] {
+	display: none;
+}

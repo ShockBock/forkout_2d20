@@ -36,8 +36,8 @@ export function getCommand() {
 
 			yargs.option("inputFormat", {
 				alias: "i",
-				default: "nedb",
-				describe: "Either 'nedb' or 'leveldb'",
+				default: "leveldb",
+				describe: "Only 'leveldb'",
 				type: "string",
 			});
 		},

@@ -83,3 +83,8 @@ export default class FalloutConditionTracker {
 		}
 	}
 }
+
+/** Conditions follow the game clock. */
+export function registerConditionTrackerHooks() {
+	Hooks.on("updateWorldTime", (...args) => fallout.conditionTracker.onUpdateWorldTime(...args));
+}

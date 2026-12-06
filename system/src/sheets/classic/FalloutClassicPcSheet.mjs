@@ -4,12 +4,7 @@ import { ClassicSheetMixin } from "./ClassicSheetMixin.mjs";
 /** Classic green-screen sheet for characters and robots. */
 export default class FalloutClassicPcSheet extends ClassicSheetMixin(FalloutPcSheet) {
 
-	/** @override */
-	static get defaultOptions() {
-		const options = super.defaultOptions;
-		options.classes = [...options.classes, "classic-pc"];
-		return options;
-	}
+	static CLASSIC_CLASSES = ["classic-actor", "classic-pc"];
 
 	/** @override */
 	get template() {

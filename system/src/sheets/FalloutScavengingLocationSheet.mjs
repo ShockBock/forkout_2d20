@@ -5,13 +5,6 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 	drawItemsLut;
 
 	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			submitOnChange: true,
-		});
-	}
-
-	/** @override */
 	get initialTab() {
 		return "details";
 	}
@@ -91,40 +84,34 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 
 
 	async _clearResults() {
-		foundry.applications.handlebars.renderTemplate(
+		const content = await foundry.applications.handlebars.renderTemplate(
 			"systems/fallout/templates/dialogs/are-you-sure.hbs"
-		).then(html => {
-			new Dialog({
-				title: `${game.i18n.localize("FALLOUT.SCAVENGING_LOCATION.ClearResults.title")}`,
-				content: html,
-				buttons: {
-					Yes: {
-						icon: '<i class="fa fa-check"></i>',
-						label: `${game.i18n.localize("FALLOUT.UI.Yes")}`,
-						callback: async () => {
-							const ids = this.actor.items.map(i => i._id);
-							Item.deleteDocuments(ids, {parent: this.actor});
+		);
 
-							this.actor.update({
-								"system.currency.caps": 0,
-								"system.materials.common": 0,
-								"system.materials.rare": 0,
-								"system.materials.uncommon": 0,
-							});
-
-							ui.notifications.notify(
-								game.i18n.localize("FALLOUT.SCAVENGING_LOCATION.ClearResults.notify")
-							);
-						},
-					},
-					Cancel: {
-						icon: '<i class="fa fa-times"></i>',
-						label: `${game.i18n.localize("FALLOUT.UI.Cancel")}`,
-					},
-				},
-				default: "Yes",
-			}).render(true);
+		const yes = await foundry.applications.api.DialogV2.confirm({
+			window: { title: game.i18n.localize("FALLOUT.SCAVENGING_LOCATION.ClearResults.title") },
+			content,
+			yes: { label: game.i18n.localize("FALLOUT.UI.Yes"), icon: "fa fa-check", default: true },
+			no: { label: game.i18n.localize("FALLOUT.UI.Cancel"), icon: "fa fa-times" },
 		});
+
+		if (!yes) {
+			return;
+		}
+
+		const ids = this.actor.items.map(i => i._id);
+		Item.deleteDocuments(ids, {parent: this.actor});
+
+		this.actor.update({
+			"system.currency.caps": 0,
+			"system.materials.common": 0,
+			"system.materials.rare": 0,
+			"system.materials.uncommon": 0,
+		});
+
+		ui.notifications.notify(
+			game.i18n.localize("FALLOUT.SCAVENGING_LOCATION.ClearResults.notify")
+		);
 	}
 
 
@@ -327,7 +314,11 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				formData["system.degree"]
 			] ?? 1) * sizeMultiplier;
 
-			while (reduction > 0) {
+			// stop once nothing is left to take away (or the counts are not
+			// numbers), else the loop never ends and freezes the page
+			let reduced = true;
+			while (reduction > 0 && reduced) {
+				reduced = false;
 				for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
 					const max = formData[`system.item_types.${category}.max`];
 					let min = formData[`system.item_types.${category}.min`];
@@ -335,6 +326,7 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 					if (min > 0) {
 						min--;
 						reduction--;
+						reduced = true;
 
 						formData[`system.item_types.${category}.min`] = min;
 						formData[`system.item_types.${category}.spend`] =

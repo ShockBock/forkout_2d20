@@ -11,7 +11,7 @@ export const readyHook = {
 				await new FalloutMigrationRunner().run();
 			}
 
-			fallout.APTrackerV2.initialise();
+			fallout.PartyAP.initialise();
 			fallout.ControlPanel.initialise();
 			fallout.utils.showNewReleaseNotes();
 		});

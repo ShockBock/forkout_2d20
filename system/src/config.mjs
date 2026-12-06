@@ -172,7 +172,6 @@ FALLOUT.DEFAULT_ICONS = {
 	disease: "systems/fallout/assets/icons/items/disease.webp",
 	miscellany: "systems/fallout/assets/icons/items/miscellany.webp",
 	object_or_structure: "systems/fallout/assets/icons/items/object_or_structure.webp",
-	origin: "systems/fallout/assets/icons/items/origin.webp",
 	perk: "systems/fallout/assets/icons/items/perk.webp",
 	robot_armor: "systems/fallout/assets/icons/items/robot_armor.webp",
 	robot_mod: "systems/fallout/assets/icons/items/robot_mod.webp",

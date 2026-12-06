@@ -4,31 +4,38 @@ import {
 } from "../effects.mjs";
 
 
+const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
+const { ItemSheetV2 } = foundry.applications.sheets;
+const { DragDrop, Tabs } = foundry.applications.ux;
+
+/** Item types that take mods dropped on their sheet. */
+const DROP_TYPES = ["apparel", "weapon", "weapon_mod"];
+
 /**
- * @extends {ItemSheet}
+ * The item sheet (all item types), on Foundry's ItemSheetV2. Each type has
+ * one template, item/<type>-sheet.hbs, whose tabs are switched by Foundry's
+ * Tabs helper (the active tab is kept across re-renders).
  */
 export default class FalloutItemSheet
-	extends foundry.appv1.sheets.ItemSheet {
+	extends HandlebarsApplicationMixin(ItemSheetV2) {
 
-	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "sheet", "item"],
-			width: 600,
-			height: "auto",
-			tabs: [{
-				navSelector: ".sheet-tabs",
-				contentSelector: ".sheet-body",
-				initial: "attributes",
-			}],
-			dragDrop: [{ dropSelector: "form.itemDrop" }],
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		classes: ["fallout", "sheet", "item"],
+		position: { width: 600, height: "auto" },
+		window: { resizable: true },
+		form: { submitOnChange: true },
+	};
 
-	/** @override */
+	/** The tab shown first. */
+	static INITIAL_TAB = "attributes";
+
 	get template() {
 		const path = "systems/fallout/templates/item";
 		return `${path}/${this.item.type}-sheet.hbs`;
+	}
+
+	_configureRenderParts(options) {
+		return { main: { template: this.template } };
 	}
 
 	/** @inheritdoc */
@@ -37,28 +44,10 @@ export default class FalloutItemSheet
 		return `[${type}] ${this.item.name}`;
 	}
 
-	/** @inheritdoc */
-	_canDragDrop(selector) {
-		return this.isEditable;
-	}
-
-	/** @inheritdoc */
-	_onDragStart(event) {
-		const itemId = event.currentTarget.dataset.itemId;
-		const dragData = { type: "Item", id: itemId };
-		// event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
-		console.log("_onDragStart data:", dragData);
-	}
-
-	/** @inheritdoc */
 	async _onDrop(event) {
 		const data = foundry.applications.ux.TextEditor.getDragEventData(event);
-
-		switch (data.type) {
-			case "Item":
-				return this._onDropItem(event, data);
-			default:
-				return super._onDrop();
+		if (data.type === "Item") {
+			return this._onDropItem(event, data);
 		}
 	}
 
@@ -99,12 +88,19 @@ export default class FalloutItemSheet
 	}
 	/* -------------------------------------------- */
 
-	/** @override */
-	async getData(options) {
-		// Retrieve base data structure.
-		const context = await super.getData(options);
-		const item = context.item;
+	async _prepareContext(options) {
+		const context = await super._prepareContext(options);
+		const item = this.item;
 		const source = item.toObject();
+
+		Object.assign(context, {
+			cssClass: this.options.classes.join(" "),
+			item,
+			limited: item.limited,
+			owner: item.isOwner,
+		});
+		// replaced below by the item's system data (Foundry's copy is frozen)
+		delete context.source;
 
 		foundry.utils.mergeObject(context, {
 			descriptionHTML: await foundry.applications.ux.TextEditor.enrichHTML(
@@ -122,7 +118,7 @@ export default class FalloutItemSheet
 			source: source.system,
 			system: item.system,
 			type: item.type,
-			useKgs: game.settings.get("fallout", "carryUnit") === "kgs",
+			useKgs: game.settings.get(SYSTEM_ID, "carryUnit") === "kgs",
 		});
 
 		context.allSources = await fallout.compendiums.sources();
@@ -164,9 +160,6 @@ export default class FalloutItemSheet
 				break;
 			case "object_or_structure":
 				await this.getObjectOrStructureData(context, source, item);
-				break;
-			case "origin":
-				await this.getOriginSelectorConfigs(context);
 				break;
 			case "perk":
 				await this.getPerkSelectorConfigs(context);
@@ -243,25 +236,6 @@ export default class FalloutItemSheet
 
 		context.modSummary = await this.getApparelModSummary(item);
 
-	}
-
-	async getOriginSelectorConfigs(context) {
-
-		const [fixedTraits, availableFixedTraits] =
-			await fallout.utils.getDedupedSelectedItems(
-				await fallout.compendiums.traits(),
-				this.item.system.traits.fixed ?? []
-			);
-
-		context.traitSelectionConfig = {
-			availableItems: availableFixedTraits,
-			choicesKey: "traits.fixed",
-			isItem: true,
-			label: game.i18n.localize("FALLOUT.Item.Origin.Traits.label"),
-			name: "system.traits.fixed",
-			prompt: game.i18n.localize("FALLOUT.Item.Origin.Traits.prompt"),
-			selectedItems: fixedTraits,
-		};
 	}
 
 	async getObjectOrStructureData(context, source, item) {
@@ -495,9 +469,32 @@ export default class FalloutItemSheet
 	/** Largest and smallest name size (px); the type icon matches it. */
 	static NAME_FONT = { max: 44, min: 16 };
 
-	activateListeners(html) {
-		super.activateListeners(html);
+	_onRender(context, options) {
+		super._onRender(context, options);
+		const html = $(this.element);
 
+		this._tabs = new Tabs({
+			navSelector: ".sheet-tabs",
+			contentSelector: ".sheet-body",
+			initial: this._activeTab ?? this.constructor.INITIAL_TAB,
+			callback: (event, tabs, active) => {
+				this._activeTab = active;
+			},
+		});
+		this._tabs.bind(this.element);
+
+		if (DROP_TYPES.includes(this.item.type)) {
+			new DragDrop({
+				dropSelector: ".fallout-sheet",
+				permissions: { drop: () => this.isEditable },
+				callbacks: { drop: this._onDrop.bind(this) },
+			}).bind(this.element);
+		}
+
+		this.activateListeners(html);
+	}
+
+	activateListeners(html) {
 		html.find(".sheet-tabs .item").on("click", () => {
 			foundry.audio.AudioHelper.play(
 				{ src: this.constructor.TAB_SOUND, volume: 0.8, loop: false, channel: "interface" },
@@ -1347,24 +1344,31 @@ export default class FalloutItemSheet
 		return this.item.update({ [event.target.name]: sortedChoiceUuids });
 	}
 
-	async _onChangeInput(event) {
-		const choicesKey = $(event.currentTarget).data("choices-key");
-		const isItem = $(event.currentTarget).data("is-item") === "true";
-		if (event.target.list && choicesKey) {
-			return await this._onChangeChoiceList(event, choicesKey, isItem);
+	/** Choice lists (datalist inputs) add their pick directly, not by submitting. */
+	_onChangeForm(formConfig, event) {
+		const input = event.target;
+		const choicesKey = input?.dataset?.choicesKey;
+		if (input?.list && choicesKey) {
+			this._onChangeChoiceList(event, choicesKey, input.dataset.isItem === "true");
+			return;
 		}
-
-		await super._onChangeInput(event);
+		super._onChangeForm(formConfig, event);
 	}
 
-	async _onSubmit(event) {
-		if (!this.isEditable) {
-			return;
+	/** Type-specific adjustments to the submitted (flat) form data. */
+	_prepareSubmitData(event, form, formData, updateData) {
+		this._adjustSubmitData(formData.object);
+		return super._prepareSubmitData(event, form, formData, updateData);
+	}
+
+	_adjustSubmitData(updateData) {
+		// choice list inputs only pick; their picks are saved as they're made
+		for (const input of this.form.querySelectorAll("input[data-choices-key]")) {
+			delete updateData[input.name];
 		}
 
 		switch (this.item.type) {
 			case "ammo": {
-				const updateData = this._getSubmitData();
 
 				if (this.item.system.fusionCore) {
 					const sourceCharges = this.item.system.charges;
@@ -1396,33 +1400,9 @@ export default class FalloutItemSheet
 						updateData["system.shots.current"] = 1;
 					}
 				}
-
-				this.item.update(updateData);
-
-				break;
-			}
-			case "origin": {
-				const updateData = this._getSubmitData();
-
-				delete updateData["system.traits.fixed"];
-				delete updateData["system.traits.selectOptions"];
-				delete updateData["system.traits"];
-
-				this.item.update(updateData);
-
-				break;
-			}
-			case "perk": {
-				const updateData = this._getSubmitData();
-
-				delete updateData["system.requirementsEx.magazineUuids"];
-
-				this.item.update(updateData);
 				break;
 			}
 			case "weapon": {
-				const updateData = this._getSubmitData();
-
 				const weaponType = updateData["system.weaponType"];
 				if (weaponType !== this.item.system.weaponType) {
 					updateData["system.creatureAttribute"] =
@@ -1434,12 +1414,9 @@ export default class FalloutItemSheet
 							weaponType
 						];
 				}
-
-				this.item.update(updateData);
 				break;
 			}
 			default:
-				super._onSubmit(event);
 		}
 	}
 
@@ -1496,28 +1473,18 @@ export default class FalloutItemSheet
 			"systems/fallout/templates/dialogs/roll-quantity.hbs"
 		);
 
-		const dialogData = {
-			title: game.i18n.localize("FALLOUT.dialog.roll_quantity.title"),
-			content,
-			buttons: {
-				create: {
-					label: game.i18n.localize("FALLOUT.dialog.roll_quantity.button.create"),
-					callback: () => "create",
-				},
-				update: {
-					label: game.i18n.localize("FALLOUT.dialog.roll_quantity.button.update"),
-					callback: () => "update",
-				},
-				chat: {
-					label: game.i18n.localize("FALLOUT.dialog.roll_quantity.button.chat"),
-					callback: () => "chat",
-				},
-			},
-			close: () => null,
-			default: "update",
-		};
+		const button = action => ({
+			action,
+			label: game.i18n.localize(`FALLOUT.dialog.roll_quantity.button.${action}`),
+			default: action === "update",
+		});
 
-		const mode = await Dialog.wait(dialogData);
+		const mode = await DialogV2.wait({
+			window: { title: game.i18n.localize("FALLOUT.dialog.roll_quantity.title") },
+			content,
+			buttons: [button("create"), button("update"), button("chat")],
+			rejectClose: false,
+		});
 
 		if (mode) {
 			await this.item.rollQuantity(mode);

@@ -34,9 +34,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 	}
 
 	/** @override */
-	get template() {
-		return "systems/fallout/templates/actor/pc-sheet.hbs";
-	}
 
 	/** @override */
 	activateListeners(html) {
@@ -242,10 +239,8 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 		});
 		// * END INJURIES
 
-
 		// * END SKILLS
 	}
-
 
 	async getData(options) {
 		const context = await super.getData(options);
@@ -272,7 +267,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 		return context;
 	}
 
-
 	_getBodyPartStatus(injuries) {
 		let maxStatus = Math.max(...injuries);
 		let newStatus = "healthy";
@@ -284,7 +278,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 		}
 		return newStatus;
 	}
-
 
 	async _openlevelUpTool(event) {
 		return new fallout.apps.FalloutLevelUp(this.actor).render(true);
@@ -311,7 +304,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 				>= this.actor.system.level.nextLevelXP;
 	}
 
-
 	async _prepareRobotModDescriptions(context) {
 		if (this.actor.isNotRobot) {
 			return;
@@ -327,7 +319,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 			context.itemsEnrichedDescriptions[item._id] = descriptionRich;
 		}
 	}
-
 
 	_getFilteredApparelSections(context) {
 		context.allApparel = [];
@@ -439,7 +430,6 @@ export default class FalloutPcSheet extends FalloutBaseActorSheet {
 			group => group.apparelType === "powerArmor"
 		).list = newPowerArmorList;
 	}
-
 
 	async _updateChemDoseManager() {
 		if (this.actor.isRobot) {

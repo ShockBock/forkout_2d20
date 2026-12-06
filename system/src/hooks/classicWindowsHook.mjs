@@ -1,5 +1,5 @@
 /** Classic windows (styles/classic-windows.css): the old system windows. */
-const CLASSIC_WINDOW = ".app.window-app.fallout:not(.classic-actor):not(.ap-tracker)";
+const CLASSIC_WINDOW = ":is(.app.window-app, .application).fallout:not(.classic-actor)";
 
 /**
  * Keep a classic window marked "cw-scrolls" while its contents are taller
@@ -33,7 +33,7 @@ export const classicWindowsHook = {
 	attach: () => {
 		fallout.debug("Attaching classicWindows hook");
 
-		// Old-style (V1) windows are added straight to the page body
+		// Windows (old V1 and new V2 alike) are added straight to the page body
 		Hooks.once("ready", () => {
 			document.querySelectorAll(CLASSIC_WINDOW).forEach(watch);
 			new MutationObserver(records => {

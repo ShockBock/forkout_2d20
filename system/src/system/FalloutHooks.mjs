@@ -1,36 +1,41 @@
 import { classicWindowsHook } from "../hooks/classicWindowsHook.mjs";
-import { conditionTrackerHook } from "../hooks/conditionTrackerHook.mjs";
 import { diceSoNiceReadyHook } from "../hooks/diceSoNiceReadyHook.mjs";
 import { getChatLogEntryContextHook } from "../hooks/getChatLogEntryContextHook.mjs";
-import { hotbarDropHook } from "../hooks/hotbarDropHook.mjs";
 import { initiativeHooks } from "../hooks/initiativeHooks.mjs";
 import { itemPilesReadyHook } from "../hooks/itemPilesReadyHook.mjs";
 import { preCreateItemHook } from "../hooks/preCreateItemHook.mjs";
 import { readyHook } from "../hooks/readyHook.mjs";
-import { renderChatMessageHTMLHook } from "../hooks/renderChatMessageHTMLHook.mjs";
 import { renderGamePauseHook } from "../hooks/renderGamePauseHook.mjs";
-import { settlementActorUpdateHooks } from "../hooks/settlementActorUpdateHooks.mjs";
 import { setupHook } from "../hooks/setupHook.mjs";
 import { tokenNameSyncHooks } from "../hooks/tokenNameSyncHooks.mjs";
+import * as FalloutClock from "./FalloutClock.mjs";
+import * as FalloutDaylight from "./FalloutDaylight.mjs";
+import { addSettingsSections } from "./FalloutSettingsOrder.mjs";
+import { applyFloatSpeechSettings } from "../settings.mjs";
+import { registerChatHooks } from "./FalloutChat.mjs";
 import { registerCombatSoundHooks } from "./FalloutCombatSounds.mjs";
+import { registerConditionTrackerHooks } from "./FalloutConditionTracker.mjs";
+import { registerMacroHooks } from "./FalloutMacros.mjs";
+import { registerSettlementHooks } from "../documents/FalloutActor.mjs";
 
+/**
+ * Every hook the system listens to is registered from here: the listener
+ * objects in hooks/ and the features' own register functions.
+ * (The control panel and party AP add theirs when they start, on ready.)
+ */
 export const FalloutHooks = {
 	attach: () => {
 		fallout.debug("Attaching hooks");
 
 		const listeners = [
 			classicWindowsHook,
-			conditionTrackerHook,
 			diceSoNiceReadyHook,
 			getChatLogEntryContextHook,
-			hotbarDropHook,
 			initiativeHooks,
 			itemPilesReadyHook,
 			preCreateItemHook,
 			readyHook,
-			renderChatMessageHTMLHook,
 			renderGamePauseHook,
-			settlementActorUpdateHooks,
 			setupHook,
 			tokenNameSyncHooks,
 		];
@@ -39,6 +44,14 @@ export const FalloutHooks = {
 			listener.attach();
 		}
 
+		FalloutClock.initClock();
+		FalloutDaylight.initDaylight();
+		registerChatHooks();
 		registerCombatSoundHooks();
+		registerConditionTrackerHooks();
+		registerMacroHooks();
+		registerSettlementHooks();
+		Hooks.on("renderSettingsConfig", addSettingsSections);
+		Hooks.once("setup", applyFloatSpeechSettings);
 	},
 };

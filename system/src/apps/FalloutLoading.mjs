@@ -1,16 +1,8 @@
-export default class FalloutLoading extends Application {
+import FalloutApplication from "./FalloutApplication.mjs";
 
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout"],
-			resizable: false,
-			width: "auto",
-		});
-	}
+export default class FalloutLoading extends FalloutApplication {
 
-	get template() {
-		return "systems/fallout/templates/apps/loading.hbs";
-	}
+	static TEMPLATE = "systems/fallout/templates/apps/loading.hbs";
 
 	get title() {
 		return game.i18n.localize("FALLOUT.APP.Loading.title");

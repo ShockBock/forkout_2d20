@@ -1,4 +1,8 @@
-export default class FalloutChemDoses extends FormApplication {
+import FalloutApplication from "./FalloutApplication.mjs";
+
+const { DialogV2 } = foundry.applications.api;
+
+export default class FalloutChemDoses extends FalloutApplication {
 
 	constructor(object, options={}) {
 		super(object, options);
@@ -6,22 +10,15 @@ export default class FalloutChemDoses extends FormApplication {
 		this.actor = object;
 	}
 
-	/** @inheritdoc */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "chem-doses"],
-			height: "auto",
-			resizable: true,
-			submitOnChange: true,
-			submitOnClose: true,
-			width: 333,
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		classes: ["chem-doses"],
+		window: { resizable: true },
+		position: { width: 333 },
+		form: { submitOnChange: true },
+	};
 
-	/** @inheritdoc */
-	get template() {
-		return "systems/fallout/templates/apps/chem-doses.hbs";
-	}
+	static TEMPLATE = "systems/fallout/templates/apps/chem-doses.hbs";
 
 	/** @inheritdoc */
 	get title() {
@@ -29,7 +26,6 @@ export default class FalloutChemDoses extends FormApplication {
 		return `${title}: ${this.actor.name}`;
 	}
 
-	/** @override */
 	getData() {
 		const context = super.getData();
 
@@ -46,8 +42,6 @@ export default class FalloutChemDoses extends FormApplication {
 		html.find(".reset-all-button").click(
 			async event => this._onResetAllDoses(event)
 		);
-
-		super.activateListeners(html);
 	}
 
 	async _onDeleteChem(event) {
@@ -60,10 +54,7 @@ export default class FalloutChemDoses extends FormApplication {
 		this.actor.update(updateData);
 	}
 
-	/** @inheritdoc */
-	async _onSubmit(event) {
-		let formData = this._getSubmitData();
-
+	async _updateObject(event, formData) {
 		const updateData = {};
 
 		for (const chemId in formData) {
@@ -80,24 +71,16 @@ export default class FalloutChemDoses extends FormApplication {
 			"systems/fallout/templates/dialogs/are-you-sure.hbs"
 		);
 
-		new Dialog({
-			title: `${game.i18n.localize("FALLOUT.UI.ChemDoses.ConfirmReset")}`,
+		const yes = await DialogV2.confirm({
+			window: { title: game.i18n.localize("FALLOUT.UI.ChemDoses.ConfirmReset") },
 			content: html,
-			buttons: {
-				Yes: {
-					icon: '<i class="fa fa-check"></i>',
-					label: `${game.i18n.localize("FALLOUT.UI.Yes")}`,
-					callback: async () => {
-						this.actor.resetChemDoses();
-					},
-				},
-				Cancel: {
-					icon: '<i class="fa fa-times"></i>',
-					label: `${game.i18n.localize("FALLOUT.UI.Cancel")}`,
-				},
-			},
-			default: "Yes",
-		}).render(true);
+			yes: { label: game.i18n.localize("FALLOUT.UI.Yes"), icon: "fa fa-check", default: true },
+			no: { label: game.i18n.localize("FALLOUT.UI.Cancel"), icon: "fa fa-times" },
+		});
+
+		if (yes) {
+			this.actor.resetChemDoses();
+		}
 	}
 
 }

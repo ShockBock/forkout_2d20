@@ -5,7 +5,246 @@
    embossed Vault-Tec logo at the bottom.
    -------------------------------------------------------------------------- */
 
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) {
+/* --------------------------------------------------------------------------
+   Base form styles for the sheets (classic actor sheets, item, vehicle and
+   scavenging sheets). They were drawn inside Foundry's old (V1) windows,
+   which styled their contents (field heights, checkboxes, headings,
+   spacing); the newer windows don't, so the same base is set here, in the
+   cascade layer Foundry kept those rules in ("compatibility"): above its
+   element styles, below the sheet's own rules.
+   -------------------------------------------------------------------------- */
+
+@layer compatibility {
+	body.game :is(.classic-sheet, .fallout-sheet) {
+		line-height: normal;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) :is(h1, h2, h3, h4) {
+		margin: 0 0 0.5rem;
+		padding: 0;
+		font-family: "Signika", sans-serif;
+		font-weight: normal;
+		line-height: unset;
+		color: inherit;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) h1 {
+		font-size: 2em;
+		border-bottom: 2px solid #782e22;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) h2 {
+		font-size: 1.5em;
+		border-bottom: 1px solid #782e22;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) h3 {
+		font-size: 1.25em;
+		border-bottom: 1px solid #782e22;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) h4 {
+		font-size: revert;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) a {
+		cursor: pointer;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) p {
+		margin: 0.5em 0;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) ol li {
+		margin: unset;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) img {
+		box-sizing: border-box;
+		border: 1px solid #000;
+		border-radius: 2px;
+		max-width: 100%;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) :is(input[type="text"], input[type="number"]) {
+		width: calc(100% - 2px);
+		min-width: 20px;
+		height: 26px;
+		background: rgba(0, 0, 0, 0.05);
+		padding: 1px 3px;
+		margin: 0;
+		color: #191813;
+		font-family: inherit;
+		font-size: inherit;
+		text-align: inherit;
+		line-height: inherit;
+		border: 1px solid #7a7971;
+		border-radius: 3px;
+		user-select: text;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) input:disabled {
+		border: none;
+		color: #4b4a44;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) input[type="checkbox"] {
+		appearance: revert;
+		flex: 0 0 20px;
+		width: 20px;
+		height: 20px;
+		margin: 3px 5px;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) input[type="checkbox"]::before,
+	body.game :is(.classic-sheet, .fallout-sheet) input[type="checkbox"]::after {
+		content: none;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) select {
+		width: auto;
+		height: 27px;
+		background: rgba(0, 0, 0, 0.05);
+		border: 1px solid #7a7971;
+		border-radius: 3px;
+		padding: 0 3px;
+		text-overflow: ellipsis;
+		font-family: inherit;
+		font-size: inherit;
+		color: inherit;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) option {
+		font-family: inherit;
+		background: #dad8cc;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) button {
+		display: unset;
+		width: 100%;
+		height: unset;
+		min-height: unset;
+		margin: 0 1px;
+		padding: revert;
+		background: rgba(255, 255, 240, 0.8);
+		border: 1px solid #b5b3a4;
+		border-radius: 3px;
+		font-size: 0.875rem;
+		line-height: 28px;
+		font-family: "Signika", sans-serif;
+		cursor: pointer;
+		color: revert;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) button > i {
+		margin-right: 3px;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .flexcol > * {
+		flex: 1 1 0%;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .editor {
+		position: relative;
+		max-height: 100%;
+		max-width: 100%;
+		overflow: auto;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .tabs {
+		display: flex;
+		flex-flow: row;
+		align-items: center;
+		justify-content: space-around;
+		gap: 0;
+		line-height: unset;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .tabs.sheet-tabs {
+		margin: 4px 0;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .tabs.sheet-tabs [data-tab] {
+		padding: 8px 12px;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .tabs > [data-tab].active {
+		text-shadow: 0 0 10px #ff0000;
+	}
+
+	body.game :is(.classic-sheet, .fallout-sheet) .flexrow {
+		align-items: initial;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) ul li {
+		margin: unset;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) p:empty {
+		min-height: 1rem;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) button > * {
+		cursor: inherit;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) button.icon {
+		font-family: var(--font-awesome);
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) input[type="checkbox"]:checked {
+		accent-color: #666;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .editor-content * {
+		user-select: text;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) :is(a.content-link, a.inline-roll) {
+		background: #ddd;
+		padding: 1px 4px;
+		border: 1px solid #4b4a44;
+		border-radius: 2px;
+		white-space: nowrap;
+		word-break: break-all;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) :is(a.content-link, a.inline-roll) i {
+		color: #7a7971;
+		margin-right: 0.25em;
+	}
+
+	/* tables */
+	body.game :is(.classic-sheet, .fallout-sheet) table {
+		width: 100%;
+		border-collapse: collapse;
+		background: rgba(0, 0, 0, 0.05);
+		border-top: 1px solid #7a7971;
+		border-bottom: 1px solid #7a7971;
+		margin: 0.5em 0;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) table thead {
+		background: rgba(0, 0, 0, 0.5);
+		color: #f0f0e0;
+		text-shadow: 1px 1px #000;
+		border-bottom: 1px solid #000;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) table tr:nth-child(2n) {
+		background-color: rgba(255, 255, 255, 0.2);
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) table :is(td, th) {
+		padding: 0.25em 0;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) table td:first-child {
+		padding-left: 2px;
+	}
+
+	/* sheet header (image, name) and tabs */
+	body.game :is(.classic-sheet, .fallout-sheet) header.sheet-header {
+		display: flex;
+		align-items: center;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) header.sheet-header img {
+		flex: 0 0 64px;
+		height: 64px;
+		margin-right: 6px;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) header.sheet-header h1 {
+		flex: 1 1 0%;
+		margin: 0;
+		border-bottom: none;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) header.sheet-header h1 input {
+		width: 96%;
+		height: 48px;
+		margin: 8px 2%;
+		line-height: 48px;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) nav.sheet-tabs {
+		border-top: 1px solid #b5b3a4;
+		border-bottom: 1px solid #b5b3a4;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) img[data-edit] {
+		cursor: pointer;
+	}
+	body.game :is(.classic-sheet, .fallout-sheet) .editor-content {
+		height: 100%;
+		overflow-y: auto;
+		word-break: break-word;
+	}
+}
+
+
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) {
 	--cw-bevel: 7px;
 	--cw-rivet: 15px;
 	--cw-logo-w: 150px;
@@ -26,26 +265,26 @@
    ("cw-scrolls", set by hooks/classicWindowsHook.mjs) the window is widened by
    the scroll bar's black gutter (content-box sizing plus padding on the
    right), so the contents keep their width; otherwise there is no gutter. */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) {
 	box-sizing: content-box;
 	padding: 0;
 }
-.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) {
+:is(.app.window-app, .application).fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) {
 	padding-right: var(--cw-gutter);
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-header {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) > .window-header {
 	background: #000;
 	border: none;
 	margin: 0;
 }
-.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-header,
-.app.window-app.fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-content {
+:is(.app.window-app, .application).fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-header,
+:is(.app.window-app, .application).fallout.cw-scrolls:not(.classic-actor):not(.ap-tracker) > .window-content {
 	margin-right: calc(var(--cw-gutter) * -1);
 }
 
 /* Foundry's resize handle (the diagonal arrows) without its box, so the
    bottom-right rivet shows through */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-resizable-handle {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) > :is(.window-resizable-handle, .window-resize-handle) {
 	background: none;
 	border: none;
 }
@@ -55,7 +294,7 @@
    the contents, so a tall window shows the bottom of its bevel only when
    scrolled down to it. The scroll bar runs down the black gutter at the
    right edge, outside the plate. */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) > .window-content {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) > .window-content {
 	--cw-rivet-img: url("../assets/ui/window/rivet.webp");
 	--cw-lit: rgba(255, 255, 255, 0.15);
 	--cw-shade: rgba(0, 0, 0, 0.65);
@@ -82,17 +321,75 @@
 	scrollbar-width: thin;
 	scrollbar-color: var(--color-scrollbar, #782e22) #000;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .window-content > form {
 	background: none;
 	display: flex;
 	flex-direction: column;
 	flex: 1 0 auto;
 	min-height: 100%;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form > .sheet-body {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .window-content > form > .sheet-body {
 	flex: 1 0 auto;
 	display: flex;
 	flex-direction: column;
+}
+
+/* Sheets may be as tall as the screen, as the old ones were (Foundry keeps
+   V2 windows above the hotbar) */
+.application.fallout.sheet {
+	max-height: 100vh;
+}
+
+/* The newer (V2) windows have no inner form: their content holds the
+   template's root directly, and the logo ends the content itself. */
+.application.fallout:not(.classic-actor):not(.ap-tracker) > .window-content {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden auto;
+}
+.application.fallout:not(.classic-actor):not(.ap-tracker) > .window-content > * {
+	flex: none;
+}
+.application.fallout:not(.classic-actor):not(.ap-tracker) > .window-content > .fallout-sheet {
+	background: none;
+	min-width: 0; /* the window has the sheet's minimum width */
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+	padding: 8px;
+}
+.application.fallout:not(.classic-actor):not(.ap-tracker) > .window-content > :is(.sheet-body, .fallout-sheet > .sheet-body) {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+}
+
+/* The small windows get the same base as the sheets (headings, checkboxes) */
+@layer compatibility {
+	/* Headings sized as in the old windows (Foundry gives V2 windows its larger
+	   page headings) */
+	:where(.application.fallout:not(.classic-actor) .window-content) :is(h1, h2, h3, h4) {
+		margin: 0 0 0.5rem;
+		padding: 0;
+		font-weight: normal;
+	}
+	:where(.application.fallout:not(.classic-actor) .window-content) h1 { font-size: 2em; }
+	:where(.application.fallout:not(.classic-actor) .window-content) h2 { font-size: 1.5em; }
+	:where(.application.fallout:not(.classic-actor) .window-content) h3 { font-size: 1.25em; }
+	:where(.application.fallout:not(.classic-actor) .window-content) h4 { font-size: 1em; }
+
+	/* Plain checkboxes, as in the old windows (not Foundry's V2 icon boxes) */
+	.application.fallout:not(.classic-actor) .window-content input[type="checkbox"] {
+		appearance: revert;
+		flex: 0 0 20px;
+		width: 20px;
+		height: 20px;
+		margin: 3px 5px;
+	}
+	.application.fallout:not(.classic-actor) .window-content input[type="checkbox"]::before,
+	.application.fallout:not(.classic-actor) .window-content input[type="checkbox"]::after {
+		content: none;
+	}
 }
 
 /* Embossed logo: a grey map of the rendered logo (vault_tec_emboss_map.webp,
@@ -100,7 +397,8 @@
    plate as it is; a thin highlight lightens it a little; the edges shade it
    strongly. It ends the window's contents, so it follows them down and is
    scrolled to when the window is too short for both. */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .window-content > form::after {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .window-content > form::after,
+.application.fallout:not(.classic-actor):not(.ap-tracker) > .window-content::after {
 	content: "";
 	display: block;
 	flex: none;
@@ -116,71 +414,71 @@
 /* Description editors fill the height the tab has free: the tab is a
    column, and the last block in it, when it holds the editor, grows down
    through its wrappers (.description-field, .resource-row) to the editor. */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> :last-child .editor),
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> .editor:last-child) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> :last-child .editor),
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active:has(> .editor:last-child) {
 	flex: 1 0 auto;
 	display: flex;
 	flex-direction: column;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor),
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) :is(.description-field, .resource-row):has(.editor) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor),
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) :is(.description-field, .resource-row):has(.editor) {
 	flex: 1 0 auto;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
 	height: auto;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) .editor,
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor:last-child {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > :last-child:has(.editor) .editor,
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active > .editor:last-child {
 	flex: 1 0 auto;
 	display: flex;
 	flex-direction: column;
 	height: auto;
 	min-height: 150px;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) > :is(.editor-content, .editor-container) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) > :is(.editor-content, .editor-container) {
 	flex: 1 0 auto;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) .editor-content {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .sheet-body > .tab.active :is(.editor:last-child, :last-child .editor) .editor-content {
 	height: auto;
 	min-height: 150px;
 }
 
 /* Editor toolbar wraps rather than running off the edge */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .editor-menu {
 	flex-wrap: wrap;
 	height: auto;
 }
 
 /* Editor toolbar in white (its drop-down lists keep their own colours) */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown),
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown) > :is(i, span) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown),
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .editor-menu :is(button, .pm-dropdown) > :is(i, span) {
 	color: #fff;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu button.active {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .editor-menu button.active {
 	background: rgba(255, 255, 255, 0.2);
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .editor-menu .pm-dropdown ul {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .editor-menu .pm-dropdown ul {
 	color: initial;
 }
 
 /* The original blue on controls inside these windows */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :is(select, select option) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) :is(select, select option) {
 	background-color: var(--cw-blue);
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label:not(.active, .disable) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .toggle-label:not(.active, .disable) {
 	background-color: var(--cw-blue);
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) select option {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) select option {
 	background-color: #2a2822;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .color-prim-contra {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .color-prim-contra {
 	color: #2a2822;
 }
 
 /* White text instead of the original yellow (active tabs and toggles keep
    their own colours) */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :where(
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) :where(
 	.window-content, input[type=text], input[type=number], textarea, select, select option,
 	label, h1, h2, h3, h4, h5, .resource-label, .field-label, .color-prim, .content-link,
 	.content-link .fas, .items-list, .item, .box, .tab-switch, .condition-meters,
@@ -188,23 +486,23 @@
 ):not(.active) {
 	color: #fff;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) :is(input[type=text], input[type=number]) {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) :is(input[type=text], input[type=number]) {
 	border-bottom-color: rgba(255, 255, 255, 0.6);
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .color-secondary {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .color-secondary {
 	color: rgba(255, 255, 255, 0.6);
 }
 /* Damage type toggles: off white, on green, disabled red (on black) */
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .toggle-label {
 	color: #fff;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.active {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.active {
 	color: greenyellow;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.disable {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .toggle-label.disable {
 	color: indianred;
 }
-.app.window-app.fallout:not(.classic-actor):not(.ap-tracker) .toggle-label label {
+:is(.app.window-app, .application).fallout:not(.classic-actor):not(.ap-tracker) .toggle-label label {
 	color: inherit;
 }
 
@@ -213,13 +511,13 @@
    sheet to fit the window, the icon as tall as the text), the name edited in
    place; tabs share the width evenly; the four values centred.
    -------------------------------------------------------------------------- */
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header {
 	flex-direction: column;
 	flex-wrap: nowrap;
 	align-items: stretch;
 	overflow: visible;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .item-title {
 	--item-title-size: 40px;
 	position: relative;
 	display: flex;
@@ -230,7 +528,7 @@
 	padding: 0 0 4px;
 	border-bottom: 1px solid rgb(181, 179, 164);
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .profile-img {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .profile-img {
 	position: absolute;
 	left: 0;
 	top: calc(50% - 2px);
@@ -241,7 +539,7 @@
 	margin: 0;
 	object-fit: contain;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name {
 	flex: none;
 	min-width: 0;
 	max-width: 100%;
@@ -258,33 +556,33 @@
 	font-size: var(--item-title-size);
 	line-height: 1.1;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name:is(:hover, :focus) {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .item-title-name:is(:hover, :focus) {
 	outline: none;
 	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.4);
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .chaty {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .item-title .chaty {
 	position: absolute;
 	right: 0;
 	top: 50%;
 	transform: translateY(-50%);
 	width: auto;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .header-fields {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .header-fields {
 	width: 100%;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns {
 	justify-items: center;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns .resource-label {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-header .grid-4-columns .resource-label {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs {
 	display: flex;
 }
-.app.window-app.fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs > .item {
+:is(.app.window-app, .application).fallout.item:not(.classic-actor):not(.ap-tracker) .sheet-tabs > .item {
 	flex: 1 1 auto;
 	text-align: center;
 	white-space: nowrap;

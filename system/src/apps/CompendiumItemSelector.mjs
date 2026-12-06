@@ -1,4 +1,6 @@
-export default class CompendiumItemSelector extends FormApplication {
+import FalloutApplication from "./FalloutApplication.mjs";
+
+export default class CompendiumItemSelector extends FalloutApplication {
 
 	availableItems = [];
 
@@ -14,27 +16,17 @@ export default class CompendiumItemSelector extends FormApplication {
 		super(object, options);
 	}
 
-	static get defaultOptions() {
-		const options = super.defaultOptions;
-
-		foundry.utils.mergeObject(options, {
-			classes: ["fallout"],
-			height: "auto",
-			width: 320,
-			closeOnSubmit: false,
-			submitOnChange: true,
-		});
-
-		return options;
-	}
+	static DEFAULT_OPTIONS = {
+		tag: "form",
+		position: { width: 320 },
+		form: { submitOnChange: true, closeOnSubmit: false },
+	};
 
 	get prompt() {
 		return game.i18n.localize("FALLOUT.Form.SelectCompendiumItem.prompt");
 	}
 
-	get template() {
-		return "systems/fallout/templates/apps/compendium-item-selector.hbs";
-	}
+	static TEMPLATE = "systems/fallout/templates/apps/compendium-item-selector.hbs";
 
 	get title() {
 		return game.i18n.localize("FALLOUT.Form.SelectCompendiumItem.title");
@@ -49,7 +41,8 @@ export default class CompendiumItemSelector extends FormApplication {
 	}
 
 	async _getAvailableItems() {
-		const loadingDialog = new fallout.FalloutLoading().render(true);
+		const loadingDialog = new fallout.FalloutLoading();
+		loadingDialog.render(true);
 
 		const availableItems = await this.getAvailableItems() ?? [];
 		this.itemsLoaded = true;
@@ -78,8 +71,6 @@ export default class CompendiumItemSelector extends FormApplication {
 
 	activateListeners(html) {
 		html.find(".remove-item").click(event => this._onRemoveItem(event));
-
-		super.activateListeners(html);
 	}
 
 	async decorateName(item) {

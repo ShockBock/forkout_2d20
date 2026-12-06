@@ -2,21 +2,11 @@ import FalloutBaseActorSheet from "./FalloutBaseActorSheet.mjs";
 
 export default class FalloutVehicleSheet extends FalloutBaseActorSheet {
 
-	/** @override */
-	static get defaultOptions() {
-		return foundry.utils.mergeObject(super.defaultOptions, {
-			classes: ["fallout", "sheet", "vehicle"],
-			width: 700,
-			height: 710,
-			tabs: [
-				{
-					navSelector: ".sheet-tabs",
-					contentSelector: ".sheet-body",
-					initial: this.initialTab,
-				},
-			],
-		});
-	}
+	static DEFAULT_OPTIONS = {
+		position: { width: 700, height: 710 },
+	};
+
+	static SHEET_CLASSES = ["fallout", "sheet", "vehicle"];
 
 
 	/** @override */
@@ -303,7 +293,7 @@ export default class FalloutVehicleSheet extends FalloutBaseActorSheet {
 
 		// REDUCE AMMO
 		const autoCalculateAmmo = game.settings.get(
-			"fallout", "automaticAmmunitionCalculation"
+			SYSTEM_ID, "automaticAmmunitionCalculation"
 		);
 
 		const actorCanUseAmmo =
