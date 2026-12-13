@@ -1,0 +1,23 @@
+<div class="{{cssClass}} {{actor.type}} classic-sheet">
+
+	{{> actor/classic/partials/frame }}
+	{{> actor/classic/partials/scavenging-info }}
+
+	<section class="classic-screen classic-screen-main" data-screen="main">
+		<div class="classic-sweep" aria-hidden="true"></div>
+		<div class="classic-zoom">
+		<div class="sheet-body">
+			{{> actor/classic/tabs/scavenging-details }}
+			{{> actor/classic/tabs/scavenging-items }}
+			{{> actor/classic/tabs/scavenging-hazards }}
+			<div class="tab data pc-data" data-group="primary" data-tab="notes">
+				<section class="pc-data-bio">
+					{{falloutEditor notesHTML editable=editable target="system.notes"}}
+				</section>
+			</div>
+		</div>
+		</div>
+	</section>
+
+	<div class="classic-scanlines" aria-hidden="true"></div>
+</div>

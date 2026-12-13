@@ -1,0 +1,12 @@
+<div class="fallout-chat-message yield-check">
+	<div class="content">
+		<h2 class="yield-check-kind" style="--len: {{lens.kind}}">{{kind}}</h2>
+		<h2 class="yield-check-title" style="--len: {{lens.item}}">{{item}}</h2>
+		<div class="yield-check-plaq" style="--len: {{lens.character}}">{{character}}</div>
+		<div class="yield-check-test">{{test}}</div>
+		{{#if note}}<div class="yield-check-test">{{note}}</div>{{/if}}
+		<button type="button" class="yield-check-roll">
+			<i class="fas fa-dice-d20"></i> {{localize "FALLOUT.UI.RollSkill"}}
+		</button>
+	</div>
+</div>

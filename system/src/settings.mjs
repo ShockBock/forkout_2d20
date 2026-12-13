@@ -5,6 +5,26 @@ import { registerCombatSoundSettings } from "./system/FalloutCombatSounds.mjs";
 import ControlPanel from "./apps/ControlPanel.mjs";
 
 export default function registerSettings() {
+	// Forkout's language in this browser: mirrors Foundry's own Language
+	// setting, which it sets (and reloads) when changed here
+	game.settings.register(SYSTEM_ID, "language", {
+		name: "FALLOUT.SETTINGS.language.name",
+		hint: "FALLOUT.SETTINGS.language.hint",
+		scope: "client",
+		config: true,
+		type: String,
+		choices: Object.fromEntries(
+			[...game.system.languages].map(l => [l.lang, l.name])
+		),
+		default: "en",
+		onChange: async value => {
+			if (value !== game.settings.get("core", "language")) {
+				await game.settings.set("core", "language", value);
+				foundry.utils.debouncedReload();
+			}
+		},
+	});
+
 	// -------------------
 	//  INTERNAL SETTINGS
 	// -------------------
@@ -52,18 +72,18 @@ export default function registerSettings() {
 		choices: { normal: "Normal", hot: "Hot", cold: "Cold" },
 	});
 	game.settings.registerMenu(SYSTEM_ID, "dateTime", {
-		name: "Date and Time",
-		label: "Set Date and Time",
-		hint: "Game date, time and clock speed.",
+		name: "FALLOUT.SETTINGS.dateTime.name",
+		label: "FALLOUT.SETTINGS.dateTime.label",
+		hint: "FALLOUT.SETTINGS.dateTime.hint",
 		icon: "fa-solid fa-clock",
 		type: fallout.apps.FalloutDateTime,
 		restricted: true,
 	});
 
 	game.settings.registerMenu(SYSTEM_ID, "moduleArtConfiguration", {
-		name: "Module-provided Art",
-		label: "Configure Art",
-		hint: "Configure which module-provided art should be used",
+		name: "FALLOUT.SETTINGS.moduleArtConfiguration.name",
+		label: "FALLOUT.SETTINGS.moduleArtConfiguration.label",
+		hint: "FALLOUT.SETTINGS.moduleArtConfiguration.hint",
 		icon: "fa-solid fa-palette",
 		type: FalloutModuleArtConfig,
 		restricted: true,
@@ -86,9 +106,9 @@ export default function registerSettings() {
 	// ---------------------
 	//
 	game.settings.registerMenu(SYSTEM_ID, "scavenging", {
-		name: "Scavenging Settings",
-		hint: "Configuration settings related to the roll tables used for Scavenging Locations",
-		label: "Configure Scavenging Settings",
+		name: "FALLOUT.SETTINGS.scavenging.name",
+		hint: "FALLOUT.SETTINGS.scavenging.hint",
+		label: "FALLOUT.SETTINGS.scavenging.label",
 		icon: "fa-solid fa-magnifying-glass",
 		type: fallout.apps.ScavengingTableSettings,
 		restricted: true,
@@ -100,9 +120,9 @@ export default function registerSettings() {
 	// ----------------
 	//
 	game.settings.registerMenu(SYSTEM_ID, "sources", {
-		name: "Source Filter",
-		hint: "If populated, only sources included in this list will be used by any part of the system which automatically pulls items from Compendiums. Items with no Source set will always be included.",
-		label: "Configure Source Filter",
+		name: "FALLOUT.SETTINGS.sources.name",
+		hint: "FALLOUT.SETTINGS.sources.hint",
+		label: "FALLOUT.SETTINGS.sources.label",
 		icon: "fa-solid fa-book",
 		type: fallout.apps.SourceFilterSettings,
 		restricted: true,
@@ -114,8 +134,8 @@ export default function registerSettings() {
 	// -----------------
 	//
 	game.settings.register(SYSTEM_ID, "gmMomentumShowToPlayers", {
-		name: "Show Overseer AP To Players",
-		hint: "Shows the Overseer's AP window to everyone. Requires refresh on the players side.",
+		name: "FALLOUT.SETTINGS.gmMomentumShowToPlayers.name",
+		hint: "FALLOUT.SETTINGS.gmMomentumShowToPlayers.hint",
 		scope: "world",
 		config: true,
 		default: false,
@@ -123,8 +143,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "maxAppShowToPlayers", {
-		name: "Players Can Setup Max AP",
-		hint: "Allows players to settup the Party's MAX AP. Requires refresh on the players side.",
+		name: "FALLOUT.SETTINGS.maxAppShowToPlayers.name",
+		hint: "FALLOUT.SETTINGS.maxAppShowToPlayers.hint",
 		scope: "world",
 		config: true,
 		default: false,
@@ -132,8 +152,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "automaticAmmunitionCalculation", {
-		name: "Ammunition Calculation",
-		hint: "Automatically decreases the ammunition count on the character sheet for weapon Items that have the Ammo field populated. Ammunition is decreased: 1. on the initial shot (d20 roll dialog) 2. when adding more dice to the DC (d6 roll dialog) 3. when adding more dice to a previously-rolled DC result (-Add- button in Chat Dialog). It takes in to the account Gatling (x10 ammo consumed) quality. It does NOT automatically reduce the ammo for the Burst effects, Gun-Fu perk, nor for the Accurate qulity.",
+		name: "FALLOUT.SETTINGS.automaticAmmunitionCalculation.name",
+		hint: "FALLOUT.SETTINGS.automaticAmmunitionCalculation.hint",
 		scope: "world",
 		config: true,
 		default: true,
@@ -141,8 +161,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "applyWearAndTearToWeaponDamage", {
-		name: "Apply Wear and Tear to Weapon Damage",
-		hint: "Automatically decrease weapon damage dice by the amount of Wear and Tear on the weapon. Weapons become broken if their Base Damage, minus any Wear and Tear, is reduced to zero.",
+		name: "FALLOUT.SETTINGS.applyWearAndTearToWeaponDamage.name",
+		hint: "FALLOUT.SETTINGS.applyWearAndTearToWeaponDamage.hint",
 		scope: "world",
 		config: true,
 		default: true,
@@ -150,8 +170,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "syncConditionsWithWorldClock", {
-		name: "Sync Conditions with World Clock",
-		hint: "Player Hunger, Thirst and Sleep follow the game clock (Date and Time).",
+		name: "FALLOUT.SETTINGS.syncConditionsWithWorldClock.name",
+		hint: "FALLOUT.SETTINGS.syncConditionsWithWorldClock.hint",
 		scope: "world",
 		config: true,
 		default: true,
@@ -159,8 +179,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "maxConditionCheckTimeJump", {
-		name: "Max Time Jump (hours)",
-		hint: "A single time change bigger than this is ignored by Hunger, Thirst and Sleep (e.g. setting a new campaign date).",
+		name: "FALLOUT.SETTINGS.maxConditionCheckTimeJump.name",
+		hint: "FALLOUT.SETTINGS.maxConditionCheckTimeJump.hint",
 		scope: "world",
 		config: true,
 		default: 168,
@@ -168,8 +188,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "conditionsSkipMissingPlayers", {
-		name: "Conditions Skip Missing Players",
-		hint: "Skip characters owned by players who are not logged in when changing party condition levels.",
+		name: "FALLOUT.SETTINGS.conditionsSkipMissingPlayers.name",
+		hint: "FALLOUT.SETTINGS.conditionsSkipMissingPlayers.hint",
 		scope: "world",
 		config: true,
 		default: true,
@@ -181,8 +201,8 @@ export default function registerSettings() {
 
 	// Float speech: in-character chat over a token's head (FalloutChatBubbles)
 	game.settings.register(SYSTEM_ID, "floatSpeechFontSize", {
-		name: "Font Size",
-		hint: "Size of float speech text (px).",
+		name: "FALLOUT.SETTINGS.floatSpeechFontSize.name",
+		hint: "FALLOUT.SETTINGS.floatSpeechFontSize.hint",
 		scope: "world",
 		config: true,
 		default: 16,
@@ -192,8 +212,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "floatSpeechHeight", {
-		name: "Height Above Token",
-		hint: "Gap between the token and its float speech (px).",
+		name: "FALLOUT.SETTINGS.floatSpeechHeight.name",
+		hint: "FALLOUT.SETTINGS.floatSpeechHeight.hint",
 		scope: "world",
 		config: true,
 		default: 8,
@@ -202,8 +222,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "floatSpeechDuration", {
-		name: "Duration",
-		hint: "Seconds on screen. 0: by length, as Foundry times it.",
+		name: "FALLOUT.SETTINGS.floatSpeechDuration.name",
+		hint: "FALLOUT.SETTINGS.floatSpeechDuration.hint",
 		scope: "world",
 		config: true,
 		default: 5,
@@ -212,8 +232,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "useVariableInitiative", {
-		name: "Use Variable Initiative",
-		hint: "If enabled the Variable Initiative method as detailed in the Gamemaster's Guide will be used instead of the base game's fixed initiative method.",
+		name: "FALLOUT.SETTINGS.useVariableInitiative.name",
+		hint: "FALLOUT.SETTINGS.useVariableInitiative.hint",
 		scope: "world",
 		config: true,
 		default: false,
@@ -227,22 +247,22 @@ export default function registerSettings() {
 	// -----------------------------------
 	//
 	game.settings.register(SYSTEM_ID, "carryUnit", {
-		name: "Weight unit",
-		hint: "The weight calculation formula will be different depending on the unit chosen",
+		name: "FALLOUT.SETTINGS.carryUnit.name",
+		hint: "FALLOUT.SETTINGS.carryUnit.hint",
 		scope: "world",
 		config: true,
 		default: "lbs",
 		type: String,
 		choices: {
-			lbs: "Lbs",
-			kgs: "Kgs",
+			lbs: "FALLOUT.SETTINGS.carryUnit.lbs",
+			kgs: "FALLOUT.SETTINGS.carryUnit.kgs",
 		},
 		requiresReload: true,
 	});
 
 	game.settings.register(SYSTEM_ID, "carryBase", {
-		name: "Base Carry Weight (Characters)",
-		hint: "The base carry weight for characters before any STR modifiers are applied",
+		name: "FALLOUT.SETTINGS.carryBase.name",
+		hint: "FALLOUT.SETTINGS.carryBase.hint",
 		scope: "world",
 		config: true,
 		default: 150,
@@ -251,8 +271,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "carryBaseRobot", {
-		name: "Base Carry Weight (Robots)",
-		hint: "The base carry weight for robots before any STR modifiers are applied",
+		name: "FALLOUT.SETTINGS.carryBaseRobot.name",
+		hint: "FALLOUT.SETTINGS.carryBaseRobot.hint",
 		scope: "world",
 		config: true,
 		default: 150,
@@ -261,8 +281,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "baseSettlementStorage", {
-		name: "Base Storage for Settlements",
-		hint: "The base storage available at settlements before any modifiers from structures are applied",
+		name: "FALLOUT.SETTINGS.baseSettlementStorage.name",
+		hint: "FALLOUT.SETTINGS.baseSettlementStorage.hint",
 		scope: "world",
 		config: true,
 		default: 300,
@@ -271,8 +291,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "deleteExhaustedConsumables", {
-		name: "Delete consumed items that are reduced to quantity zero",
-		hint: "By default the system will not delete items that are reduced to a quantity of zero when consumed.  Check this option if you prefer the old behaviour of deleting exhausted items.",
+		name: "FALLOUT.SETTINGS.deleteExhaustedConsumables.name",
+		hint: "FALLOUT.SETTINGS.deleteExhaustedConsumables.hint",
 		scope: "world",
 		type: Boolean,
 		config: true,
@@ -281,8 +301,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "disableAutoXpTarget", {
-		name: "Disable Auto-calculated Player Level XP",
-		hint: "By default the system will auto-calculate the next level target XP for player characters based on the core rulebook.  Check this if would prefer to populate these values manually.",
+		name: "FALLOUT.SETTINGS.disableAutoXpTarget.name",
+		hint: "FALLOUT.SETTINGS.disableAutoXpTarget.hint",
 		scope: "world",
 		type: Boolean,
 		config: true,
@@ -291,8 +311,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "disableAutoDerivedStats", {
-		name: "Disable Auto-calculated Player Derived Stats",
-		hint: "By default the system will auto-calculate derived stats for player characters based on the core rulebook.  Check this if would prefer to populate these values manually.",
+		name: "FALLOUT.SETTINGS.disableAutoDerivedStats.name",
+		hint: "FALLOUT.SETTINGS.disableAutoDerivedStats.hint",
 		scope: "world",
 		type: Boolean,
 		config: true,
@@ -301,8 +321,8 @@ export default function registerSettings() {
 	});
 
 	game.settings.register(SYSTEM_ID, "disableAutoXpReward", {
-		name: "Disable Auto-calculated NPC XP Reward",
-		hint: "By default the system will auto-calculate the XP reward level of an NPC based on the core rulebook.  Check this if would prefer to populate these values manually.",
+		name: "FALLOUT.SETTINGS.disableAutoXpReward.name",
+		hint: "FALLOUT.SETTINGS.disableAutoXpReward.hint",
 		scope: "world",
 		type: Boolean,
 		config: true,
@@ -332,8 +352,8 @@ export default function registerSettings() {
 	// ----------------
 	//
 	game.settings.register(SYSTEM_ID, "debugEnabled", {
-		name: "Enable/Disable Debug",
-		hint: "Enable or Disable additional debug features",
+		name: "FALLOUT.SETTINGS.debugEnabled.name",
+		hint: "FALLOUT.SETTINGS.debugEnabled.hint",
 		scope: "world",
 		type: Boolean,
 		config: true,

@@ -1,0 +1,41 @@
+{{!-- Info screen for scavenging locations: the game date along the top,
+      then the search summary and the location's category, scale, degree and level --}}
+<section class="classic-screen classic-screen-info" data-screen="info">
+	<div class="classic-sweep" aria-hidden="true"></div>
+	<div class="classic-zoom">
+	<div class="classic-id classic-id-scavenging">
+		<div class="classic-date"></div>
+		<div class="scav-summary">{{searchSummary}}</div>
+		{{#if searchedOut}}
+			<a class="scav-searched-out" data-tooltip="{{#if isGM}}{{localize 'FALLOUT.UI.SearchedOutClear'}}{{/if}}">
+				{{localize "FALLOUT.UI.SearchedOut"}}
+			</a>
+		{{/if}}
+		<div class="classic-stats">
+			<div class="classic-stat classic-stat-wide">
+				<label>{{localize "FALLOUT.TEMPLATES.Category"}}</label>
+				<select name="system.category">
+					<option value="">{{localize "FALLOUT.LOCATION_CATEGORY.custom"}}</option>
+					{{selectOptions FALLOUT.LOCATION_CATEGORY selected=system.category}}
+				</select>
+			</div>
+			<div class="classic-stat classic-stat-wide">
+				<label>{{localize "FALLOUT.TEMPLATES.Scale"}}</label>
+				<select name="system.scale">
+					{{selectOptions FALLOUT.LOCATION_SCALE selected=system.scale}}
+				</select>
+			</div>
+			<div class="classic-stat classic-stat-wide">
+				<label>{{localize "FALLOUT.TEMPLATES.Degree"}}</label>
+				<select name="system.degree">
+					{{selectOptions FALLOUT.SEARCHED_DEGREE selected=system.degree}}
+				</select>
+			</div>
+			<div class="classic-stat classic-stat-wide">
+				<label>{{localize "FALLOUT.LEVEL.Level"}}</label>
+				<input data-dtype="Number" name="system.level" type="number" value="{{system.level}}">
+			</div>
+		</div>
+	</div>
+	</div>
+</section>

@@ -21,6 +21,7 @@ export const MAX_RATE = 3600;
 
 /** Day of the week abbreviations, Sunday first (as Date.getUTCDay counts). */
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Weds", "Thu", "Fri", "Sat"];
+const WEEKDAYS_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const cal = () => game.time.calendar;
 const pad = n => String(n).padStart(2, "0");
@@ -33,8 +34,8 @@ export function registerClockSettings() {
 		scope: "world", config: false, type: Boolean, default: false,
 	});
 	game.settings.register(SYSTEM_ID, "clockPaused", {
-		name: "Pause In-game Time",
-		hint: "The game clock stands still while the game runs.",
+		name: "FALLOUT.SETTINGS.clockPaused.name",
+		hint: "FALLOUT.SETTINGS.clockPaused.hint",
 		scope: "world",
 		config: true,
 		type: Boolean,
@@ -53,7 +54,36 @@ export function monthDays(year, m) {
 }
 
 /** Month names, January first. */
-export const monthNames = () => cal().months.values.map(m => game.i18n.localize(m.name));
+export const monthNames = () => {
+	const months = cal().months.values;
+	if (game.i18n.lang === "en" || months.length !== 12) {
+		return months.map(m => game.i18n.localize(m.name));
+	}
+	const f = new Intl.DateTimeFormat(intlLocale(), { month: "long", timeZone: "UTC" });
+	return months.map((m, i) => f.format(Date.UTC(2000, i, 1)));
+};
+
+/** The Intl locale of Foundry's language ("cn" is Foundry's code for Simplified Chinese). */
+const intlLocale = () => ({ cn: "zh-CN" })[game.i18n.lang] ?? game.i18n.lang;
+
+/** "28 June 2162"; other languages in their own order and grammar. */
+function dateText(d) {
+	if (game.i18n.lang === "en" || cal().months.values.length !== 12) {
+		return `${d.day} ${monthNames()[d.month]} ${d.year}`;
+	}
+	const date = new Date(Date.UTC(2000, d.month, d.day));
+	date.setUTCFullYear(d.year);
+	return new Intl.DateTimeFormat(intlLocale(), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+}
+
+/** Weekday name of a date: English keeps its own abbreviations, other languages use Intl. */
+function weekdayName(d, weekday) {
+	const date = Date.UTC(d.year, d.month, d.day);
+	if (game.i18n.lang === "en") {
+		return (weekday === "long" ? WEEKDAYS_LONG : WEEKDAYS)[new Date(date).getUTCDay()];
+	}
+	return new Intl.DateTimeFormat(intlLocale(), { weekday, timeZone: "UTC" }).format(date);
+}
 
 /** {year, month (0-based), day (1-based), hour, minute} of a world time (seconds). */
 export function dateOf(time = game.time.worldTime) {
@@ -73,10 +103,10 @@ export function timeOf({ year, month, day, hour = 0, minute = 0 }) {
 }
 
 /** The day of the week, by the real Gregorian calendar (28 June 2162 is a Monday). */
-export const weekdayOf = d => WEEKDAYS[new Date(Date.UTC(d.year, d.month, d.day)).getUTCDay()];
+export const weekdayOf = d => weekdayName(d, "short");
 
 /** "Mon 28 June 2162" */
-export const formatDay = (d = dateOf()) => `${weekdayOf(d)} ${d.day} ${monthNames()[d.month]} ${d.year}`;
+export const formatDay = (d = dateOf()) => `${weekdayOf(d)} ${dateText(d)}`;
 
 /** "Mon 28 June 2162 - 07:00" */
 export const formatDate = (d = dateOf()) => `${formatDay(d)} - ${pad(d.hour)}:${pad(d.minute)}`;
@@ -124,14 +154,38 @@ async function tick() {
 /** "Mon 28 June 2162  07:00", as the character sheet shows it. */
 export const formatSheetDate = (d = dateOf()) => `${formatDay(d)}  ${pad(d.hour)}:${pad(d.minute)}`;
 
-/** Put the date and time on every open classic character sheet. */
-export function refreshSheetDates() {
+
+/** Day, date and time apart, for the large clock on the classic info screens. */
+export function clockParts(d = dateOf()) {
+	return {
+		day: weekdayName(d, "long"),
+		date: dateText(d),
+		time: `${pad(d.hour)}:${pad(d.minute)}`,
+	};
+}
+
+/** Fill the date lines and large clocks found under root. */
+export function fillSheetDates(root = document) {
 	const text = formatSheetDate();
-	for (const el of document.querySelectorAll(".classic-sheet .classic-date")) {
+	for (const el of root.querySelectorAll(".classic-sheet .classic-date, .classic-date")) {
 		if (el.textContent !== text) {
 			el.textContent = text;
 		}
 	}
+	const parts = clockParts();
+	for (const clock of root.querySelectorAll(".classic-clock")) {
+		for (const [key, value] of Object.entries(parts)) {
+			const el = clock.querySelector(`.classic-clock-${key}`);
+			if (el && el.textContent !== value) {
+				el.textContent = value;
+			}
+		}
+	}
+}
+
+/** Put the date and time on every open classic sheet. */
+export function refreshSheetDates() {
+	fillSheetDates(document);
 }
 
 /** "In-game time paused" across the top of the screen while in-game time is paused. */
@@ -140,7 +194,7 @@ export function refreshClockPausedBanner() {
 	if (!banner) {
 		banner = document.createElement("div");
 		banner.id = "fallout-clock-paused";
-		banner.textContent = "In-game time paused";
+		banner.textContent = game.i18n.localize("FALLOUT.Clock.Paused");
 		document.body.append(banner);
 	}
 	banner.hidden = !game.settings.get(SYSTEM_ID, "clockPaused");

@@ -477,6 +477,22 @@ FALLOUT.LOCATION_TIME_TAKEN = {
 	large: "FALLOUT.LOCATION_TIME_TAKEN.large",
 };
 
+/** Minutes a search takes, by scale (core rules p. 196). */
+FALLOUT.LOCATION_SEARCH_MINUTES = {
+	tiny: 1,
+	small: 10,
+	average: 30,
+	large: 120,
+};
+
+/** Search difficulty, by degree (core rules p. 196). */
+FALLOUT.SEARCHED_DEGREE_DIFFICULTY = {
+	untouched: 0,
+	partly_searched: 1,
+	mostly_searched: 2,
+	heavily_searched: 3,
+};
+
 FALLOUT.LOCATION_SCALE_MULTIPLIER = {
 	tiny: 1,
 	small: 2,
@@ -541,6 +557,9 @@ FALLOUT.ROBOT_BODY_TYPES = {
 	securitron: "",
 };
 
+/** Actor types that can live in a settlement as settlers. */
+FALLOUT.SETTLER_TYPES = ["npc", "character", "robot"];
+
 FALLOUT.SCAVENGING_ITEM_TYPES = {
 	ammunition: "FALLOUT.SCAVENGING_ITEM_TYPE.ammunition",
 	armor: "FALLOUT.SCAVENGING_ITEM_TYPE.armor",
@@ -551,6 +570,8 @@ FALLOUT.SCAVENGING_ITEM_TYPES = {
 	junk: "FALLOUT.SCAVENGING_ITEM_TYPE.junk",
 	other: "FALLOUT.SCAVENGING_ITEM_TYPE.other",
 	weapons: "FALLOUT.SCAVENGING_ITEM_TYPE.weapons",
+	weaponsMelee: "FALLOUT.SCAVENGING_ITEM_TYPE.weaponsMelee",
+	weaponsThrown: "FALLOUT.SCAVENGING_ITEM_TYPE.weaponsThrown",
 };
 
 FALLOUT.SEARCHED_DEGREE = {

@@ -1,0 +1,33 @@
+{{!-- Classic data tab (characters, robots and vehicles): one column.
+      Missions: every settlement's missions, read-only (written on the
+      settlement sheet), one folding block per settlement like the gear
+      lists. Character bio: the biography. --}}
+<div class="tab data pc-data" data-group="primary" data-tab="data">
+
+	<section class="pc-data-missions">
+		<h2 class="classic-heading">{{localize "FALLOUT.UI.Missions"}}</h2>
+		{{#each settlements as |settlement|}}
+			<section class="classic-fold" data-fold="settlement-{{settlement.id}}">
+				<ol class="items-list mission-list">
+					<li class="flexrow items-header">
+						<div class="flexrow flexlarge item-name upperC">{{settlement.name}}</div>
+					</li>
+					{{#each settlement.missions as |mission|}}
+						<li class="item mission{{#if mission.done}} done{{/if}}">
+							<span class="mission-text">{{mission.text}}</span>
+						</li>
+					{{else}}
+						<li class="item mission-none">{{localize "FALLOUT.UI.NoMissions"}}</li>
+					{{/each}}
+				</ol>
+			</section>
+		{{else}}
+			<p class="mission-none">{{localize "FALLOUT.UI.NoSettlements"}}</p>
+		{{/each}}
+	</section>
+
+	<section class="pc-data-bio">
+		<h2 class="classic-heading">{{#if bioLabel}}{{localize bioLabel}}{{else}}{{localize "FALLOUT.UI.CharacterBio"}}{{/if}}</h2>
+		{{> actor/_shared-partials/biography }}
+	</section>
+</div>

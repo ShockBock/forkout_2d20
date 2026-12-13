@@ -178,7 +178,9 @@ function registerDocumentSheets() {
 		types: ["character", "robot"],
 	});
 
-	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutScavengingLocationSheet, {
+	const scavengingSheet = sheets.FalloutClassicScavengingLocationSheet;
+	documentCollections.Actors.registerSheet(SYSTEM_ID, scavengingSheet, {
+		label: "Fallout Scavenging Location Sheet",
 		makeDefault: true,
 		types: ["scavenging_location"],
 	});
@@ -189,7 +191,8 @@ function registerDocumentSheets() {
 		types: ["settlement"],
 	});
 
-	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutVehicleSheet, {
+	documentCollections.Actors.registerSheet(SYSTEM_ID, sheets.FalloutClassicVehicleSheet, {
+		label: "Fallout Vehicle Sheet",
 		makeDefault: true,
 		types: ["vehicle"],
 	});

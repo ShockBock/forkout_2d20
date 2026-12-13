@@ -1,11 +1,17 @@
-<div class="fallout-dialog forkout-roller">
-	{{!-- The roll panel: the artwork (1748 x 969 px) with controls laid over it,
-	      positioned in artwork pixels and scaled to the window by CSS. --}}
+<div class="fallout-dialog forkout-roller forkout-2d20-roller">
+	{{!-- The roll panel: the artwork with controls and lettering laid over it,
+	      positioned in 1748 x 969 px and scaled to the window by CSS. --}}
 	<div class="fr-panel">
 		<input type="hidden" name="attribute" value="{{attribute}}">
 		<input type="hidden" name="skill" value="{{skill}}">
 		<input type="hidden" name="complication" value="{{complication}}">
 		<input type="checkbox" name="tag" class="fr-hidden" {{checked tag}}>
+
+		{{!-- Lettering (the artwork has none) --}}
+		<div class="fr-label fr-attribute-label">{{localize "FALLOUT.TEMPLATES.Attribute"}}</div>
+		<div class="fr-label fr-skill-label">{{localize "FALLOUT.TEMPLATES.Skill"}}</div>
+		<div class="fr-label fr-tag-label">{{localize "FALLOUT.TEMPLATES.Tag"}}</div>
+		<div class="fr-label fr-comp-label">{{localize "FALLOUT.TEMPLATES.Complication"}}</div>
 
 		{{!-- Rotary counters (strips filled in by Dialog2d20) --}}
 		<div class="fr-dial fr-attribute" data-field="attribute" data-place="all"
@@ -18,24 +24,24 @@
 			data-tooltip="{{localize 'FALLOUT.TEMPLATES.Compl'}}"></div>
 
 		{{!-- Plus / minus keys --}}
-		<a class="fr-key fr-attribute-up" data-field="attribute" data-delta="1"></a>
-		<a class="fr-key fr-attribute-down" data-field="attribute" data-delta="-1"></a>
-		<a class="fr-key fr-skill-up" data-field="skill" data-delta="1"></a>
-		<a class="fr-key fr-skill-down" data-field="skill" data-delta="-1"></a>
-		<a class="fr-key fr-comp-up" data-field="complication" data-delta="1"></a>
-		<a class="fr-key fr-comp-down" data-field="complication" data-delta="-1"></a>
+		<a class="fr-key fr-attribute-up" data-field="attribute" data-delta="1">+</a>
+		<a class="fr-key fr-attribute-down" data-field="attribute" data-delta="-1">&minus;</a>
+		<a class="fr-key fr-skill-up" data-field="skill" data-delta="1">+</a>
+		<a class="fr-key fr-skill-down" data-field="skill" data-delta="-1">&minus;</a>
+		<a class="fr-key fr-comp-up" data-field="complication" data-delta="1">+</a>
+		<a class="fr-key fr-comp-down" data-field="complication" data-delta="-1">&minus;</a>
 
 		{{!-- Tag switch --}}
 		<a class="fr-tag{{#if tag}} lit{{/if}}"><span class="fr-tag-light"></span></a>
 
 		{{!-- Number of d20s --}}
-		<a class="dice-icon d20 fr-hex fr-hex-1" data-index="1"></a>
-		<a class="dice-icon d20 fr-hex fr-hex-2" data-index="2"></a>
-		<a class="dice-icon d20 fr-hex fr-hex-3" data-index="3"></a>
-		<a class="dice-icon d20 fr-hex fr-hex-4" data-index="4"></a>
-		<a class="dice-icon d20 fr-hex fr-hex-5" data-index="5"></a>
-		<a class="dice-icon d20 fr-hex fr-hex-6" data-index="6"></a>
+		<a class="dice-icon d20 fr-hex fr-hex-1" data-index="1"><span>1</span></a>
+		<a class="dice-icon d20 fr-hex fr-hex-2" data-index="2"><span>2</span></a>
+		<a class="dice-icon d20 fr-hex fr-hex-3" data-index="3"><span>3</span></a>
+		<a class="dice-icon d20 fr-hex fr-hex-4" data-index="4"><span>4</span></a>
+		<a class="dice-icon d20 fr-hex fr-hex-5" data-index="5"><span>5</span></a>
+		<a class="dice-icon d20 fr-hex fr-hex-6" data-index="6"><span>6</span></a>
 
-		<a class="fr-roll"></a>
+		<a class="fr-roll">{{localize "FALLOUT.UI.Roll"}}</a>
 	</div>
 </div>

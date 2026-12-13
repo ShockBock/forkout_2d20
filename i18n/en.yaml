@@ -220,7 +220,7 @@ FALLOUT.ERRORS.UnableToDetermineWeaponSkill: Unable to determine the skill to us
 FALLOUT.ERRORS.UnableToFindCompendiumVersionOfItem: Unable to locate compendium version of {itemType} named "{name}"
 FALLOUT.ERRORS.WeaponHasMissingCreatureConfiguration: This weapon does not have a Creature Attribute and/or Creature Skill specified.
 FALLOUT.FOOD: Food
-FALLOUT.Form.ScavengingCategoryTables.hint: Here you can specify the default RollTables to use for each category of scavenging result.
+FALLOUT.Form.ScavengingCategoryTables.hint: The default table for each category of scavenging result, from the Rollable Tables sidebar.
 FALLOUT.Form.ScavengingCategoryTables.title: Default Category Tables
 FALLOUT.Form.ScavengingCompendium.hint: If selected only RollTables stored in the specified compendium will be available for selection as Scavenging result sources.
 FALLOUT.Form.ScavengingCompendium.title: Scavenging Compendium
@@ -338,10 +338,11 @@ FALLOUT.SCAVENGING_ITEM_TYPE.chems: Chems
 FALLOUT.SCAVENGING_ITEM_TYPE.clothing: Clothing
 FALLOUT.SCAVENGING_ITEM_TYPE.food: Food
 FALLOUT.SCAVENGING_ITEM_TYPE.junk: Junk
-FALLOUT.SCAVENGING_ITEM_TYPE.other: Other
-FALLOUT.SCAVENGING_ITEM_TYPE.weapons: Weapons
+FALLOUT.SCAVENGING_ITEM_TYPE.other: Random
+FALLOUT.SCAVENGING_ITEM_TYPE.weapons: Weapons (Ranged)
+FALLOUT.SCAVENGING_ITEM_TYPE.weaponsMelee: Weapons (Melee)
+FALLOUT.SCAVENGING_ITEM_TYPE.weaponsThrown: Weapons (Exp./Thrown)
 FALLOUT.SCAVENGING_LOCATION.Button.ClearResults: Clear Results
-FALLOUT.SCAVENGING_LOCATION.Button.ScavengeLocation: Scavenge Location
 FALLOUT.SCAVENGING_LOCATION.ClearResults.notify: All scavenging results have been cleared.
 FALLOUT.SCAVENGING_LOCATION.ClearResults.title: Clear Scavenging Results
 FALLOUT.SCAVENGING_LOCATION.Error.MissingItem: "Unable to locate Scavenging result item '{name}' with UUID: {itemUuid}"
@@ -360,7 +361,7 @@ FALLOUT.SETTLEMENT_ACTION.HuntingAndGathering: Hunting and Gathering
 FALLOUT.SETTLEMENT_ACTION.Scavenging: Scavenging
 FALLOUT.SETTLEMENT_ACTION.TendCrops: Tend Crops
 FALLOUT.SETTLEMENT_ACTION.TradeCaravan: Trade Caravan
-FALLOUT.SETTLEMENT_ACTION.Unnasigned: Unnasigned
+FALLOUT.SETTLEMENT_ACTION.Unnasigned: Unassigned
 FALLOUT.SETTLEMENT_ITEM.CraftingTable: Crafting Table
 FALLOUT.SETTLEMENT_ITEM.Defense: Defense
 FALLOUT.SETTLEMENT_ITEM.Power: Power
@@ -446,6 +447,7 @@ FALLOUT.TEMPLATES.Butchery: Butchery
 FALLOUT.TEMPLATES.ButcheryTooltip: Butchery Check TN
 FALLOUT.TEMPLATES.Category: Category
 FALLOUT.TEMPLATES.Compl: Compl.
+FALLOUT.TEMPLATES.Complication: Complication
 FALLOUT.TEMPLATES.complexity: Complexity
 FALLOUT.TEMPLATES.Complications: Complications
 FALLOUT.TEMPLATES.CONDITIONS: CONDITIONS
@@ -686,6 +688,7 @@ FALLOUT.TOOLTIPS.WeaponQuality.unreliable: When you make an attack with an Unrel
 FALLOUT.TOOLTIPS.WeaponQuality.unstable_radiation: This was never designed to be used as a handheld weapon. When attacking with a weapon, each complication you inflicts 2CD Radiation damage from radioactive feedback. A weapon may not have both Reliable and Unstable Radiation.
 FALLOUT.TOOLTIPS.WeaponQuality.wrangle: If an attack with a Wrangle weapon is successful, you may spend 2 AP to move the target up to one zone. On subsequent turns, either you or the target, may attempt an opposed STR or AGI + Athletics test to move the character on the other end of the lasso or break free.
 FALLOUT.UI.Add: Add
+FALLOUT.UI.AddMission: Add mission
 FALLOUT.UI.Addictions: Addictions
 FALLOUT.UI.APPAREL_MODS: Apparel Mods
 FALLOUT.UI.AreYouSure: Are You Sure?
@@ -695,6 +698,7 @@ FALLOUT.UI.Cancel: Cancel
 FALLOUT.UI.CAPS: Caps
 FALLOUT.UI.CapsRoll: Caps Roll
 FALLOUT.UI.CarryWeight: Carry Weight
+FALLOUT.UI.CharacterBio: Character bio
 FALLOUT.UI.ChemDoses.ConfirmReset: Reset All Chem Doses
 FALLOUT.UI.ChemDoses.Delete: Delete Chem Doses
 FALLOUT.UI.ChemDoses.title: Chem Doses Taken
@@ -703,10 +707,27 @@ FALLOUT.UI.CONSUMABLES: Consumables
 FALLOUT.UI.Consume: Consume
 FALLOUT.UI.Cost: Cost
 FALLOUT.UI.Damage: Damage
+FALLOUT.UI.DeleteMission: Delete mission
 FALLOUT.UI.DeleteOrJunk.message: Would you like to Delete or Junk this Item?
 FALLOUT.UI.DeleteOrJunk.title: Delete or Junk?
 FALLOUT.UI.DISEASES: Diseases
 FALLOUT.UI.ExtraDice: Extra Dice
+FALLOUT.UI.MissionDone: Mark done
+FALLOUT.UI.MissionText: Mission summary
+FALLOUT.UI.MissionUndone: Mark not done
+FALLOUT.UI.Missions: Missions
+FALLOUT.UI.NewButchery: New butchery item
+FALLOUT.UI.NewSalvage: New salvage item
+FALLOUT.UI.NoMissions: No missions
+FALLOUT.UI.NoSettlements: No settlements
+FALLOUT.UI.RollSkill: Roll skill
+FALLOUT.UI.VehicleBio: Vehicle bio
+FALLOUT.UI.YieldAttribute: Attr.
+FALLOUT.UI.YieldDifficulty: Diff.
+FALLOUT.UI.YieldRoll: Post check to chat (selected character)
+FALLOUT.UI.YieldScavenging: Scavenging
+FALLOUT.UI.YieldSkill: Skill
+FALLOUT.UI.YieldTest: "{attribute} + {skill}, Difficulty {difficulty}"
 FALLOUT.UI.favorite: Favorite
 FALLOUT.UI.INVENTORY: Inventory
 FALLOUT.UI.MISCELLANY: Miscellany
@@ -732,7 +753,7 @@ FALLOUT.UI.Type: Type
 FALLOUT.UI.UNSORTED: Unsorted
 FALLOUT.UI.WEAPON_MODS: Weapon Mods
 FALLOUT.UI.Weight: Weight
-FALLOUT.UI.Yes: Yes
+FALLOUT.UI.Yes: "Yes"
 FALLOUT.VEHICLE_TYPES.apc: APC
 FALLOUT.VEHICLE_TYPES.armored: Armored
 FALLOUT.VEHICLE_TYPES.bus: Bus
@@ -880,3 +901,190 @@ FALLOUT.CONTROL_PANEL.PreviousWeapons: Previous weapons
 FALLOUT.CONTROL_PANEL.Redacted: REDACTED
 FALLOUT.CONTROL_PANEL.RemoveAP: Remove AP
 FALLOUT.CONTROL_PANEL.Resize: "Resize (double-click: normal size)"
+FALLOUT.UI.Search: "Search"
+FALLOUT.UI.TakeLoot: "Take loot"
+FALLOUT.UI.LootTaken: "Loot taken"
+FALLOUT.UI.TimeSpent: "Time spent"
+FALLOUT.UI.SpendTime: "Spend the time"
+FALLOUT.UI.SearchMin: "Min"
+FALLOUT.UI.SearchExtra: "Extra (1 AP)"
+FALLOUT.UI.SearchHalveTime: "Halve the time (2 AP)"
+FALLOUT.UI.PartyAPLeft: "Party AP left"
+FALLOUT.UI.SearchNothingFound: "Nothing found."
+FALLOUT.UI.SearchMinutes: "Minutes"
+FALLOUT.UI.AdvanceClock: "Advance the clock"
+FALLOUT.UI.SearchNotEnoughAP: "Not enough party AP ({ap})."
+FALLOUT.UI.FoundCaps: "{n} caps"
+FALLOUT.UI.SearchLocationGone: "That location no longer exists."
+FALLOUT.UI.Minute: "{n} minute"
+FALLOUT.UI.Minutes: "{n} minutes"
+FALLOUT.UI.Hour: "{n} hour"
+FALLOUT.UI.Hours: "{n} hours"
+FALLOUT.UI.HoursMinutes: "{h} h {m} min"
+FALLOUT.UI.SearchTimeTaken: "Time taken"
+FALLOUT.UI.Complication.fewer: "Fewer supplies"
+FALLOUT.UI.Complication.longer: "Took longer"
+FALLOUT.UI.Complication.interrupt: "Inhabitants interrupt"
+FALLOUT.UI.Complication.hazard: "Hazard triggered"
+FALLOUT.UI.Complication.locked: "Item locked away"
+FALLOUT.UI.ComplicationNote.fewer: "Fewer supplies than expected: can't be searched again until it changes."
+FALLOUT.UI.ComplicationNote.longer: "It took longer than expected."
+FALLOUT.UI.ComplicationNote.interrupt: "Inhabitants interrupt the search."
+FALLOUT.UI.ComplicationNote.hazard: "The search sets off a hazard."
+FALLOUT.UI.ComplicationNote.locked: "One item is locked away (Lockpick, Science or a key)."
+FALLOUT.UI.SearchedOut: "Searched out"
+FALLOUT.UI.SearchedOutClear: "Click to allow searching again"
+FALLOUT.UI.SearchedOutWarn: "Searched out: can't be searched again until it changes."
+FALLOUT.UI.Hazards: "Hazards"
+FALLOUT.UI.Hazard: "Hazard"
+FALLOUT.UI.Obstacles: "Obstacles"
+FALLOUT.UI.ObstacleKind: "Obstacle"
+FALLOUT.UI.Obstacle.lock: "Lock"
+FALLOUT.UI.Obstacle.terminal: "Terminal"
+FALLOUT.UI.Obstacle.collapse: "Collapse"
+FALLOUT.UI.Obstacle.other: "Other"
+FALLOUT.UI.HazardKind: "Kind"
+FALLOUT.UI.Overcome: "Done"
+FALLOUT.UI.HazardCD: "CD"
+FALLOUT.UI.HazardType: "Type"
+FALLOUT.UI.HazardWhenHead: "When"
+FALLOUT.UI.Trap: "Trap"
+FALLOUT.UI.HazardWhen.1: "Per min"
+FALLOUT.UI.HazardWhen.10: "Per 10 min"
+FALLOUT.UI.HazardWhen.occasional: "Occasional"
+FALLOUT.UI.HazardRoll: "Roll damage"
+FALLOUT.UI.Disarm: "Disarm"
+FALLOUT.UI.ObstacleTime: "{n} minutes"
+FALLOUT.UI.ObstaclesFirst: "Overcome its obstacles first (Hazards tab)."
+FALLOUT.UI.HazardChoice: "Hazard: {name}"
+FALLOUT.UI.HazardNote: "Sets off: {name}."
+FALLOUT.UI.FailHazard: "Sets off"
+FALLOUT.UI.OngoingDamage: "Ongoing damage"
+FALLOUT.UI.Inhabitants: "Inhabitants"
+FALLOUT.UI.InhabitantGone: "(missing)"
+FALLOUT.UI.InhabitantLevelHint: "Expected level {lo}-{hi}"
+FALLOUT.UI.InhabitantsPresent: "Present"
+FALLOUT.UI.InhabitantCount: "No."
+FALLOUT.UI.Leader: "Lead"
+FALLOUT.UI.InhabitantsDrop: "Drop NPCs or creatures here."
+FALLOUT.UI.SearchSummary: "Search: PER + Survival D{difficulty} · {time}"
+FALLOUT.UI.RollTables: "Roll Tables"
+FALLOUT.UI.HazardsEtc: "Hazards etc."
+FALLOUT.UI.InhabitantCapacity: "Capacity"
+FALLOUT.SETTINGS.dateTime.name: "Date and Time"
+FALLOUT.SETTINGS.dateTime.hint: "Game date, time and clock speed."
+FALLOUT.SETTINGS.dateTime.label: "Set Date and Time"
+FALLOUT.SETTINGS.clockPaused.name: "Pause Game Clock"
+FALLOUT.SETTINGS.clockPaused.hint: "The game clock stands still."
+FALLOUT.SETTINGS.nightDarkening.name: "Darken Scenes at Night"
+FALLOUT.SETTINGS.nightDarkening.hint: "By the game clock. Interior scenes and scenes with locked darkness are left alone."
+FALLOUT.SETTINGS.nightDarkness.name: "Darkness at Night"
+FALLOUT.SETTINGS.nightDarkness.hint: "0: as bright as day. 1: pitch black."
+FALLOUT.SETTINGS.syncConditionsWithWorldClock.name: "Follow the Game Clock"
+FALLOUT.SETTINGS.syncConditionsWithWorldClock.hint: "Player Hunger, Thirst and Sleep follow the game clock."
+FALLOUT.SETTINGS.maxConditionCheckTimeJump.name: "Largest Time Jump (hours)"
+FALLOUT.SETTINGS.maxConditionCheckTimeJump.hint: "A bigger single jump, such as setting a new campaign date, is ignored."
+FALLOUT.SETTINGS.conditionsSkipMissingPlayers.name: "Skip Absent Players"
+FALLOUT.SETTINGS.conditionsSkipMissingPlayers.hint: "Party condition changes skip characters whose players are not logged in."
+FALLOUT.SETTINGS.gmMomentumShowToPlayers.name: "Show Overseer AP to Players"
+FALLOUT.SETTINGS.gmMomentumShowToPlayers.hint: "Players see the Overseer's AP counter. Players must reload."
+FALLOUT.SETTINGS.maxAppShowToPlayers.name: "Players Can Set Max AP"
+FALLOUT.SETTINGS.maxAppShowToPlayers.hint: "Players can change the party's maximum AP. Players must reload."
+FALLOUT.SETTINGS.useVariableInitiative.name: "Variable Initiative"
+FALLOUT.SETTINGS.useVariableInitiative.hint: "Use the Gamemaster's Guide variable initiative instead of fixed initiative."
+FALLOUT.SETTINGS.automaticAmmunitionCalculation.name: "Spend Ammunition Automatically"
+FALLOUT.SETTINGS.automaticAmmunitionCalculation.hint: "Weapons with ammo spend it on the attack roll, on extra damage dice, and on the chat card's Add button (Gatling: 10 a shot). Burst, Gun-Fu and Accurate are not counted."
+FALLOUT.SETTINGS.applyWearAndTearToWeaponDamage.name: "Wear and Tear Reduces Damage"
+FALLOUT.SETTINGS.applyWearAndTearToWeaponDamage.hint: "Weapons lose a damage die per point of Wear and Tear, and break at zero."
+FALLOUT.SETTINGS.combatSoundVolume.name: "Combat Sound Volume"
+FALLOUT.SETTINGS.combatSoundVolume.hint: "Combat start, turn, round and end sounds."
+FALLOUT.SETTINGS.carryUnit.name: "Weight Unit"
+FALLOUT.SETTINGS.carryUnit.hint: "Pounds or kilograms; the carry formulas follow it."
+FALLOUT.SETTINGS.carryBase.name: "Base Carry Weight (Characters)"
+FALLOUT.SETTINGS.carryBase.hint: "Before STR."
+FALLOUT.SETTINGS.carryBaseRobot.name: "Base Carry Weight (Robots)"
+FALLOUT.SETTINGS.carryBaseRobot.hint: "Before STR."
+FALLOUT.SETTINGS.baseSettlementStorage.name: "Base Settlement Storage"
+FALLOUT.SETTINGS.baseSettlementStorage.hint: "Before structures."
+FALLOUT.SETTINGS.deleteExhaustedConsumables.name: "Delete Used-Up Consumables"
+FALLOUT.SETTINGS.deleteExhaustedConsumables.hint: "Delete consumables when used down to zero, instead of keeping them at 0."
+FALLOUT.SETTINGS.disableAutoXpTarget.name: "Manual Player Level XP"
+FALLOUT.SETTINGS.disableAutoXpTarget.hint: "Enter player characters' next-level XP by hand instead of from the core rules."
+FALLOUT.SETTINGS.disableAutoDerivedStats.name: "Manual Player Derived Stats"
+FALLOUT.SETTINGS.disableAutoDerivedStats.hint: "Enter player characters' derived stats by hand instead of from the core rules."
+FALLOUT.SETTINGS.disableAutoXpReward.name: "Manual NPC XP Reward"
+FALLOUT.SETTINGS.disableAutoXpReward.hint: "Enter NPC XP rewards by hand instead of from the core rules."
+FALLOUT.SETTINGS.scavenging.name: "Scavenging Tables"
+FALLOUT.SETTINGS.scavenging.hint: "Default roll table for each loot category."
+FALLOUT.SETTINGS.scavenging.label: "Configure Scavenging"
+FALLOUT.SETTINGS.sources.name: "Source Filter"
+FALLOUT.SETTINGS.sources.hint: "Items pulled from compendiums come only from these sources; items without a source always count."
+FALLOUT.SETTINGS.sources.label: "Configure Source Filter"
+FALLOUT.SETTINGS.moduleArtConfiguration.name: "Module Art"
+FALLOUT.SETTINGS.moduleArtConfiguration.hint: "Which modules' art the system uses."
+FALLOUT.SETTINGS.moduleArtConfiguration.label: "Configure Art"
+FALLOUT.SETTINGS.pipBoyLightColor.name: "Pip-Boy Light Color"
+FALLOUT.SETTINGS.pipBoyLightColor.hint: "Color of the light the control panel's red key switches on."
+FALLOUT.SETTINGS.pipBoyLightOpacity.name: "Pip-Boy Light Opacity"
+FALLOUT.SETTINGS.pipBoyLightOpacity.hint: "How strongly the light tints what it falls on. Doesn't change what anyone sees."
+FALLOUT.SETTINGS.floatSpeechFontSize.name: "Font Size"
+FALLOUT.SETTINGS.floatSpeechFontSize.hint: "Size of float speech text (px)."
+FALLOUT.SETTINGS.floatSpeechHeight.name: "Height Above Token"
+FALLOUT.SETTINGS.floatSpeechHeight.hint: "Gap between the token and its float speech (px)."
+FALLOUT.SETTINGS.floatSpeechDuration.name: "Duration"
+FALLOUT.SETTINGS.floatSpeechDuration.hint: "Seconds on screen. 0: by length, as Foundry times it."
+FALLOUT.SETTINGS.debugEnabled.name: "Debug Mode"
+FALLOUT.SETTINGS.debugEnabled.hint: "Extra debug features."
+FALLOUT.SETTINGS.carryUnit.lbs: "Pounds"
+FALLOUT.SETTINGS.carryUnit.kgs: "Kilograms"
+FALLOUT.SETTINGS.language.name: "Language"
+FALLOUT.SETTINGS.language.hint: "Forkout's language in this browser. Reloads."
+FALLOUT.SETTINGS.Section.language: "Language"
+FALLOUT.SETTINGS.Section.time: "Time and Daylight"
+FALLOUT.SETTINGS.Section.conditions: "Hunger, Thirst and Sleep"
+FALLOUT.SETTINGS.Section.ap: "Action Points"
+FALLOUT.SETTINGS.Section.combat: "Combat"
+FALLOUT.SETTINGS.Section.carry: "Carrying and Storage"
+FALLOUT.SETTINGS.Section.manual: "Automation"
+FALLOUT.SETTINGS.Section.content: "Content"
+FALLOUT.SETTINGS.Section.controlPanel: "Control Panel"
+FALLOUT.SETTINGS.Section.floatSpeech: "Float Speech"
+FALLOUT.SETTINGS.Section.debug: "Debug"
+FALLOUT.UI.RollTable: "Roll Table"
+FALLOUT.UI.Max: "Max"
+FALLOUT.UI.AvailablePerks: "Available Perks"
+FALLOUT.UI.Roll: "Roll"
+FALLOUT.UI.LevelUpClick: "Click to Level Up"
+FALLOUT.UI.RollCaps: "Roll Caps"
+FALLOUT.UI.CreateItem: "Create Item"
+FALLOUT.UI.CurrencyHint: "Pre-War Money, Gold, New Money, etc."
+FALLOUT.UI.RemoveItem: "Remove Item"
+FALLOUT.UI.Item: "Item"
+FALLOUT.UI.AmmoItem: "Ammo Item"
+FALLOUT.Clock.GMOnly: "Only a GM can set the date and time."
+FALLOUT.Clock.Day: "Day"
+FALLOUT.Clock.Month: "Month"
+FALLOUT.Clock.Year: "Year"
+FALLOUT.Clock.Time: "Time"
+FALLOUT.Clock.ClockSpeed: "Clock Speed"
+FALLOUT.Clock.RunsHint: "Runs while unpaused; stops in combat or when paused here."
+FALLOUT.Clock.Interior: "Interior/Underground"
+FALLOUT.Clock.InteriorHint: "{scene}: no global illumination, darkness not set by the clock."
+FALLOUT.Clock.Weather: "Weather"
+FALLOUT.Clock.WeatherNormal: "Normal"
+FALLOUT.Clock.WeatherHot: "Hot (above 32°C)"
+FALLOUT.Clock.WeatherCold: "Cold (below 5°C)"
+FALLOUT.Clock.WeatherHint: "Hot: thirst twice as fast. Cold: hunger twice as fast."
+FALLOUT.Clock.Hours: "{n} h"
+FALLOUT.Clock.Minutes: "{n} min"
+FALLOUT.Clock.Days: "{n} day"
+FALLOUT.Clock.RateReal: "×1, real time: a game minute takes a real minute."
+FALLOUT.Clock.RateMinute: "×{r}: a game minute takes {s} real seconds."
+FALLOUT.Clock.RateHour: "×{r}: a game hour takes {s} real seconds."
+FALLOUT.Clock.Paused: "Game clock paused"
+FALLOUT.WARN.AmmoNotFound: "Ammo {ammo} not found"
+FALLOUT.WARN.NotEnoughAmmo: "Not enough {ammo} ammo"
+FALLOUT.WARN.NoneLeft: "You don't have any {name} left"
+FALLOUT.WARN.OwnedItemEffects: "Active effects can't be managed on an owned item yet."
+FALLOUT.WARN.OneModPerType: "Only one mod per type can be installed."
+FALLOUT.WARN.NoRollFormula: "No roll formula set on item {name}"

@@ -1,3 +1,6 @@
+import { activateYieldCheck } from "./FalloutYield.mjs";
+import { activateSearchRoll } from "./FalloutScavenging.mjs";
+
 export default class FalloutChat {
 
 	static async _renderChatMessage(
@@ -70,6 +73,9 @@ export default class FalloutChat {
 	static async onRenderChatMessageHTML(message, html, context) {
 		fallout.debug("Running renderChatMessage hook");
 
+		activateYieldCheck(message, html);
+		activateSearchRoll(message, html);
+
 		html.querySelectorAll(".reroll-button").forEach(element => {
 			element.addEventListener("click", async event => {
 				const rerollIndex = [];
@@ -99,6 +105,7 @@ export default class FalloutChat {
 						item,
 						rerollIndexes: rerollIndex,
 						rollname: falloutRoll.rollname,
+						search: falloutRoll.search ?? null,
 						successTreshold: falloutRoll.successTreshold,
 					});
 				}

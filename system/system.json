@@ -2,7 +2,7 @@
 	"id": "fallout",
 	"title": "Forkout 2d20",
 	"description": "Forkout 2d20: a classic Fallout 1/2 styled fork of the unofficial Fallout 2d20 system by Muttley, for the Fallout RPG from Modiphius Entertainment Ltd.",
-	"version": "12.11.0",
+	"version": "12.12.0",
 	"compatibility": {
 		"minimum": "14",
 		"verified": "14"
@@ -359,6 +359,66 @@
 			"lang": "en",
 			"name": "English",
 			"path": "i18n/en.json",
+			"flags": {}
+		},
+		{
+			"lang": "fr",
+			"name": "Français",
+			"path": "i18n/fr.json",
+			"flags": {}
+		},
+		{
+			"lang": "es",
+			"name": "Español",
+			"path": "i18n/es.json",
+			"flags": {}
+		},
+		{
+			"lang": "de",
+			"name": "Deutsch",
+			"path": "i18n/de.json",
+			"flags": {}
+		},
+		{
+			"lang": "it",
+			"name": "Italiano",
+			"path": "i18n/it.json",
+			"flags": {}
+		},
+		{
+			"lang": "cs",
+			"name": "Čeština",
+			"path": "i18n/cs.json",
+			"flags": {}
+		},
+		{
+			"lang": "pl",
+			"name": "Polski",
+			"path": "i18n/pl.json",
+			"flags": {}
+		},
+		{
+			"lang": "uk",
+			"name": "Українська",
+			"path": "i18n/uk.json",
+			"flags": {}
+		},
+		{
+			"lang": "cn",
+			"name": "中文（简体）",
+			"path": "i18n/cn.json",
+			"flags": {}
+		},
+		{
+			"lang": "ja",
+			"name": "日本語",
+			"path": "i18n/ja.json",
+			"flags": {}
+		},
+		{
+			"lang": "ru",
+			"name": "Русский",
+			"path": "i18n/ru.json",
 			"flags": {}
 		}
 	],

@@ -15,11 +15,9 @@ export default class ScavengingTableSettings extends FalloutApplication {
 
 	static TEMPLATE = "systems/fallout/templates/apps/scavenging-settings.hbs";
 
-	get selectedCompendium() {
-		return game.settings.get(SYSTEM_ID, "scavengingCompendium") ?? "";
-	}
-
 	static registerSetting() {
+		// no longer used (tables come from the Rollable Tables sidebar);
+		// kept registered so worlds that set it still load cleanly
 		game.settings.register(SYSTEM_ID, "scavengingCompendium", {
 			name: game.i18n.localize("FALLOUT.Form.ScavengingCompendium.title"),
 			hint: game.i18n.localize("FALLOUT.Form.ScavengingCompendium.hint"),
@@ -44,6 +42,8 @@ export default class ScavengingTableSettings extends FalloutApplication {
 				junk: "",
 				other: "",
 				weapons: "",
+				weaponsMelee: "",
+				weaponsThrown: "",
 			},
 		});
 	}
@@ -52,18 +52,6 @@ export default class ScavengingTableSettings extends FalloutApplication {
 		const data = await super.getData();
 
 		data.FALLOUT = CONFIG.FALLOUT;
-
-		data.compendiums = {};
-		for (let pack of game.packs) {
-			if (pack.metadata.type !== "RollTable") {
-				continue;
-			}
-
-			data.compendiums[pack.metadata.id] =
-				`[${pack.metadata.packageName}] ${pack.metadata.label}`;
-		}
-
-		data.selectedCompendium = this.selectedCompendium;
 
 		const tables = await fallout.compendiums.scavengingRolltables();
 
@@ -84,22 +72,10 @@ export default class ScavengingTableSettings extends FalloutApplication {
 		const value = currentTarget.value;
 
 		fallout.debug(`${name} :: ${value}`);
-		if (name === "scavenging_compendium") {
-			await game.settings.set(SYSTEM_ID, "scavengingCompendium", value);
-
-			for (const category of Object.keys(this.selectedTables)) {
-				this.selectedTables[category] = "";
-			}
-			await game.settings.set(
-				SYSTEM_ID, "scavengingCategoryTables", this.selectedTables
-			);
-		}
-		else {
-			this.selectedTables[name] = value;
-			await game.settings.set(
-				SYSTEM_ID, "scavengingCategoryTables", this.selectedTables
-			);
-		}
+		this.selectedTables[name] = value;
+		await game.settings.set(
+			SYSTEM_ID, "scavengingCategoryTables", this.selectedTables
+		);
 
 		return this.render(true);
 	}

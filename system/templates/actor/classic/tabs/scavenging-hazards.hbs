@@ -1,0 +1,121 @@
+{{!-- Hazards etc.: the inhabitants (GM only), then obstacles and hazards (flags.fallout.obstacles,
+      flags.fallout.hazards), each over two lines: name, kind and controls,
+      then its test or damage. Each field saves on change; the dice posts the
+      obstacle's check or a trap's Disarm check, the burst rolls damage. --}}
+<div class="tab hazards yield" data-group="primary" data-tab="hazards">
+	{{#if isGM}}{{> actor/classic/tabs/scavenging-inhabitants }}{{/if}}
+	<ol class="items-list hazard-list" data-fold="obstacles">
+		<li class="flexrow items-header">
+			<div class="flexrow flexlarge item-name upperC">{{localize "FALLOUT.UI.Obstacles"}}</div>
+			<div class="item-controls">
+				{{#if editable}}
+					<a class="hz-create" data-list="obstacles"><i class="fas fa-plus"></i> {{localize 'FALLOUT.UI.Add'}}</a>
+				{{/if}}
+			</div>
+		</li>
+		{{#each obstacles as |o|}}
+			<li class="item hz-row" data-list="obstacles" data-id="{{o.id}}">
+				<div class="flexrow">
+					<input class="item-name hz-field" data-key="name" type="text" value="{{o.name}}"
+						placeholder="{{localize (lookup (lookup @root.obstacleTypes o.type) 'label')}}" {{#unless @root.editable}}disabled{{/unless}}>
+					<select class="hz-wide hz-field" data-key="type" {{#unless @root.editable}}disabled{{/unless}}>
+						{{#each @root.obstacleTypes as |t key|}}
+							<option value="{{key}}" {{#if (eq key o.type)}}selected{{/if}}>{{localize t.label}}</option>
+						{{/each}}
+					</select>
+					<div class="item-controls">
+						<a class="item-control yield-roll hz-check-roll" data-tooltip="{{localize 'FALLOUT.UI.YieldRoll'}}">
+							<i class="fas fa-dice-d20"></i>
+						</a>
+						{{#if @root.editable}}
+							<a class="item-control hz-delete"><i class="fas fa-trash"></i></a>
+						{{/if}}
+					</div>
+				</div>
+				<div class="hz-line2">
+					<label>{{localize "FALLOUT.UI.YieldAttribute"}}
+						<select class="hz-field" data-key="attribute" {{#unless @root.editable}}disabled{{/unless}}>
+							{{#each @root.yieldAttributes as |label key|}}
+								<option value="{{key}}" {{#if (eq key o.attribute)}}selected{{/if}}>{{label}}</option>
+							{{/each}}
+						</select>
+					</label>
+					<label>{{localize "FALLOUT.UI.YieldSkill"}}
+						<select class="hz-wide hz-field" data-key="skill" {{#unless @root.editable}}disabled{{/unless}}>
+							{{#each @root.yieldSkills as |skill|}}
+								<option value="{{skill}}" {{#if (eq skill o.skill)}}selected{{/if}}>{{skill}}</option>
+							{{/each}}
+						</select>
+					</label>
+					<label>{{localize "FALLOUT.UI.YieldDifficulty"}}
+						<input class="hz-num hz-field" data-key="difficulty" type="number" min="0" max="9"
+							value="{{o.difficulty}}" {{#unless @root.editable}}disabled{{/unless}}>
+					</label>
+					<label>{{localize "FALLOUT.UI.Overcome"}}
+						<input class="hz-field" data-key="overcome" type="checkbox" {{checked o.overcome}} {{#unless @root.editable}}disabled{{/unless}}>
+					</label>
+				</div>
+			</li>
+		{{/each}}
+	</ol>
+
+	<ol class="items-list hazard-list" data-fold="hazards">
+		<li class="flexrow items-header">
+			<div class="flexrow flexlarge item-name upperC">{{localize "FALLOUT.UI.Hazards"}}</div>
+			<div class="item-controls">
+				{{#if editable}}
+					<a class="hz-create" data-list="hazards"><i class="fas fa-plus"></i> {{localize 'FALLOUT.UI.Add'}}</a>
+				{{/if}}
+			</div>
+		</li>
+		{{#each hazards as |h|}}
+			<li class="item hz-row" data-list="hazards" data-id="{{h.id}}">
+				<div class="flexrow">
+					<input class="item-name hz-field" data-key="name" type="text" value="{{h.name}}"
+						placeholder="{{localize 'FALLOUT.UI.Hazard'}}" {{#unless @root.editable}}disabled{{/unless}}>
+					<div class="item-controls">
+						<a class="item-control yield-roll hz-damage" data-tooltip="{{localize 'FALLOUT.UI.HazardRoll'}}">
+							<i class="fas fa-burst"></i>
+						</a>
+						{{#if h.trap}}
+							<a class="item-control yield-roll hz-disarm" data-tooltip="{{localize 'FALLOUT.UI.Disarm'}}">
+								<i class="fas fa-dice-d20"></i>
+							</a>
+						{{/if}}
+						{{#if @root.editable}}
+							<a class="item-control hz-delete"><i class="fas fa-trash"></i></a>
+						{{/if}}
+					</div>
+				</div>
+				<div class="hz-line2">
+					<label>{{localize "FALLOUT.UI.HazardCD"}}
+						<input class="hz-num hz-field" data-key="damage" type="number" min="1" max="20"
+							value="{{h.damage}}" {{#unless @root.editable}}disabled{{/unless}}>
+					</label>
+					<label>{{localize "FALLOUT.UI.HazardType"}}
+						<select class="hz-wide hz-field" data-key="type" {{#unless @root.editable}}disabled{{/unless}}>
+							{{#each @root.damageTypes as |label key|}}
+								<option value="{{key}}" {{#if (eq key h.type)}}selected{{/if}}>{{localize label}}</option>
+							{{/each}}
+						</select>
+					</label>
+					<label>{{localize "FALLOUT.UI.HazardWhenHead"}}
+						<select class="hz-wide hz-field" data-key="when" {{#unless @root.editable}}disabled{{/unless}}>
+							{{#each @root.hazardWhen as |label key|}}
+								<option value="{{key}}" {{#if (eq key h.when)}}selected{{/if}}>{{localize label}}</option>
+							{{/each}}
+						</select>
+					</label>
+					<label>{{localize "FALLOUT.UI.Trap"}}
+						<select class="hz-wide hz-field" data-key="trap" {{#unless @root.editable}}disabled{{/unless}}>
+							<option value="">&mdash;</option>
+							{{#each @root.trapSkills as |skill|}}
+								<option value="{{skill}}" {{#if (eq skill h.trap)}}selected{{/if}}>{{skill}}</option>
+							{{/each}}
+						</select>
+					</label>
+				</div>
+			</li>
+		{{/each}}
+	</ol>
+</div>

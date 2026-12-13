@@ -1,6 +1,12 @@
-<div class="fallout-chat-message" data-item-id="{{item._id}}">
+<div class="fallout-chat-message{{#if yieldParts}} yield-check{{/if}}" data-item-id="{{item._id}}">
 	<div class="content">
-		<h2>{{rollname}}</h2>
+		{{#if yieldParts}}
+			<h2 class="yield-check-kind" style="--len: {{yieldParts.lens.kind}}">{{yieldParts.kind}}</h2>
+			<h2 class="yield-check-title" style="--len: {{yieldParts.lens.item}}">{{yieldParts.item}}</h2>
+			<div class="yield-check-test">{{yieldParts.test}}</div>
+		{{else}}
+			<h2>{{rollname}}</h2>
+		{{/if}}
 		<p class="success-plaq">
 			{{localize "FALLOUT.TEMPLATES.Successes"}}:
 			{{successes}}
@@ -73,6 +79,9 @@
 		{{/if}}
 
 		<button class="reroll-button">{{localize "FALLOUT.TEMPLATES.Re_roll"}}</button>
+		{{#if search}}
+			<button class="search-loot-button">{{localize "FALLOUT.UI.TakeLoot"}}</button>
+		{{/if}}
 		{{#if canRollDamage}}
 			<button class="damage-button">{{localize "FALLOUT.TEMPLATES.Roll_Damage"}}</button>
 		{{/if}}

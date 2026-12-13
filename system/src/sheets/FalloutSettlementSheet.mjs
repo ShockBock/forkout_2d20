@@ -8,8 +8,8 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 	}
 
 	get settlers() {
-		return game.actors.filter(a => a.type === "npc"
-			&& a.system.settlement.uuid === this.actor.uuid
+		return game.actors.filter(a => CONFIG.FALLOUT.SETTLER_TYPES.includes(a.type)
+			&& a.system.settlement?.uuid === this.actor.uuid
 		);
 	}
 
@@ -60,6 +60,9 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 		);
 
 		for (const character of playerCharacters) {
+			if (context.candidates.some(c => c.uuid === character.uuid)) {
+				continue; // already a settler
+			}
 			context.candidates.push({
 				uuid: character.uuid,
 				name: character.name,
@@ -106,8 +109,8 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 			return;
 		}
 
-		// Only NPCs can be dropped
-		if (droppedActor?.type !== "npc") {
+		// NPCs, characters and robots can be dropped as settlers
+		if (!CONFIG.FALLOUT.SETTLER_TYPES.includes(droppedActor?.type)) {
 			return;
 		}
 
@@ -340,3 +343,21 @@ export default class FalloutSettlementSheet extends FalloutBaseActorSheet {
 		}
 	}
 }
+
+
+// Open settlement sheets follow their settlers: a settler renamed, given a
+// job or moved elsewhere (from its own sheet, or deleted) shows at once, and
+// the settlement's people and needs are counted again.
+function refreshSettlementSheets(actor) {
+	if (!CONFIG.FALLOUT.SETTLER_TYPES.includes(actor.type)) {
+		return;
+	}
+	for (const app of foundry.applications.instances.values()) {
+		if (app instanceof FalloutSettlementSheet && app.rendered) {
+			app.actor._prepareSettlementData();
+			app.render();
+		}
+	}
+}
+Hooks.on("updateActor", refreshSettlementSheets);
+Hooks.on("deleteActor", refreshSettlementSheets);

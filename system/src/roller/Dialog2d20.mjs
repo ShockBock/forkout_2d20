@@ -21,9 +21,12 @@ export class Dialog2d20 extends DialogV2 {
 
 	constructor({
 		rollName, diceNum, attribute, skill, tag, complication, rollLocation, actor, item, content,
+		search = null,
 	}) {
+		// butchery / salvage checks ("kind\nitem\ntest"): titled "item: test"
+		const title = String(rollName).split("\n").slice(1).join(": ") || rollName;
 		super({
-			window: { title: rollName },
+			window: { title },
 			classes: ["dice-icon", "forkout-roller-app", "themed", "themed-light"],
 			position: { width: 640 },
 			content,
@@ -36,6 +39,7 @@ export class Dialog2d20 extends DialogV2 {
 			}],
 		});
 		this.rollName = rollName;
+		this.search = search;
 		this.diceNum = diceNum;
 		this.attribute = attribute;
 		this.skill = skill;
@@ -89,6 +93,7 @@ export class Dialog2d20 extends DialogV2 {
 			rollLocation: this.rollLocation,
 			item: this.item,
 			actor: this.actor,
+			search: this.search,
 		}).then(result => this.deferred.resolve(result));
 
 		if (this.actor && game.settings.get(SYSTEM_ID, "automaticAmmunitionCalculation")) {
@@ -131,9 +136,9 @@ export class Dialog2d20 extends DialogV2 {
 		html.find(`[data-index="${this.diceNum}"]`).addClass("marked");
 	}
 
-	static async createDialog({ rollName = "Roll D20", diceNum = 2, attribute = 0, skill = 0, tag = false, complication = 20, rollLocation=false, actor=null, item=null } = {}) {
+	static async createDialog({ rollName = "Roll D20", diceNum = 2, attribute = 0, skill = 0, tag = false, complication = 20, rollLocation=false, actor=null, item=null, search=null } = {}) {
 		diceNum = Math.max(1, Math.min(MAX_DICE, parseInt(diceNum) || 2));
-		const data = { rollName, diceNum, attribute, skill, tag, complication, rollLocation, actor, item };
+		const data = { rollName, diceNum, attribute, skill, tag, complication, rollLocation, actor, item, search };
 
 		const content = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialog2d20.hbs", data);
 

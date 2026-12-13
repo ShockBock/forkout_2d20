@@ -1,8 +1,9 @@
-/* Forkout 2d20: 2d20 roll dialog and the gun damage panel. (Was part of classic-ui.css.) */
+/* Forkout 2d20: the 2d20 roll dialog and the combat dice panels. (Was part of classic-ui.css.) */
 
 /* --------------------------------------------------------------------------
-   2d20 roll dialog: the control-panel artwork with live controls over it.
-   Positions are artwork pixels (1748 x 969); the panel is scaled by --s.
+   2d20 roll dialog: the control-panel artwork with live controls and
+   lettering over it. Positions are in 1748 x 969 px (the artwork is drawn
+   to that size); the panel is scaled by --s.
    -------------------------------------------------------------------------- */
 
 .forkout-roller-app .window-content {
@@ -36,7 +37,7 @@
 	height: 969px;
 	transform: scale(var(--s));
 	transform-origin: 0 0;
-	background: url("../assets/ui/dice_roller.webp") 0 0 / 100% 100% no-repeat;
+	background: url("../assets/ui/2d20_roller.webp") 0 0 / 100% 100% no-repeat;
 	user-select: none;
 }
 
@@ -199,46 +200,271 @@
 }
 
 /* --------------------------------------------------------------------------
-   Damage panel for weapons with a Fire Rate (artwork 1024 x 417)
+   Combat dice panels (DialogD6), all 1024 px wide, shown 560 px wide:
+   - .forkout-gun-roller: weapons with a Fire Rate (artwork 1024 x 417);
+   - .forkout-melee-roller: weapons without one (1024 x 570);
+   - .forkout-d6-roller: plain combat dice (1024 x 590).
+   Labels, key signs and ROLL are text over the artwork, in the control
+   panel's yellow.
    -------------------------------------------------------------------------- */
-.forkout-roller.forkout-gun-roller {
+.forkout-roller:is(.forkout-gun-roller, .forkout-melee-roller, .forkout-d6-roller) {
 	--s: 0.5469;
+	--paint: #E7DF67;
 	width: calc(1024px * var(--s));
-	height: calc(417px * var(--s));
 }
+.forkout-roller.forkout-gun-roller { height: calc(417px * var(--s)); }
+.forkout-roller.forkout-melee-roller { height: calc(570px * var(--s)); }
+.forkout-roller.forkout-d6-roller { height: calc(590px * var(--s)); }
+
 .forkout-gun-roller .fr-panel {
 	width: 1024px;
 	height: 417px;
 	background-image: url("../assets/ui/damage_roller_guns.webp");
 }
+.forkout-melee-roller .fr-panel {
+	width: 1024px;
+	height: 570px;
+	background-image: url("../assets/ui/damage_roller_no_fire_rate.webp");
+}
+.forkout-d6-roller .fr-panel {
+	width: 1024px;
+	height: 590px;
+	background-image: url("../assets/ui/d6_roller.webp");
+}
+
+/* painted lettering: labels, + and -, ROLL */
+.forkout-roller:is(.forkout-gun-roller, .forkout-melee-roller, .forkout-d6-roller) .fr-panel > :is(.fr-label, .fr-key, .fr-roll) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--paint);
+	font-family: "Forkout Gothic", "Oswald", sans-serif;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	text-shadow: 0 2px 2px rgba(0, 0, 0, 0.65), 0 -1px 0 rgba(255, 240, 200, 0.12);
+}
+:is(.forkout-gun-roller, .forkout-melee-roller, .forkout-d6-roller) .fr-label {
+	position: absolute;
+	letter-spacing: 0.04em;
+	pointer-events: none;
+}
+.forkout-roller:is(.forkout-gun-roller, .forkout-melee-roller, .forkout-d6-roller) .fr-key {
+	border-radius: 5px;
+	line-height: 1;
+	font-weight: 700;
+}
+
+/* ---- gun panel ---- */
+.forkout-gun-roller .fr-label { top: 46px; height: 56px; font-size: 58px; }
+.forkout-gun-roller .fr-dmg-label { left: 71px; width: 277px; }
+.forkout-gun-roller .fr-fire-label { left: 417px; width: 213px; }
+.forkout-gun-roller .fr-extra-label { left: 715px; width: 217px; }
+
 .forkout-roller.forkout-gun-roller .fr-dial {
-	--cell: 90px;
-	top: 113px;
-	width: 74px;
-	height: 118px;
+	--cell: 92px;
+	top: 108px;
+	width: 77px;
+	height: 123px;
 }
-.forkout-roller.forkout-gun-roller .fr-strip span {
-	font-size: 76px;
-}
-.forkout-gun-roller .fr-dmg-tens { left: 127px; }
-.forkout-gun-roller .fr-dmg-units { left: 207px; }
-.forkout-gun-roller .fr-fire { left: 459px; }
-.forkout-gun-roller .fr-extra { left: 717px; }
+.forkout-roller.forkout-gun-roller .fr-strip span { font-size: 78px; }
+.forkout-gun-roller .fr-dmg-tens { left: 76px; }
+.forkout-gun-roller .fr-dmg-units { left: 161px; width: 76px; }
+.forkout-gun-roller .fr-fire { left: 425px; }
+.forkout-gun-roller .fr-extra { left: 723px; }
 
 .forkout-roller.forkout-gun-roller .fr-key {
-	width: 64px;
-	height: 50px;
-	border-radius: 5px;
+	width: 76px;
+	height: 51px;
+	font-size: 60px;
 }
-.forkout-gun-roller .fr-dmg-up, .forkout-gun-roller .fr-fire-up, .forkout-gun-roller .fr-extra-up { top: 117px; }
-.forkout-gun-roller .fr-dmg-down, .forkout-gun-roller .fr-fire-down, .forkout-gun-roller .fr-extra-down { top: 182px; }
-.forkout-gun-roller .fr-dmg-up, .forkout-gun-roller .fr-dmg-down { left: 300px; }
-.forkout-gun-roller .fr-fire-up, .forkout-gun-roller .fr-fire-down { left: 558px; }
-.forkout-gun-roller .fr-extra-up, .forkout-gun-roller .fr-extra-down { left: 818px; }
+.forkout-gun-roller :is(.fr-dmg-up, .fr-fire-up, .fr-extra-up) { top: 113px; }
+.forkout-gun-roller :is(.fr-dmg-down, .fr-fire-down, .fr-extra-down) { top: 176px; }
+.forkout-gun-roller :is(.fr-dmg-up, .fr-dmg-down) { left: 263px; }
+.forkout-gun-roller :is(.fr-fire-up, .fr-fire-down) { left: 541px; }
+.forkout-gun-roller :is(.fr-extra-up, .fr-extra-down) { left: 846px; }
 
 .forkout-roller.forkout-gun-roller .fr-roll {
-	left: 64px;
-	top: 290px;
-	width: 888px;
+	left: 59px;
+	top: 286px;
+	width: 905px;
+	height: 99px;
+	font-size: 92px;
+	letter-spacing: 0.06em;
+}
+
+/* ---- panel without a Fire Rate ---- */
+.forkout-melee-roller .fr-label { top: 62px; height: 66px; font-size: 68px; }
+.forkout-melee-roller .fr-dmg-label { left: 106px; width: 384px; }
+.forkout-melee-roller .fr-extra-label { left: 593px; width: 292px; }
+
+.forkout-roller:is(.forkout-melee-roller, .forkout-d6-roller) .fr-dial {
+	--cell: 124px;
+	width: 104px;
+	height: 171px;
+}
+.forkout-roller:is(.forkout-melee-roller, .forkout-d6-roller) .fr-strip span { font-size: 106px; }
+.forkout-melee-roller .fr-dial { top: 140px; }
+.forkout-melee-roller .fr-dmg-tens { left: 114px; }
+.forkout-melee-roller .fr-dmg-units { left: 230px; }
+.forkout-melee-roller .fr-extra { left: 600px; width: 105px; }
+
+.forkout-roller:is(.forkout-melee-roller, .forkout-d6-roller) .fr-key {
+	width: 108px;
+	height: 70px;
+	font-size: 80px;
+}
+.forkout-melee-roller :is(.fr-dmg-up, .fr-extra-up) { top: 148px; }
+.forkout-melee-roller :is(.fr-dmg-down, .fr-extra-down) { top: 234px; }
+.forkout-melee-roller :is(.fr-dmg-up, .fr-dmg-down) { left: 373px; }
+.forkout-melee-roller :is(.fr-extra-up, .fr-extra-down) { left: 768px; }
+
+.forkout-roller:is(.forkout-melee-roller, .forkout-d6-roller) .fr-roll {
+	left: 73px;
+	top: 391px;
+	width: 867px;
+	height: 144px;
+	font-size: 130px;
+	letter-spacing: 0.06em;
+}
+
+/* ---- combat dice panel ---- */
+.forkout-d6-roller .fr-dial { top: 190px; }
+.forkout-d6-roller .fr-dmg-tens { left: 466px; width: 105px; }
+.forkout-d6-roller .fr-dmg-units { left: 582px; width: 105px; }
+.forkout-d6-roller .fr-dmg-up { left: 726px; top: 199px; }
+.forkout-d6-roller .fr-dmg-down { left: 726px; top: 285px; }
+.forkout-roller.forkout-d6-roller .fr-roll { left: 72px; top: 411px; }
+
+/* the blue tape: white letters pressed up out of it, as on the control panel */
+.forkout-d6-roller .fr-tape {
+	position: absolute;
+	left: 358px;
+	top: 56px;
+	width: 584px;
 	height: 100px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #f4f6f8;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: 38px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-shadow:
+		0 -2px 0 rgba(255, 255, 255, 0.35),
+		0 3px 2px rgba(0, 0, 0, 0.75),
+		0 0 1px rgba(0, 0, 0, 0.6);
+	pointer-events: none;
+}
+
+/* Vault Boy (the D6 Roller macro's icon) in the ROLL paint: the face in the
+   paint, its lines dark */
+.forkout-d6-roller .fr-vault-boy {
+	position: absolute;
+	left: 26px;
+	top: 46px;
+	width: 336px;
+	height: 336px;
+	pointer-events: none;
+	filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6));
+}
+.forkout-d6-roller .fr-vault-boy::before,
+.forkout-d6-roller .fr-vault-boy::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	-webkit-mask: url("../assets/icons/macro/d6.webp") center / contain no-repeat;
+	mask: url("../assets/icons/macro/d6.webp") center / contain no-repeat;
+}
+.forkout-d6-roller .fr-vault-boy::before {
+	background: #1d1b14;
+	mask-mode: alpha;
+}
+.forkout-d6-roller .fr-vault-boy::after {
+	background: var(--paint);
+	mask-mode: luminance;
+}
+
+/* --------------------------------------------------------------------------
+   2d20 panel lettering: labels, + and -, the hex numbers and ROLL, in the
+   sheet keys' yellow (the artwork carries none)
+   -------------------------------------------------------------------------- */
+.forkout-2d20-roller .fr-panel > :is(.fr-label, .fr-key, .fr-roll),
+.forkout-2d20-roller .fr-hex > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #E7DF67;
+	font-family: "Forkout Gothic", "Oswald", sans-serif;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	text-shadow: 0 3px 3px rgba(0, 0, 0, 0.65), 0 -1px 0 rgba(255, 240, 200, 0.12);
+	line-height: 1;
+}
+.forkout-2d20-roller .fr-label {
+	position: absolute;
+	top: 96px;
+	height: 100px;
+	font-size: 88px;
+	letter-spacing: 0.03em;
+	pointer-events: none;
+}
+.forkout-2d20-roller .fr-attribute-label { left: 48px; width: 380px; }
+.forkout-2d20-roller .fr-skill-label { left: 464px; width: 384px; }
+.forkout-2d20-roller .fr-tag-label { left: 895px; width: 273px; }
+.forkout-2d20-roller .fr-comp-label { left: 1202px; width: 488px; }
+.forkout-2d20-roller .fr-key {
+	font-size: 104px;
+	font-weight: 700;
+}
+.forkout-2d20-roller .fr-hex > span {
+	width: 100%;
+	height: 100%;
+	font-size: 150px;
+	pointer-events: none;
+}
+.forkout-2d20-roller .fr-roll {
+	font-size: 180px;
+	letter-spacing: 0.06em;
+}
+
+/* Scavenging search: the GM's Take loot window */
+.search-loot-dialog .search-loot {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.search-loot-dialog .search-loot-extra {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	align-items: center;
+	gap: 4px 16px;
+}
+.search-loot-dialog .search-loot-extra input {
+	width: 4em;
+	height: 1.8em;
+}
+.search-loot-dialog .search-loot-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+.search-loot-dialog .search-loot-row input[type=number] {
+	width: 5em;
+}
+.search-loot-dialog .search-ap-short {
+	color: #c62828;
+}
+.search-loot-dialog .form-footer button {
+	font-family: "Forkout Michroma", sans-serif;
+	white-space: nowrap;
+}
+.search-loot-dialog .search-loot-complications {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
 }

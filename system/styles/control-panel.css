@@ -141,6 +141,35 @@ body.forkout-cp-active #hotbar {
 	line-height: 1;
 	text-transform: uppercase;
 }
+/* the GM's selected token, above its weapons: Michroma, as on the label
+   tapes, with a rule under it; the rows close up to make room */
+.forkout-cp .cp-who {
+	display: none;
+}
+.forkout-cp .cp-screen.named .cp-who {
+	display: block;
+	height: 82px;
+	padding: 0 12px;
+	border-bottom: 3px solid rgba(93, 255, 134, 0.55);
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: 48px;
+	line-height: 82px;
+	letter-spacing: 0.12em;
+	text-align: center;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.forkout-cp .cp-screen.named .cp-weapon {
+	height: 110px;
+}
+.forkout-cp .cp-screen.named .cp-attack img {
+	width: 86px;
+	height: 86px;
+}
+.forkout-cp .cp-screen.named .cp-message {
+	top: 82px;
+}
 .forkout-cp .cp-weapons {
 	list-style: none;
 	margin: 0;

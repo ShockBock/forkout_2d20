@@ -305,16 +305,23 @@ export default Base => class ActorDerivedData extends Base {
 			this.system.people.max = parseInt(leader.system.attributes.cha.value) + 10;
 		}
 
-		const settlers = game.actors.filter(a => a.type === "npc"
-			&& a.system.settlement.uuid === this.uuid
+		const settlers = game.actors.filter(a => CONFIG.FALLOUT.SETTLER_TYPES.includes(a.type)
+			&& a.system.settlement?.uuid === this.uuid
 		);
 
 		const people = this.system.people.value =
 			settlers.length + this.system.people.mod;
 
+		// robots need no food, water or bed (they still count for defense)
+		const robots = settlers.filter(
+			a => a.type === "robot" || a.system.bodyType === "robot"
+		).length;
+
 		let happiness = 10;
 		for (const attribute of ["beds", "defense", "food", "water"]) {
-			this.system[attribute].min = people;
+			this.system[attribute].min = attribute === "defense"
+				? people
+				: Math.max(0, people - robots);
 			if (this.system[attribute].value < people) {
 				happiness--;
 			}

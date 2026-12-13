@@ -52,6 +52,14 @@ export const FalloutHooks = {
 		registerMacroHooks();
 		registerSettlementHooks();
 		Hooks.on("renderSettingsConfig", addSettingsSections);
+		// the Language setting shows the language Foundry actually runs in
+		Hooks.once("ready", () => {
+			const lang = game.settings.get("core", "language");
+			const choices = game.settings.settings.get(`${SYSTEM_ID}.language`)?.choices ?? {};
+			if (lang in choices && game.settings.get(SYSTEM_ID, "language") !== lang) {
+				game.settings.set(SYSTEM_ID, "language", lang);
+			}
+		});
 		Hooks.once("setup", applyFloatSpeechSettings);
 	},
 };

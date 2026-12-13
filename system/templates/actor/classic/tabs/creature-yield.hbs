@@ -1,0 +1,65 @@
+{{!-- Creature butchery (or salvage, for robots): what the creature yields,
+      each item with the test that gets it (attribute + skill, difficulty).
+      Items dropped here or added with ADD join the list; the dice rolls
+      the test for the selected character. --}}
+<div class="tab butchery yield" data-group="primary" data-tab="butchery">
+	<ol class="items-list yield-list">
+		<li class="flexrow items-header">
+			<div class="flexrow flexlarge item-name upperC">{{localize yieldTitle}}</div>
+			<div class="yield-test">{{localize "FALLOUT.UI.YieldAttribute"}}</div>
+			<div class="yield-test yield-skill-head">{{localize "FALLOUT.UI.YieldSkill"}}</div>
+			<div class="yield-test yield-diff">{{localize "FALLOUT.UI.YieldDifficulty"}}</div>
+			<div class="item-controls">
+				{{#if editable}}
+					<a class="yield-create">
+						<i class="fas fa-plus"></i>
+						{{localize 'FALLOUT.UI.Add'}}
+					</a>
+					<a class="find-any-from-compendium">
+						<i class="fa-solid fa-magnifying-glass"></i>
+					</a>
+				{{/if}}
+			</div>
+		</li>
+		{{#each yieldItems as |y|}}
+			<li class="item yield-item" data-item-id="{{y.item._id}}">
+				<div class="flexrow">
+					{{#if (ne y.item.system.quantity undefined)}}
+						<input class="item-quantity num-short-2" min="0" type="number"
+							value="{{y.item.system.quantity}}">
+					{{/if}}
+					<div class="item-name flexlarge expandable-info" data-item-id="{{y.item._id}}">
+						<h4><a class="resource-label">{{y.item.name}}</a></h4>
+					</div>
+					<select class="yield-test yield-attribute" {{#unless @root.editable}}disabled{{/unless}}>
+						{{#each @root.yieldAttributes as |label key|}}
+							<option value="{{key}}" {{#if (eq key y.test.attribute)}}selected{{/if}}>{{label}}</option>
+						{{/each}}
+					</select>
+					<select class="yield-test yield-skill" {{#unless @root.editable}}disabled{{/unless}}>
+						{{#each @root.yieldSkills as |skill|}}
+							<option value="{{skill}}" {{#if (eq skill y.test.skill)}}selected{{/if}}>{{skill}}</option>
+						{{/each}}
+					</select>
+					<input class="yield-test yield-diff yield-difficulty" type="number" min="0" max="9"
+						value="{{y.test.difficulty}}" {{#unless @root.editable}}disabled{{/unless}}>
+					<div class="item-controls">
+						<a class="item-control yield-roll" data-tooltip="{{localize 'FALLOUT.UI.YieldRoll'}}">
+							<i class="fas fa-dice-d20"></i>
+						</a>
+						{{#if @root.editable}}
+							<a class="item-control item-edit" title="{{localize 'FALLOUT.TEMPLATES.Edit_Item'}}">
+								<i class="fas fa-edit"></i>
+							</a>
+							<a class="item-control item-delete" title="{{localize 'FALLOUT.TEMPLATES.Delete_Item'}}">
+								<i class="fas fa-trash"></i>
+							</a>
+						{{/if}}
+					</div>
+				</div>
+			</li>
+		{{/each}}
+	</ol>
+
+	{{> actor/_shared-partials/materials materials=yieldMaterials }}
+</div>

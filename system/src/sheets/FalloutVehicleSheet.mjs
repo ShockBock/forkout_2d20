@@ -307,12 +307,12 @@ export default class FalloutVehicleSheet extends FalloutBaseActorSheet {
 			);
 
 			if (!ammo) {
-				ui.notifications.warn(`Ammo ${item.system.ammo} not found`);
+				ui.notifications.warn(game.i18n.format("FALLOUT.WARN.AmmoNotFound", { ammo: item.system.ammo }));
 				return;
 			}
 
 			if (shotsAvailable < item.system.ammoPerShot) {
-				ui.notifications.warn(`Not enough ${item.system.ammo} ammo`);
+				ui.notifications.warn(game.i18n.format("FALLOUT.WARN.NotEnoughAmmo", { ammo: item.system.ammo }));
 				return;
 			}
 		}

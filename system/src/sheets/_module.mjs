@@ -9,3 +9,5 @@ export {default as FalloutClassicCreatureSheet} from "./classic/FalloutClassicCr
 export {default as FalloutClassicNpcSheet} from "./classic/FalloutClassicNpcSheet.mjs";
 export {default as FalloutClassicPcSheet} from "./classic/FalloutClassicPcSheet.mjs";
 export {default as FalloutClassicSettlementSheet} from "./classic/FalloutClassicSettlementSheet.mjs";
+export {default as FalloutClassicScavengingLocationSheet} from "./classic/FalloutClassicScavengingLocationSheet.mjs";
+export {default as FalloutClassicVehicleSheet} from "./classic/FalloutClassicVehicleSheet.mjs";

@@ -1,19 +1,18 @@
-<header class="sheet-header resource-plate-header {{actor.type}}-header">
-	<img class="profile-img"
-		 data-action="editImage" data-edit="img"
-		 height="100"
-		 src="{{actor.img}}"
-		 title="{{actor.name}}"
-		 width="100" />
-	<div class="flexrow">
-		<div class="flexcol">
-			<h1 class="charname">
-				<input class="underline font-lobster"
-					   name="name"
-					   type="text"
-					   value="{{actor.name}}"
-					   placeholder="Name" />
-			</h1>
-		</div>
+<header class="sheet-header actor-title-header">
+	{{!-- Icon and name on one line, as on the item sheets --}}
+	<div class="item-title">
+		<img
+			class="profile-img"
+			data-action="editImage" data-edit="img"
+			src="{{actor.img}}"
+			title="{{actor.name}}"
+		/>
+		<input
+			class="item-title-name"
+			name="name"
+			placeholder="{{localize 'FALLOUT.UI.Name'}}"
+			type="text"
+			value="{{actor.name}}"
+		/>
 	</div>
 </header>

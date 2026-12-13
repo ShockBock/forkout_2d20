@@ -84,8 +84,9 @@
 }
 
 /* Roll reports: Re-roll and Roll Damage fill the chat width, Michroma,
-   centred; Roll Damage tinted red. */
+   centred. */
 .fallout-chat-message .content > .reroll-button,
+.fallout-chat-message .content > .search-loot-button,
 .fallout-chat-message .content > .damage-button,
 .fallout-chat-message .content > .chat-buttons > button {
 	display: block;
@@ -115,11 +116,107 @@
 	background: url("../assets/chat/d6.webp") center / contain no-repeat;
 }
 .fallout-chat-message .content > .chat-buttons .fo-pip-boy::before { content: none; }
+/* Re-roll and Add: the damage report's plaque yellow under the pointer */
+.fallout-chat-message .content > .reroll-button:hover,
+.fallout-chat-message .content > .search-loot-button:not(:disabled):hover,
+.fallout-chat-message .content > .chat-buttons > button:hover {
+	background: #ecdc62;
+	border-color: #a89a3a;
+	color: #1d1b14;
+	box-shadow: none;
+}
+/* Roll Damage: tinted red, deep blood red under the pointer */
 .fallout-chat-message .content > .damage-button {
 	background: rgba(170, 20, 20, 0.22);
 	border-color: rgba(150, 20, 20, 0.65);
 }
 .fallout-chat-message .content > .damage-button:hover {
-	background: rgba(190, 25, 25, 0.36);
-	box-shadow: 0 0 5px rgba(200, 30, 30, 0.7);
+	background: linear-gradient(#7d0a0a, #520404);
+	border-color: #2e0202;
+	color: #fff;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+	box-shadow: 0 0 6px rgba(150, 10, 10, 0.8);
+}
+
+/* Butchery / scavenging check and its roll: Butchery or Scavenging, then
+   the item (both Gothic), the character on a light blue plaque (check card
+   only), the test in Michroma, then Roll skill (owners and GM only) */
+/* --len (characters in the line) sizes each line to fill the card's width:
+   Gothic 821 Condensed runs about 0.37em a character, Michroma 0.7em (a little spare) */
+.fallout-chat-message.yield-check .content :is(.yield-check-kind, .yield-check-title) {
+	margin: 0;
+	line-height: 1;
+	border: none;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.fallout-chat-message.yield-check .content .yield-check-kind {
+	font-size: min(84px, calc(96cqi / (var(--len, 8) * 0.39)));
+}
+.fallout-chat-message.yield-check .content .yield-check-title {
+	margin: 2px 0 6px;
+	font-size: min(64px, calc(96cqi / (var(--len, 8) * 0.35)));
+}
+.fallout-chat-message.yield-check .content .yield-check-plaq {
+	padding: 8px 6px;
+	background: #a9d4ec;
+	color: #10202c;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: min(30px, calc(94cqi / (var(--len, 8) * 0.72)));
+	line-height: 1.2;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.fallout-chat-message.yield-check .content .yield-check-test {
+	margin: 6px 0 6px;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: min(17px, 5.8cqi);
+	line-height: 1.3;
+	text-align: center;
+}
+.fallout-chat-message.yield-check .content .yield-check-roll {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	margin: 6px 0 0;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-weight: normal;
+}
+.fallout-chat-message.yield-check .content .yield-check-roll:hover {
+	background: #ecdc62;
+	border-color: #a89a3a;
+	color: #1d1b14;
+	box-shadow: none;
+}
+
+/* Search roll: Take loot (GM) */
+.fallout-chat-message .content .search-loot-button:disabled {
+	opacity: 0.5;
+}
+
+/* Search result: what was found */
+.fallout-chat-message.search-result .content .search-result-list {
+	margin: 6px 0 0;
+	padding: 0 0 0 1.2em;
+	font-family: var(--font-body, var(--font-primary));
+	font-size: 14px;
+	line-height: 1.5;
+}
+.fallout-chat-message.search-result .content .search-result-none {
+	margin-top: 6px;
+	text-align: center;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: 13px;
+}
+.fallout-chat-message.search-result .content .search-result-notes {
+	margin: 6px 0 0;
+	padding: 4px 6px 4px 1.6em;
+	background: #f3d6d0;
+	border-left: 3px solid #a8382a;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: 11px;
+	line-height: 1.5;
 }

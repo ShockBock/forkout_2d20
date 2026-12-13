@@ -1,3 +1,71 @@
+# v12.12.0 (13 December 2026)
+
+#### Enhancements
+- Translations: French, Spanish, German, Italian, Czech, Polish, Ukrainian, Chinese (Simplified), Japanese and Russian (machine-made). A Language setting at the top of Game Settings > Forkout 2d20 picks one for this browser and reloads; it follows Foundry's own Language setting.
+- The last hard-coded English is localized: setting names and hints, the Date and Time window, the "Game clock paused" banner, sheet tooltips and placeholders, the scavenging category headers, and ammo and mod warnings. Weekday and month names follow the language.
+- Game Settings > Forkout 2d20: every setting sits under a heading (Language, Time and Daylight, Hunger, Thirst and Sleep, Action Points, Combat, Carrying and Storage, Automation, Content, Control Panel, Float Speech, Debug), and names and hints are shorter (e.g. Pause Game Clock, Players Can Set Max AP, Combat Sound Volume).
+- Classic sheet tab keys shrink their label to fit on one line.
+- Dates follow the language's own order and grammar (e.g. "8 июля 2162 г.", "2162年7月8日").
+- README: What Forkout adds is split into headed sections.
+- Character and robot Abilities tab: Trait, then Perks, in one list across the whole screen.
+- New gun damage panel artwork; its labels, + and - keys and ROLL are now lettered at run time.
+- Weapons without a Fire Rate (melee, unarmed and the like) get their own damage panel: Damage and Extra Dice counters.
+- Plain combat dice (the D6 Roller macro, adding dice to a roll) get a panel too: a NUMBER OF DICE tape, a two-drum counter and a Vault Boy.
+- Control panel: when the GM selects a token, its name heads the favorite weapons screen.
+- The D6 Roller's window is titled "CD Roll" (was "DC Roll").
+- New D6 Roller artwork.
+- Dice panel lettering and Vault Boy in the control panel's brighter yellow.
+- New classic sheet backdrop; the tab keys are now drawn at run time, bevelled like the control panel's macro keys. The open tab's key sits pressed into the housing.
+- Square portrait screen; portraits fill it, trimmed from the top.
+- Settlement sheet:
+	* New Missions tab: the GM writes, ticks off (struck through) and deletes the settlement's missions there.
+	* Status and Stockpile tabs in one column; the stockpile's storage sum on one line.
+- Character and robot Data tab: Missions (every settlement's missions, read-only, one folding block per settlement headed like the Gear lists, updated on every open sheet) above the Character bio. The two headings are in Michroma.
+- Weapons, Ammo and each Apparel type fold away when their header is clicked, like the Gear lists.
+- Data tabs, every sheet (vehicles included): no encumbrance bar; the bio's edit button shows at its top right only while the pointer is over it, and no longer covers the editing toolbar.
+- Chat: Re-roll and Add turn plaque yellow under the pointer; Roll Damage turns deep red.
+- Control panel macro keys spring back twice as fast.
+- Vehicle and scavenging location sheets: the name is titled like an item's.
+- Vehicle sheet: Abilities and Cargo in one column; Scale, Cover, Impact and Passengers line up, with white combat dice icons beside their values.
+- Vehicles and scavenging locations get classic green-screen sheets too. Their info screen shows the game day, date and time in large type.
+- Settlement sheet: the game date and time head the info screen.
+- NPC Gear tab in one column.
+- Creature sheet: Butchery and Salvage are one tab, titled SALVAGE for robot body types and BUTCHERY for the rest.
+	* ADD works (it made a plain consumable that landed on the wrong list); items can also be dropped onto the tab.
+	* Each item has its own test: attribute and skill dropdowns and a difficulty box (default END + Survival, or INT + Science for robots, at the creature's old butchery/salvage difficulty).
+	* The dice beside an item posts a check card to chat for the selected character (or the player's own): Butchery or Scavenging and the item (Gothic), the character on a light blue plaque, and the test (Michroma). The roll's result card has the same title, item and test. Everyone can read it; the character's owners and the GM get a Roll skill button, which opens the 2d20 roll as often as needed.
+	* The tab's key changes between BUTCHERY and SALVAGE as soon as the body type changes.
+- Vehicle sheet: Vehicle Qualities under a Michroma heading with a rule above, the ones the vehicle has lit; every list folds; the Data tab has Missions and a Vehicle bio, like the character sheet.
+- Scavenging location sheet: Found Items lists fold, and ADD makes any item by hand.
+- Classic sheets keep the artwork's shape when resized from the corner, smoothly, like the control panel.
+- Every list on the classic sheets folds from its header (settlement and creature lists too).
+- Butchery and scavenging chat cards: the title, item and character's name are sized to fill the card.
+- Settlement sheet:
+	* Characters and robots can be dropped on the sheet as settlers. Robots (and robot-bodied NPCs) don't add to food, water or beds needed.
+	* A job's dropdown is as wide as the job's name; the job icons sit centred over their counts.
+	* A settler renamed (or given a job, moved or deleted) from its own sheet shows at once on open settlement sheets.
+- Scavenging location sheet: NOTES is now DATA, without a heading. DETAILS is now ROLL TABLES, with Search only (in Michroma); Clear Results moves to the bottom of FOUND ITEMS, which lists one folding section per loot category (from the table each item was rolled on, or by item type for ones added by hand).
+- Scavenging: Ammunition table rows (plain text such as "10mm (8 + 4CD)") become the matching ammo item, with its rolled quantity; earlier finds no longer have their quantities re-rolled by a new search. The result card lists finds in Foundry's own font. Category, Scale, Degree and Level move to the small screen, under the game date, in larger type; the Caps and Pre-War Money rolls are gone from the classic sheet.
+- Scavenging loot categories: Junk draws from a table like the others (no longer its own 2d20 roll), Other is now Random, and Weapons splits into Weapons (Ranged), Weapons (Melee) and Weapons (Exp./Thrown), each with its own table, minimum and maximum. FOUND ITEMS lists the same categories (weapons added by hand go by weapon type, items marked as junk under Junk) and no longer shows Materials.
+- Scavenging searches (core rules p. 196): Search on a location's Details posts a check card (PER + Survival, difficulty from Degree, time from Scale). The roll's card has Take loot for the GM: on a success, the minimum rolls plus extra rolls bought with party AP (1 AP each, up to each category's maximum; 2 AP halves the time); on a failure, nothing. Either way it can advance the game clock.
+- Scavenging location sheet: the AP Spend column is gone (extra rolls are bought on Take loot, from party AP). Scavenge Location is gone (Search replaces it). Searches post a card listing what was found (items, caps, and plain-text table results such as ammunition) in place of the old "has been scavenged" message.
+- Search complications (core rules p. 196): Take loot offers a choice for each complication rolled: fewer supplies (the location is marked SEARCHED OUT and Search refuses until the GM clicks the notice), took longer (+half the time each), inhabitants interrupt, hazard triggered, item locked away. The choices are listed on the result card.
+- Scavenging location HAZARDS ETC. tab (core rules pp. 197-199). Inhabitants (GM only) fold away at the top, above obstacles and hazards, under a line giving the location's scale, its inhabitant capacity and how many are present. Obstacles (lock, terminal, collapse, other) have an attribute, skill and difficulty; their dice posts a check card (ten minutes per difficulty), and Search refuses until every obstacle is ticked Done. Each obstacle and hazard takes two lines. Hazards have CD damage, a damage type and a timing (per minute, per 10 minutes or occasional); their burst icon rolls the damage, and a trap (a disarm skill picked) gets a Disarm check (AGI + skill, difficulty 2). On Take loot, ongoing hazards roll their damage for the time spent, and a complication or a failed search can set off a named occasional hazard.
+- Scavenging location inhabitants, GM only (core rules pp. 197-198): NPCs and creatures dropped on the HAZARDS ETC. tab, each with a count and a Lead tick; present against the usual number for the scale (halved for Big, doubled for Little); and a warning on levels outside the location's range (leaders up to two above, the rest up to two below).
+- Scavenging small screen: a search summary under the date (PER + Survival, difficulty and time).
+- Fixed: "Yes" buttons (Clear Results, chem doses, macros) showed FALLOUT.UI.Yes.
+- Scavenging tables come only from the world's Rollable Tables (the sidebar), on the sheets and in Scavenging Settings; the scavenging compendium choice is gone.
+- New 2d20 roll panel artwork; its labels, + and - keys, dice numbers and ROLL are lettered at run time in the sheet keys' yellow.
+- Character and robot small screen: Level, Luck, Current XP and Next XP in one column, larger.
+- Butchery and scavenging chat cards: a line too long for the card shrinks to fit.
+
+#### Bug fixes
+- Settlement jobs: "Unassigned" was misspelled.
+- Classic sheets: a folding list header could stop folding after the sheet had redrawn an even number of times.
+- The last of the old blue-and-yellow look is gone: buttons on the scavenging location sheet and in other windows, list dividers, combat dice badges, and open dropdown lists (now green on the classic sheets, cream elsewhere).
+
+---
+
 # v12.11.0 (6 December 2026)
 
 #### Enhancements

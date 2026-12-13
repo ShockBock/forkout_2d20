@@ -1,8 +1,11 @@
 import { RollerPanel } from "./RollerPanel.mjs";
 
-/** Highest Damage and Extra Dice the gun panel's counters reach. */
+/** Highest Damage and Extra Dice the panels' counters reach. */
 const MAX_DAMAGE = 99;
 const MAX_EXTRA_DICE = 9;
+
+/** Width of the dice panels on screen (their artwork is 1024 px wide). */
+const PANEL_WIDTH = 560;
 
 /** The actor a dialog's actor UUID points at (an Actor, or a Scene token's actor). */
 function actorOf(uuid) {
@@ -21,8 +24,8 @@ function actorOf(uuid) {
 const { DialogV2 } = foundry.applications.api;
 
 /**
- * The CD damage roll: the gun panel (weapons with a Fire Rate), the plain
- * weapon damage form, or the simple dice count (adding dice to a roll).
+ * The CD roll, on a panel: the gun panel (weapons with a Fire Rate), the
+ * damage panel (other weapons), or the combat dice panel (plain dice).
  */
 export class DialogD6 extends DialogV2 {
 
@@ -167,7 +170,7 @@ export class DialogD6 extends DialogV2 {
 	}
 
 	static async createDialog({
-		rollName = "DC Roll",
+		rollName = "CD Roll",
 		diceNum = 2,
 		falloutRoll = null,
 		actor = null,
@@ -181,19 +184,20 @@ export class DialogD6 extends DialogV2 {
 		dialogData.weapon = weapon;
 		dialogData.actor = actor;
 
-		let html;
-		let dialogWidth = 300;
-		let panelLimits = null;
-
-		// weapons with a Fire Rate get the gun damage panel
+		// every case gets a panel: weapons with a Fire Rate the gun panel,
+		// other weapons the damage panel, plain dice (the D6 Roller macro,
+		// adding dice to a roll) the combat dice panel
 		const weaponDoc = (weapon?.constructor?.name === "Object" && weapon.uuid)
 			? await fromUuid(weapon.uuid)
 			: weapon;
 		const rate = parseInt(weaponDoc?.system?.fireRate) || 0;
+		const clampDice = min => Math.max(min, Math.min(MAX_DAMAGE, parseInt(diceNum) || 0));
 
+		let template;
+		let panelLimits;
 		if (weaponDoc && !falloutRoll && (rate > 0)) {
 			const limit = DialogD6.fireRateLimit(weaponDoc, actor);
-			dialogData.diceNum = Math.max(0, Math.min(MAX_DAMAGE, parseInt(diceNum) || 0));
+			dialogData.diceNum = clampDice(0);
 			dialogData.fireRateTip = `${game.i18n.localize("FALLOUT.TEMPLATES.Fire_Rate")}: ${limit.max}`
 				+ ((limit.ammo !== null && limit.ammo < limit.weapon)
 					? ` (${limit.weapon}, ammo for ${limit.ammo})`
@@ -203,20 +207,25 @@ export class DialogD6 extends DialogV2 {
 				fireRate: [0, limit.max],
 				extraDice: [0, MAX_EXTRA_DICE],
 			};
-			html = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialogd6-guns.hbs", dialogData);
-			dialogWidth = 560;
+			template = "dialogd6-guns";
 		}
 		else if (weapon && !falloutRoll) {
-			html = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialogd6.hbs", dialogData);
-			dialogWidth = 465;
+			dialogData.diceNum = clampDice(0);
+			panelLimits = { damage: [0, MAX_DAMAGE], extraDice: [0, MAX_EXTRA_DICE] };
+			template = "dialogd6-melee";
 		}
 		else {
-			html = await foundry.applications.handlebars.renderTemplate("systems/fallout/templates/dialogs/dialogd6-simple.hbs", dialogData);
+			dialogData.diceNum = clampDice(1);
+			panelLimits = { damage: [1, MAX_DAMAGE] };
+			template = "dialogd6-dice";
 		}
+		const html = await foundry.applications.handlebars.renderTemplate(
+			`systems/fallout/templates/dialogs/${template}.hbs`, dialogData
+		);
 
 		new DialogD6({
 			rollName, diceNum, actor, weapon, falloutRoll,
-			content: html, width: dialogWidth, panelLimits,
+			content: html, width: PANEL_WIDTH, panelLimits,
 		}).render({ force: true });
 	}
 
@@ -260,7 +269,7 @@ export class DialogD6 extends DialogV2 {
 			);
 
 		if (!ammoItems) {
-			ui.notifications.warn(`Ammo ${this.weapon.system.ammo} not found`);
+			ui.notifications.warn(game.i18n.format("FALLOUT.WARN.AmmoNotFound", { ammo: this.weapon.system.ammo }));
 			return -1;
 		}
 
@@ -284,7 +293,7 @@ export class DialogD6 extends DialogV2 {
 		}
 
 		if (shotsAvailable < additionalAmmo) {
-			ui.notifications.warn(`Not enough ${this.weapon.system.ammo} ammo`);
+			ui.notifications.warn(game.i18n.format("FALLOUT.WARN.NotEnoughAmmo", { ammo: this.weapon.system.ammo }));
 			return -1;
 		}
 

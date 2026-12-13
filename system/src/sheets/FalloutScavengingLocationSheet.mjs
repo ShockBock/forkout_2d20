@@ -1,4 +1,5 @@
 import FalloutBaseActorSheet from "./FalloutBaseActorSheet.mjs";
+import { findAmmoItem, postSearchCheck, postSearchResult } from "../system/FalloutScavenging.mjs";
 
 export default class FalloutScavengingLocationSheet extends FalloutBaseActorSheet {
 
@@ -18,31 +19,32 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 			return;
 		}
 
-		html.find(".reset-ap-spend").click(event => {
-			event.preventDefault();
-			const update = {};
-
-			for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
-				update[`system.item_types.${category}.spend`] = 0;
-			}
-
-			this.actor.update(update);
-		});
-
 		html.find("#clearScavengingResults").click(event => {
 			event.preventDefault();
 			this._clearResults();
 		});
 
-		html.find("#scavengeLocationButton").click(event => {
+		// searched out (a complication): the GM clicks the notice to lift it
+		html.find(".scav-searched-out").click(event => {
 			event.preventDefault();
-			this._scavengeLocation();
+			if (game.user.isGM) {
+				this.actor.unsetFlag(SYSTEM_ID, "searchedOut");
+			}
 		});
+
+		html.find(".scav-search").click(event => {
+			event.preventDefault();
+			postSearchCheck(this.actor);
+		});
+
 	}
 
 	/** @override */
 	async getData(options) {
 		const context = await super.getData(options);
+
+		context.isGM = game.user.isGM;
+		context.searchedOut = !!this.actor.getFlag(SYSTEM_ID, "searchedOut");
 
 		// const rollTables = await fallout.compendiums.rolltables();
 		const rollTables = await fallout.compendiums.scavengingRolltables();
@@ -118,7 +120,7 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 	async _rollLocationItemsForCategory(category, count, tableUuid) {
 		const table = await fromUuid(tableUuid);
 
-		if (!table && category !== "junk") {
+		if (!table) {
 			const message = game.i18n.format(
 				"FALLOUT.SCAVENGING_LOCATION.Error.MissingTable",
 				{ category, tableUuid }
@@ -136,6 +138,20 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				const result = draw.results.find(r => r.type === "document");
 
 				if (!result) {
+					// a plain text result: ammunition rows ("10mm (8 + 4CD)") become
+					// that ammo item, others are listed on the result card
+					const text = draw.results.find(r => r.type === "text");
+					const label = text ? (text.name || text.description || text.text) : "";
+					const ammo = category === "ammunition" ? await findAmmoItem(label) : null;
+					if (ammo) {
+						const itemData = ammo.toObject();
+						itemData._stats.compendiumSource = ammo.uuid;
+						foundry.utils.setProperty(itemData, "flags.fallout.scavCategory", category);
+						items.push(itemData);
+					}
+					else if (label) {
+						this.textFinds.push(label);
+					}
 					continue;
 				}
 
@@ -148,6 +164,7 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				if (item) {
 					const itemData = item.toObject();
 					itemData._stats.compendiumSource = itemUuid;
+					foundry.utils.setProperty(itemData, "flags.fallout.scavCategory", category);
 					items.push(itemData);
 				}
 				else {
@@ -164,39 +181,34 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				}
 			}
 		}
-		else if (category === "junk") {
-			const junkDiceCount = 2 * count;
-			const formula = `${junkDiceCount}d20`;
-			const roll = new Roll(formula);
-			await roll.evaluate();
 
-			const item = await fromUuid(CONFIG.FALLOUT.ITEM_UUIDS.junk);
-
-			if (item) {
-				const itemData = item.toObject();
-				itemData._stats.compendiumSource = CONFIG.FALLOUT.ITEM_UUIDS.junk;
-				itemData.system.quantity = parseInt(roll.result);
-
-				items.push(itemData);
-			}
-		}
-
-		await this.actor.createEmbeddedDocuments("Item", items);
+		return this.actor.createEmbeddedDocuments("Item", items);
 	}
 
-	async _scavengeLocation() {
+	/**
+	 * Roll the location's loot: each category's minimum, plus the extra rolls
+	 * bought with AP on a search's Take loot (spend). Posts what was found;
+	 * time: the search's time, for that card.
+	 */
+	async _scavengeLocation({ spend = null, time = null, notes = [] } = {}) {
 		this.drawItemsLut = {};
+		this.textFinds = [];
+		const found = [];
+		let caps = 0;
 
-		for (const category of Object.keys(this.actor.system.item_types)) {
+		for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
 			const categoryDetails = this.actor.system.item_types[category];
+			if (!categoryDetails) {
+				continue;
+			}
 
-			const rollCount = categoryDetails.min + categoryDetails.spend;
+			const rollCount = categoryDetails.min + (spend?.[category] ?? 0);
 
 			if (rollCount <= 0) {
 				continue;
 			}
 
-			if (categoryDetails.table === "" && category !== "junk") {
+			if (categoryDetails.table === "") {
 				const message = game.i18n.format(
 					"FALLOUT.SCAVENGING_LOCATION.Warn.NoItemTableSet",
 					{ category }
@@ -206,18 +218,20 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				ui.notifications.warn(message);
 			}
 			else {
-				await this._rollLocationItemsForCategory(
+				found.push(...await this._rollLocationItemsForCategory(
 					category,
 					rollCount,
 					categoryDetails.table
-				);
+				));
 			}
 		}
 
-		// Update ammo counts if needed
-		for (const item of this.actor.items) {
-			if (item.system.quantityRoll && item.system.quantityRoll !== "") {
-				item.rollQuantity("update");
+		// roll the quantities of what was just found (ammunition and the like);
+		// earlier finds keep theirs
+		for (const doc of found) {
+			const item = this.actor.items.get(doc.id);
+			if (item?.system.quantityRoll && item.system.quantityRoll !== "") {
+				await item.rollQuantity("update");
 			}
 		}
 
@@ -229,9 +243,8 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 			try {
 				await roll.evaluate();
 
-				this.actor.update({
-					"system.currency.caps": parseInt(roll.result),
-				});
+				caps = parseInt(roll.result) || 0;
+				await this.actor.update({ "system.currency.caps": caps });
 			}
 			catch(e) {
 				fallout.error(e);
@@ -253,7 +266,7 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 					itemData._stats.compendiumSource = CONFIG.FALLOUT.ITEM_UUIDS.prewar_money;
 					itemData.system.quantity = parseInt(roll.result);
 
-					await this.actor.createEmbeddedDocuments("Item", [itemData]);
+					found.push(...await this.actor.createEmbeddedDocuments("Item", [itemData]));
 				}
 			}
 			catch(e) {
@@ -261,19 +274,16 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 			}
 		}
 
-		fallout.chat.renderGeneralMessage(
-			this,
-			{
-				title: game.i18n.localize("FALLOUT.CHAT_MESSAGE.scavenging.title"),
-				body: game.i18n.format("FALLOUT.CHAT_MESSAGE.scavenging.body",
-					{
-						location: this.actor.name,
-						time: CONFIG.FALLOUT.LOCATION_TIME_TAKEN[this.actor.system.scale],
-					}
-				),
-			},
-			"public"
-		);
+		// quantities as they are now (ammunition rolled its own above)
+		const lines = found.map(item => {
+			const qty = this.actor.items.get(item.id)?.system.quantity ?? 1;
+			return qty > 1 ? `${item.name} \u00d7${qty}` : item.name;
+		});
+		lines.push(...this.textFinds.filter(Boolean));
+		if (caps) {
+			lines.push(game.i18n.format("FALLOUT.UI.FoundCaps", { n: caps }));
+		}
+		await postSearchResult(this.actor, lines, time, notes);
 	}
 
 
@@ -292,8 +302,6 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 
 		if (categoryChanged || degreeChanged || scaleChanged) {
 			// Only recalculate min/max values if one of these changed
-			console.log(formData);
-			const itemTypes = this.actor.system.item_types;
 
 			const locationData = CONFIG.FALLOUT.SCAVENGING_LOCATION_DATA[
 				formData["system.category"]
@@ -304,7 +312,7 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 			] ?? 1;
 
 			for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
-				const baseline = locationData[category] * sizeMultiplier;
+				const baseline = (locationData[category] ?? 0) * sizeMultiplier;
 
 				formData[`system.item_types.${category}.min`] = baseline;
 				formData[`system.item_types.${category}.max`] = baseline;
@@ -320,7 +328,6 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 			while (reduction > 0 && reduced) {
 				reduced = false;
 				for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
-					const max = formData[`system.item_types.${category}.max`];
 					let min = formData[`system.item_types.${category}.min`];
 
 					if (min > 0) {
@@ -329,8 +336,6 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 						reduced = true;
 
 						formData[`system.item_types.${category}.min`] = min;
-						formData[`system.item_types.${category}.spend`] =
-							Math.min((max - min), (itemTypes[category]?.spend ?? 0));
 					}
 
 					if (reduction === 0) {
@@ -339,15 +344,6 @@ export default class FalloutScavengingLocationSheet extends FalloutBaseActorShee
 				}
 			}
 
-			console.log(formData);
-		}
-
-		// update maxSpend value
-		for (const category of Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)) {
-			const max = formData[`system.item_types.${category}.max`];
-			const min = formData[`system.item_types.${category}.min`];
-
-			formData[`system.item_types.${category}.maxSpend`] = max - min;
 		}
 
 		return await super._updateObject(event, formData);

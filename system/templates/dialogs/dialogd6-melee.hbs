@@ -1,0 +1,26 @@
+<div class="fallout-dialog forkout-roller forkout-melee-roller">
+	{{!-- Damage panel for weapons without a Fire Rate (melee, unarmed,
+	      thrown...): the artwork (1024 x 570 px) with labels and controls
+	      laid over it. The hidden inputs keep the classes DialogD6 reads. --}}
+	<div class="fr-panel">
+		<input type="hidden" class="damage-dice" name="damage" value="{{diceNum}}">
+		<input type="hidden" class="extra-dice" name="extraDice" value="0">
+
+		<div class="fr-label fr-dmg-label">{{localize "FALLOUT.UI.Damage"}}</div>
+		<div class="fr-label fr-extra-label">{{localize "FALLOUT.UI.ExtraDice"}}</div>
+
+		<div class="fr-dial fr-dmg-tens" data-field="damage" data-place="tens"
+			data-tooltip="{{localize 'FALLOUT.UI.Damage'}}"></div>
+		<div class="fr-dial fr-dmg-units" data-field="damage" data-place="units"
+			data-tooltip="{{localize 'FALLOUT.UI.Damage'}}"></div>
+		<div class="fr-dial fr-extra" data-field="extraDice" data-place="all"
+			data-tooltip="{{localize 'FALLOUT.TOOLTIPS.WeaponDamage.extraDice'}}"></div>
+
+		<a class="fr-key fr-dmg-up" data-field="damage" data-delta="1">+</a>
+		<a class="fr-key fr-dmg-down" data-field="damage" data-delta="-1">&minus;</a>
+		<a class="fr-key fr-extra-up" data-field="extraDice" data-delta="1">+</a>
+		<a class="fr-key fr-extra-down" data-field="extraDice" data-delta="-1">&minus;</a>
+
+		<a class="fr-roll">{{localize "FALLOUT.UI.Roll"}}</a>
+	</div>
+</div>

@@ -533,7 +533,7 @@ export default class FalloutItemSheet
 		// Effects.
 		html.find(".effect-control").click(ev => {
 			if (this.item.isOwned) {
-				return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.");
+				return ui.notifications.warn("FALLOUT.WARN.OwnedItemEffects", { localize: true });
 			}
 			onManageActiveEffect(ev, this.item);
 		});
@@ -772,7 +772,7 @@ export default class FalloutItemSheet
 		// Check if this type is already installed.
 		let modsByType = await this._getApparelModsByType(this.item);
 		if (modsByType[mod.system.modType].installed && installed) {
-			ui.notifications.warn("Only one mod per type allowed to be installed.");
+			ui.notifications.warn("FALLOUT.WARN.OneModPerType", { localize: true });
 			return;
 		}
 
@@ -894,7 +894,7 @@ export default class FalloutItemSheet
 		// Check if this type is already installed.
 		let modsByType = await this._getWeaponModsByType(this.item);
 		if (modsByType[mod.system.modType].installed && installed) {
-			ui.notifications.warn("Only one mod per type allowed to be installed.");
+			ui.notifications.warn("FALLOUT.WARN.OneModPerType", { localize: true });
 			return;
 		}
 
@@ -1465,7 +1465,7 @@ export default class FalloutItemSheet
 		event.preventDefault();
 
 		if (this.item.system.quantityRoll === "") {
-			return ui.notifications.warn(`No roll formula set on item ${this.item.name}`);
+			return ui.notifications.warn(game.i18n.format("FALLOUT.WARN.NoRollFormula", { name: this.item.name }));
 		}
 
 

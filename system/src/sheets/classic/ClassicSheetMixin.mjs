@@ -1,4 +1,4 @@
-import { formatSheetDate } from "../../system/FalloutClock.mjs";
+import { fillSheetDates } from "../../system/FalloutClock.mjs";
 
 /**
  * Classic (Fallout 1/2 style) actor sheet frame, shared by the character,
@@ -7,7 +7,7 @@ import { formatSheetDate } from "../../system/FalloutClock.mjs";
  * Purely cosmetic: each classic sheet inherits every listener, data
  * preparation and update path from the original sheet it wraps, and reuses
  * the original tab partials. The artwork (assets/ui/classic/character_sheet.webp)
- * has a name bar, a portrait screen, a black panel holding six buttons, a
+ * has a name bar, a portrait screen, a metal plate for the six tab keys, a
  * small info screen (bottom left) and the main screen (right) for the tabs.
  *
  * A sheet lists its buttons in `classicButtons`: { tab, label } for a tab,
@@ -16,7 +16,7 @@ import { formatSheetDate } from "../../system/FalloutClock.mjs";
 export const ClassicSheetMixin = Base => class extends Base {
 
 	/** Artwork size in pixels; every overlay is positioned in these pixels. */
-	static BACKDROP = { width: 1726, height: 1063 };
+	static BACKDROP = { width: 1756, height: 1080 };
 
 	/** Fallout 2 interface click (sound/sfx/butin4.acm) for the buttons. */
 	static BUTTON_SOUND = "systems/fallout/assets/sounds/classic/butin4.ogg";
@@ -92,10 +92,7 @@ export const ClassicSheetMixin = Base => class extends Base {
 		this._fitBackdrop();
 
 		// Game date and time (read-only; FalloutClock keeps it current).
-		const date = html[0].querySelector(".classic-date");
-		if (date) {
-			date.textContent = formatSheetDate();
-		}
+		fillSheetDates(html[0]);
 
 		// The name fills the bar without running off either end.
 		const name = html[0].querySelector(".classic-name");
@@ -105,6 +102,10 @@ export const ClassicSheetMixin = Base => class extends Base {
 			name.addEventListener("input", () => this._fitName(name));
 		}
 
+		// Key labels shrink to fit their key (translations run longer).
+		this._fitKeys(html[0]);
+		document.fonts?.ready.then(() => this._fitKeys(html[0]));
+
 		// Button clicks (local to the clicking user only); blank buttons buzz
 		// and stay up.
 		html.find(".classic-buttons .item").on("click", () => this._playSound(this.constructor.BUTTON_SOUND));
@@ -113,21 +114,43 @@ export const ClassicSheetMixin = Base => class extends Base {
 			this._playSound(this.constructor.BLANK_SOUND);
 		});
 
+		// Every other list with a header on the main screen folds too: the
+		// list itself carries the fold, keyed by its tab and place in it.
+		const lists = ":is(.items-list, .settlers-list):has(> :is(.items-header, .settlers-header))";
+		for (const tab of html[0].querySelectorAll(".classic-screen-main .tab[data-tab]")) {
+			let n = 0;
+			for (const list of tab.querySelectorAll(lists)) {
+				n++;
+				if (!list.closest("[data-fold]")) {
+					list.dataset.fold = `${tab.dataset.tab}-list-${n}`;
+				}
+			}
+		}
+
 		// Sections with data-fold fold away when their title is clicked.
 		for (const fold of html[0].querySelectorAll("[data-fold]")) {
 			fold.classList.toggle("folded", this._folded.has(fold.dataset.fold));
 		}
-		html.on("click", "[data-fold] > .classic-divider, [data-fold] > .items-list > .items-header > .item-name", event => {
-			const fold = event.currentTarget.closest("[data-fold]");
-			const key = fold.dataset.fold;
-			if (this._folded.has(key)) {
-				this._folded.delete(key);
-			}
-			else {
-				this._folded.add(key);
-			}
-			fold.classList.toggle("folded", this._folded.has(key));
-		});
+		// (bound to each title: the window element outlives renders, so a
+		// handler delegated from it would pile up and toggle twice)
+		const titles = [
+			"[data-fold] > .classic-divider",
+			"[data-fold] > .items-list > .items-header > .item-name",
+			":is(.items-list, .settlers-list)[data-fold] > :is(.items-header, .settlers-header) > :is(.item-name, .settler-name)",
+		].join(", ");
+		for (const title of html[0].querySelectorAll(titles)) {
+			title.addEventListener("click", () => {
+				const fold = title.closest("[data-fold]");
+				const key = fold.dataset.fold;
+				if (this._folded.has(key)) {
+					this._folded.delete(key);
+				}
+				else {
+					this._folded.add(key);
+				}
+				fold.classList.toggle("folded", this._folded.has(key));
+			});
+		}
 
 		// Apparel resistances: drop the spacing characters around each value
 		// so symbol and value centre on each other.
@@ -173,6 +196,19 @@ export const ClassicSheetMixin = Base => class extends Base {
 		const width = ctx.measureText(text).width;
 		const size = width > room ? Math.max(min, Math.floor(max * room / width)) : max;
 		input.style.fontSize = `${size}px`;
+	}
+
+	/** Shrink each tab key's label until it fits on one line inside its key. */
+	_fitKeys(root) {
+		for (const label of root.querySelectorAll(".classic-buttons .classic-btn > span")) {
+			label.style.fontSize = "";
+			const room = label.parentElement.clientWidth - 16;
+			const width = label.offsetWidth;
+			if (room > 0 && width > room) {
+				const size = parseFloat(getComputedStyle(label).fontSize);
+				label.style.fontSize = `${Math.floor(size * room / width)}px`;
+			}
+		}
 	}
 
 	/**
@@ -322,9 +358,44 @@ export const ClassicSheetMixin = Base => class extends Base {
 
 	/** @override */
 	setPosition(position = {}) {
+		this._keepAspect(position);
 		const result = super.setPosition(position);
 		this._fitBackdrop();
 		return result;
+	}
+
+	/**
+	 * Resizing keeps the artwork's shape. While dragging the corner, the
+	 * window follows whichever way the pointer asks for more (as the control
+	 * panel does), never past the screen's edge; given one side alone, the
+	 * other follows. Title bar and borders are allowed for.
+	 */
+	_keepAspect(position) {
+		const el = this.element;
+		const content = el?.querySelector(".window-content");
+		if (!content || this.minimized) {
+			return;
+		}
+		const hasW = Number.isFinite(position.width);
+		const hasH = Number.isFinite(position.height);
+		if (!hasW && !hasH) {
+			return;
+		}
+		const { width, height } = this.constructor.BACKDROP;
+		const dx = el.offsetWidth - content.clientWidth;
+		const dy = el.offsetHeight - content.clientHeight;
+		const byW = hasW ? (position.width - dx) / width : 0;
+		const byH = hasH ? (position.height - dy) / height : 0;
+		let scale = Math.max(byW, byH);
+		const left = position.left ?? this.position.left ?? 0;
+		const top = position.top ?? this.position.top ?? 0;
+		const most = Math.min(
+			(window.innerWidth - left - dx) / width,
+			(window.innerHeight - top - dy) / height
+		);
+		scale = Math.max(0.2, Math.min(scale, most));
+		position.width = Math.round((width * scale) + dx);
+		position.height = Math.round((height * scale) + dy);
 	}
 
 	_fitBackdrop() {

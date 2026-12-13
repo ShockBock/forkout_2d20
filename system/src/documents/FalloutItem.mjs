@@ -251,17 +251,17 @@ export default class FalloutItem extends Item {
 			);
 
 			if (!ammo) {
-				ui.notifications.warn(`Ammo ${this.system.ammo} not found`);
+				ui.notifications.warn(game.i18n.format("FALLOUT.WARN.AmmoNotFound", { ammo: this.system.ammo }));
 				return;
 			}
 
 			if (shotsAvailable < this.system.ammoPerShot) {
-				ui.notifications.warn(`Not enough ${this.system.ammo} ammo`);
+				ui.notifications.warn(game.i18n.format("FALLOUT.WARN.NotEnoughAmmo", { ammo: this.system.ammo }));
 				return;
 			}
 		}
 		else if (this.system.consumedOnUse && this.system.quantity < 1) {
-			ui.notifications.warn(`You don't have any ${this.name}'s left`);
+			ui.notifications.warn(game.i18n.format("FALLOUT.WARN.NoneLeft", { name: this.name }));
 			return;
 		}
 

@@ -1,5 +1,5 @@
 {{!-- Classic sheet frame: name bar, portrait screen and the six buttons.
-      Positions are in artwork pixels (1726 x 1063), see classic-sheet.css. --}}
+      Positions are in artwork pixels (1756 x 1080), see classic-sheet.css. --}}
 
 {{!-- Portrait filter: dark -> transparent, light -> phosphor green --}}
 <svg class="classic-defs" width="0" height="0" aria-hidden="true">
@@ -18,7 +18,7 @@
 
 {{!-- Name bar --}}
 <input class="classic-name classic-worn" name="name" type="text"
-	value="{{actor.name}}" placeholder="Name" spellcheck="false"/>
+	value="{{actor.name}}" placeholder="{{localize 'FALLOUT.UI.Name'}}" spellcheck="false"/>
 
 {{!-- Portrait screen --}}
 <div class="classic-screen classic-screen-portrait" data-screen="portrait">

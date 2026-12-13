@@ -18,6 +18,7 @@ export class Roller2D20 {
 		item = null,
 		rollLocation = false,
 		rollname = "Roll xD20",
+		search = null,
 		skill = 0,
 		tag = false,
 	}={}) {
@@ -55,6 +56,7 @@ export class Roller2D20 {
 			item: item,
 			roll: roll,
 			rollname: rollname,
+			search,
 			successTreshold,
 		});
 		return {roll: roll, dicesRolled: dicesRolled};
@@ -71,6 +73,7 @@ export class Roller2D20 {
 		rerollIndexes = [],
 		roll = null,
 		rollname = "Roll xD20",
+		search = null,
 		successTreshold = 0,
 	}={}) {
 		let i = 0;
@@ -128,6 +131,7 @@ export class Roller2D20 {
 			rerollIndexes: rerollIndexes,
 			roll: roll,
 			rollname: rollname,
+			search,
 			successTreshold: successTreshold,
 		});
 		return dicesRolled;
@@ -141,6 +145,7 @@ export class Roller2D20 {
 		rerollIndexes = [],
 		roll = null,
 		rollname = "Roll xD20",
+		search = null,
 		successTreshold = 0,
 	}={}) {
 		if (!rerollIndexes.length) {
@@ -166,6 +171,7 @@ export class Roller2D20 {
 			complicationTreshold: complicationTreshold,
 			dicesRolled: dicesRolled,
 			rerollIndexes: rerollIndexes,
+			search,
 		});
 	}
 
@@ -199,6 +205,7 @@ export class Roller2D20 {
 		rerollIndexes = [],
 		roll = null,
 		rollname = "Roll xD20",
+		search = null,
 		successTreshold = 0,
 	}={}) {
 		let successesNum = Roller2D20.getNumOfSuccesses(dicesRolled);
@@ -206,9 +213,24 @@ export class Roller2D20 {
 
 		const weaponUuid = item?.type === "weapon" ? item.uuid : null;
 
+		// Butchery / salvage checks name themselves "kind\nitem\ntest"
+		// (FalloutYield.mjs): laid out as kind, item, then the test.
+		const parts = String(rollname).split("\n");
+		const yieldParts = parts.length === 3
+			? {
+				kind: parts[0],
+				item: parts[1],
+				test: parts[2],
+				// character counts: the card sizes each line to fill its width
+				lens: { kind: Math.max(6, parts[0].length), item: Math.max(6, parts[1].length) },
+			}
+			: null;
+
 		let rollData = {
 			actor: actor,
+			yieldParts,
 			canRollDamage: !!weaponUuid,
+			search,
 			complications: complicationsNum,
 			hitLocation: hitLocation,
 			hitLocationResult: hitLocationResult,
@@ -232,6 +254,8 @@ export class Roller2D20 {
 		falloutRoll.rollname = rollname;
 		falloutRoll.successTreshold = successTreshold;
 		falloutRoll.weaponUuid = weaponUuid;
+		// a scavenging search (FalloutScavenging.mjs): the card offers Take loot
+		falloutRoll.search = search;
 
 		let chatData = {
 			content: html,

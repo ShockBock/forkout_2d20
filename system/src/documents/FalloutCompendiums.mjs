@@ -188,30 +188,14 @@ export default class FalloutCompendiums {
 		return FalloutCompendiums._documents("RollTable", null, false);
 	}
 
+	/**
+	 * Scavenging result tables: the world's own Rollable Tables (the sidebar),
+	 * never compendium tables, sorted by name.
+	 */
 	static async scavengingRolltables() {
-		const compendiumId = game.settings.get(SYSTEM_ID, "scavengingCompendium") ?? "";
-
-		if (compendiumId !== "") {
-			const compendium = game.packs.get(compendiumId);
-
-			if (compendium) {
-				let documents = await compendium.getIndex({fields: ["system"]});
-
-				return documents.contents;
-			}
-			else {
-				game.settings.set(SYSTEM_ID, "scavengingCompendium", "");
-
-				ui.notifications.error(
-					game.i18n.localize("FALLOUT.Form.ScavengingSettings.Error.MissingCompendium")
-				);
-
-				return this.rolltables();
-			}
-		}
-		else {
-			return this.rolltables();
-		}
+		return game.tables.contents
+			.map(t => ({ uuid: t.uuid, name: t.name }))
+			.sort((a, b) => a.name.localeCompare(b.name));
 	}
 
 	static async skills(filterSources=true) {

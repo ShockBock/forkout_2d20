@@ -1,0 +1,29 @@
+{{!-- Settlement missions: the GM adds, edits, ticks off and deletes them
+      (flags.fallout.missions); every character and robot sheet shows
+      them read-only on its Data tab. --}}
+<div class="tab missions" data-group="primary" data-tab="missions">
+	<h2 class="classic-heading">{{localize "FALLOUT.UI.Missions"}}</h2>
+	<ol class="mission-list">
+		{{#each missions as |mission|}}
+			<li class="mission{{#if mission.done}} done{{/if}}" data-mission-id="{{mission.id}}">
+				{{#if @root.isGM}}
+					<a class="mission-done" data-tooltip="{{#if mission.done}}{{localize "FALLOUT.UI.MissionUndone"}}{{else}}{{localize "FALLOUT.UI.MissionDone"}}{{/if}}">
+						<i class="far {{#if mission.done}}fa-square-check{{else}}fa-square{{/if}}"></i>
+					</a>
+					<textarea class="mission-text" rows="1" spellcheck="false"
+						placeholder="{{localize "FALLOUT.UI.MissionText"}}">{{mission.text}}</textarea>
+					<a class="mission-delete" data-tooltip="{{localize "FALLOUT.UI.DeleteMission"}}">
+						<i class="fas fa-trash"></i>
+					</a>
+				{{else}}
+					<span class="mission-text">{{mission.text}}</span>
+				{{/if}}
+			</li>
+		{{else}}
+			<li class="mission-none">{{localize "FALLOUT.UI.NoMissions"}}</li>
+		{{/each}}
+	</ol>
+	{{#if isGM}}
+		<a class="mission-add"><i class="fas fa-plus"></i> {{localize "FALLOUT.UI.AddMission"}}</a>
+	{{/if}}
+</div>

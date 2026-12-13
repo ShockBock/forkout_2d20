@@ -1,20 +1,36 @@
 /**
  * Game Settings lists a package's menu buttons first and its settings after,
- * each in registration order. This puts chosen entries of the system's tab
- * first, in the order given; the rest follow as Foundry lists them.
+ * each in registration order. This lists the system's tab by theme instead:
+ * each section (under its heading) in the order given; anything unlisted
+ * follows as Foundry lists it.
  */
-export const SETTINGS_ORDER = [
-	"dateTime",
-	"clockPaused",
-	"conditionsSkipMissingPlayers",
-];
-
-/** Entries put last, in this order, under their own section headings. */
 export const SETTINGS_SECTIONS = [
-	{ title: "Day and Night", keys: ["nightDarkening", "nightDarkness"] },
-	{ title: "Sound", keys: ["combatSoundVolume"] },
-	{ title: "Control Panel", keys: ["pipBoyLightColor", "pipBoyLightOpacity"] },
-	{ title: "Float Speech", keys: ["floatSpeechFontSize", "floatSpeechHeight", "floatSpeechDuration"] },
+	{ title: "language", keys: ["language"] },
+	{ title: "time", keys: ["dateTime", "clockPaused", "nightDarkening", "nightDarkness"] },
+	{
+		title: "conditions",
+		keys: ["syncConditionsWithWorldClock", "maxConditionCheckTimeJump", "conditionsSkipMissingPlayers"],
+	},
+	{ title: "ap", keys: ["gmMomentumShowToPlayers", "maxAppShowToPlayers"] },
+	{
+		title: "combat",
+		keys: [
+			"useVariableInitiative", "automaticAmmunitionCalculation",
+			"applyWearAndTearToWeaponDamage", "combatSoundVolume",
+		],
+	},
+	{
+		title: "carry",
+		keys: [
+			"carryUnit", "carryBase", "carryBaseRobot", "baseSettlementStorage",
+			"deleteExhaustedConsumables",
+		],
+	},
+	{ title: "manual", keys: ["disableAutoXpTarget", "disableAutoDerivedStats", "disableAutoXpReward"] },
+	{ title: "content", keys: ["scavenging", "sources", "moduleArtConfiguration"] },
+	{ title: "controlPanel", keys: ["pipBoyLightColor", "pipBoyLightOpacity"] },
+	{ title: "floatSpeech", keys: ["floatSpeechFontSize", "floatSpeechHeight", "floatSpeechDuration"] },
+	{ title: "debug", keys: ["debugEnabled"] },
 ];
 const SECTION_KEYS = SETTINGS_SECTIONS.flatMap(s => s.keys);
 
@@ -29,13 +45,8 @@ export function orderSystemSettings() {
 		}
 		const keyOf = e => (e.menu ? e.key : e.field?.name)?.replace(`${SYSTEM_ID}.`, "");
 		const rank = e => {
-			const key = keyOf(e);
-			const i = SETTINGS_ORDER.indexOf(key);
-			if (i >= 0) {
-				return i;
-			}
-			const j = SECTION_KEYS.indexOf(key);
-			return j < 0 ? SETTINGS_ORDER.length : SETTINGS_ORDER.length + 1 + j;
+			const j = SECTION_KEYS.indexOf(keyOf(e));
+			return j < 0 ? SECTION_KEYS.length : j;
 		};
 		// stable sort: unlisted entries keep Foundry's order
 		system.entries = system.entries
@@ -49,14 +60,15 @@ export function orderSystemSettings() {
 /** Section headings above the first entry of each SETTINGS_SECTIONS group. */
 export function addSettingsSections(app, element) {
 	for (const { title, keys } of SETTINGS_SECTIONS) {
-		const input = element.querySelector(`[name="${SYSTEM_ID}.${keys[0]}"]`);
+		const id = `${SYSTEM_ID}.${keys[0]}`;
+		const input = element.querySelector(`[name="${id}"], [data-key="${id}"]`);
 		const group = input?.closest(".form-group");
 		if (!group || group.previousElementSibling?.classList.contains("fallout-settings-section")) {
 			continue;
 		}
 		const heading = document.createElement("h3");
 		heading.className = "fallout-settings-section";
-		heading.textContent = title;
+		heading.textContent = game.i18n.localize(`FALLOUT.SETTINGS.Section.${title}`);
 		group.before(heading);
 	}
 }

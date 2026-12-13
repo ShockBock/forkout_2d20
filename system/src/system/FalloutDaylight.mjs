@@ -26,8 +26,8 @@ export const SUNSET = 19.5;
 
 export function registerDaylightSettings() {
 	game.settings.register(SYSTEM_ID, "nightDarkening", {
-		name: "Darken Scenes at Night",
-		hint: "By the game clock. Interior scenes and scenes with locked darkness are left alone.",
+		name: "FALLOUT.SETTINGS.nightDarkening.name",
+		hint: "FALLOUT.SETTINGS.nightDarkening.hint",
 		scope: "world",
 		config: true,
 		type: Boolean,
@@ -35,8 +35,8 @@ export function registerDaylightSettings() {
 		onChange: () => syncDarkness(),
 	});
 	game.settings.register(SYSTEM_ID, "nightDarkness", {
-		name: "Darkness at Night",
-		hint: "0: as bright as day. 1: pitch black.",
+		name: "FALLOUT.SETTINGS.nightDarkness.name",
+		hint: "FALLOUT.SETTINGS.nightDarkness.hint",
 		scope: "world",
 		config: true,
 		type: Number,
@@ -160,7 +160,7 @@ async function adoptFoundoutSettings() {
 /* -------------------------------- Game Settings -------------------------------- */
 
 /**
- * An Interior/Underground checkbox for the viewed scene, under Pause In-game Time.
+ * An Interior/Underground checkbox for the viewed scene, under Pause Game Clock.
  * It has no name, so the settings form doesn't save it; it sets the scene flag itself.
  */
 export function addInteriorToggle(app, element) {
@@ -172,12 +172,12 @@ export function addInteriorToggle(app, element) {
 	const group = document.createElement("div");
 	group.className = "form-group fallout-interior-setting";
 	group.innerHTML = `
-		<label for="fallout-settings-interior">Interior/Underground</label>
+		<label for="fallout-settings-interior">${game.i18n.localize("FALLOUT.Clock.Interior")}</label>
 		<div class="form-fields"><input type="checkbox" id="fallout-settings-interior"></div>
 		<p class="hint"></p>`;
 	const box = group.querySelector("input");
 	box.checked = isInterior(scene);
-	group.querySelector(".hint").textContent = `${scene.name}: no global illumination, darkness not set by the clock.`;
+	group.querySelector(".hint").textContent = game.i18n.format("FALLOUT.Clock.InteriorHint", { scene: scene.name });
 	box.addEventListener("change", () => setInterior(scene, box.checked));
 	after.after(group);
 }

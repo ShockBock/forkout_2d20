@@ -15,7 +15,7 @@
 					name="name"
 					type="text"
 					value="{{actor.name}}"
-                    placeholder="Name"
+                    placeholder="{{localize 'FALLOUT.UI.Name'}}"
 				/>
 			</h1>
             <span class="flex align-mid">
@@ -62,7 +62,7 @@
 						style="text-align: center;"
 					>
 						{{#if levelUp}}
-							<a data-action="levelUp" data-tooltip="Click to Level Up">
+							<a data-action="levelUp" data-tooltip="{{localize 'FALLOUT.UI.LevelUpClick'}}">
 								{{localize "FALLOUT.LEVEL.Level"}}
 							</a>
 						{{else}}

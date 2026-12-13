@@ -1,0 +1,66 @@
+{{!-- Classic vehicle Abilities: one column; the lists fold; Vehicle
+      Qualities under a Michroma heading, the ones the vehicle has lit --}}
+<div class="tab abilities" data-group="primary" data-tab="abilities">
+	<section class="grid-2-columns">
+		<div class="left-column">
+			{{> actor/vehicle/partials/attributes}}
+			<div class="flexrow resource-row">
+				{{> actor/_shared-partials/npc_hp }}
+				{{> actor/vehicle/partials/speed }}
+			</div>
+			{{> actor/vehicle/partials/body FALLOUT=FALLOUT }}
+		</div>
+
+		<div class="right-column">
+			<section class="classic-fold" data-fold="favorite-weapons">
+				{{> actor/vehicle/partials/favorite-weapons
+					nameLabel=(localize "FALLOUT.TEMPLATES.Attack")
+				}}
+			</section>
+
+			<section class="classic-fold vehicle-qualities" data-fold="vehicle-qualities">
+				<h2 class="classic-heading classic-divider">{{localize "FALLOUT.TEMPLATES.VEHICLE_QUALITIES"}}</h2>
+				<div class="classic-fold-body grid-2-columns item-list">
+					{{#each vehicleQualities}}
+						<div class="flexrow toggle-label{{#if this.active}} active{{/if}}"
+							data-tooltip="{{fromConfig "VEHICLE_QUALITY_TOOLTIPS" this.key}}">
+							<label>
+								<input type="checkbox" name="system.vehicleQuality.{{this.key}}.value"
+									{{#if this.active}}checked{{/if}}>
+								{{this.label}}
+							</label>
+							{{#if this.hasRank}}
+								<input class="num-short-3" name="system.vehicleQuality.{{this.key}}.rank"
+									type="number" value="{{this.rank}}">
+							{{/if}}
+						</div>
+					{{/each}}
+				</div>
+			</section>
+
+			<section class="classic-fold" data-fold="conditions">
+				<ol class="items-list">
+					<li class="consumable flexrow items-header">
+						<div class="flexrow flexlarge item-name upperC">
+							{{localize 'FALLOUT.TEMPLATES.CONDITIONS'}}
+						</div>
+					</li>
+					<li class="item" style="padding: 0.25rem;">
+						<div class="condition-meters text-center">
+							<i class="fa-solid fa-gas-pump" title="{{localize 'FALLOUT.TEMPLATES.conditions.fuel'}}"></i>
+							{{#select system.fuel}}
+								<select name="system.conditions.thirst" data-dtype="Number">
+									{{#each FALLOUT.CONDITIONS.fuel as |value key|}}
+										<option value="{{value}}">
+											{{localize (concat 'FALLOUT.TEMPLATES.conditions.' key)}}
+										</option>
+									{{/each}}
+								</select>
+							{{/select}}
+						</div>
+					</li>
+				</ol>
+			</section>
+		</div>
+	</section>
+</div>

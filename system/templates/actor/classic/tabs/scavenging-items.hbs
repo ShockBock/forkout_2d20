@@ -1,0 +1,30 @@
+{{!-- Classic scavenging Found Items: one folding list per loot category
+      (as on Roll Tables); ADD makes any item by hand;
+      Clear Results empties the location. --}}
+<div class="tab items" data-group="primary" data-tab="items">
+	{{#if editable}}
+		<div class="found-tools">
+			<a class="scav-item-create"><i class="fas fa-plus"></i> {{localize 'FALLOUT.UI.Add'}}</a>
+			<a class="find-any-from-compendium"><i class="fa-solid fa-magnifying-glass"></i></a>
+		</div>
+	{{/if}}
+	{{#each foundGroups as |g|}}
+		<section class="classic-fold" data-fold="found-{{g.key}}">
+			<ol class="items-list">
+				<li class="flexrow items-header">
+					<div class="flexrow flexlarge item-name upperC">{{g.label}}</div>
+					<div class="found-count">{{g.items.length}}</div>
+				</li>
+				{{#each g.items}}
+					{{> actor/_shared-partials/simple-expandable-item item=this basicControlsOnly=true }}
+				{{/each}}
+			</ol>
+		</section>
+	{{/each}}
+	{{#if editable}}
+		<button class="fallout-button" id="clearScavengingResults">
+			<i class="fa-solid fa-rotate-left"></i>
+			{{localize "FALLOUT.SCAVENGING_LOCATION.Button.ClearResults"}}
+		</button>
+	{{/if}}
+</div>

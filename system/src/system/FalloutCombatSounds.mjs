@@ -53,8 +53,8 @@ function percentSlider(field, config) {
 export function registerCombatSoundSettings() {
 	const fields = foundry.data.fields;
 	game.settings.register(SYSTEM_ID, SETTING, {
-		name: "Interface volume",
-		hint: "Combat start, turn, round and end sounds.",
+		name: "FALLOUT.SETTINGS.combatSoundVolume.name",
+		hint: "FALLOUT.SETTINGS.combatSoundVolume.hint",
 		scope: "world",
 		config: true,
 		type: new fields.NumberField({ required: true, min: 0, max: 1, step: 0.01, initial: 0.8 }),

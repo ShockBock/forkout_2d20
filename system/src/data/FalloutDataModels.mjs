@@ -65,6 +65,11 @@ function models(builders, documentName) {
 const ACTOR = {
 	character: () => ({
 		biography: html(""),
+		// Forkout: a character or robot can be a settlement's settler
+		settlement: {
+			action: str("unnasigned"),
+			uuid: str(""),
+		},
 		complication: num(20),
 		description: str(""),
 		level: {
@@ -624,6 +629,11 @@ const ACTOR = {
 	}),
 	robot: () => ({
 		biography: html(""),
+		// Forkout: a character or robot can be a settlement's settler
+		settlement: {
+			action: str("unnasigned"),
+			uuid: str(""),
+		},
 		complication: num(20),
 		description: str(""),
 		level: {
@@ -883,6 +893,20 @@ const ACTOR = {
 				table: str(""),
 			},
 			weapons: {
+				max: num(0),
+				maxSpend: num(0),
+				min: num(0),
+				spend: num(0),
+				table: str(""),
+			},
+			weaponsMelee: {
+				max: num(0),
+				maxSpend: num(0),
+				min: num(0),
+				spend: num(0),
+				table: str(""),
+			},
+			weaponsThrown: {
 				max: num(0),
 				maxSpend: num(0),
 				min: num(0),

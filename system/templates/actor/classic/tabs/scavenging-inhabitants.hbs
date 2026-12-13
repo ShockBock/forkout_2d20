@@ -1,0 +1,42 @@
+{{!-- Scavenging location inhabitants (GM; top of the Hazards etc. tab): the
+      NPCs and creatures dropped on the tab with how many of each, against
+      the usual head count for the location's scale. --}}
+	<div class="inh-summary">
+		<span>{{localize "FALLOUT.TEMPLATES.Scale"}}: {{localize (lookup FALLOUT.LOCATION_SCALE system.scale)}}</span>
+		<span>{{localize "FALLOUT.UI.InhabitantCapacity"}}: {{inhabitants.expected}}</span>
+		<span class="{{#if inhabitants.offCount}}inh-off{{/if}}">{{localize "FALLOUT.UI.InhabitantsPresent"}}: {{inhabitants.present}}</span>
+	</div>
+	<ol class="items-list inhabitant-list" data-fold="inhabitants">
+		<li class="flexrow items-header">
+			<div class="flexrow flexlarge item-name upperC">{{localize "FALLOUT.UI.Inhabitants"}}</div>
+			<div class="yield-test yield-diff">{{localize "FALLOUT.LEVEL.Level"}}</div>
+			<div class="yield-test yield-diff">{{localize "FALLOUT.UI.InhabitantCount"}}</div>
+			<div class="yield-test hz-check">{{localize "FALLOUT.UI.Leader"}}</div>
+			<div class="item-controls"></div>
+		</li>
+		{{#each inhabitants.rows as |m|}}
+			<li class="item" data-uuid="{{m.uuid}}">
+				<div class="flexrow">
+					<div class="item-name flexlarge">
+						<h4><a class="inh-open {{#if m.missing}}inh-off{{/if}}">{{m.name}}</a></h4>
+					</div>
+					<div class="yield-test yield-diff {{#if m.offLevel}}inh-off{{/if}}"
+						{{#if m.offLevel}}data-tooltip="{{m.levelHint}}"{{/if}}>
+						{{m.level}}{{#if m.offLevel}} <i class="fas fa-triangle-exclamation"></i>{{/if}}
+					</div>
+					<input class="yield-test yield-diff inh-field" data-key="count" type="number" min="0" max="99"
+						value="{{m.count}}" {{#unless @root.editable}}disabled{{/unless}}>
+					<div class="yield-test hz-check">
+						<input class="inh-field" data-key="leader" type="checkbox" {{checked m.leader}} {{#unless @root.editable}}disabled{{/unless}}>
+					</div>
+					<div class="item-controls">
+						{{#if @root.editable}}
+							<a class="item-control inh-delete"><i class="fas fa-trash"></i></a>
+						{{/if}}
+					</div>
+				</div>
+			</li>
+		{{else}}
+			<li class="inh-empty">{{localize "FALLOUT.UI.InhabitantsDrop"}}</li>
+		{{/each}}
+	</ol>

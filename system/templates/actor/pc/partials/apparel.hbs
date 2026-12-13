@@ -1,4 +1,5 @@
 {{#each apparelGroups}}
+<section class="classic-fold" data-fold="apparel-{{apparelType}}">
 	<ol class="items-list">
 		<li class="apparel flexrow items-header">
 			<div class="flexrow flexlarge item-name upperC">
@@ -22,7 +23,7 @@
 					class="item-control item-create"
 					data-apparel-type="{{apparelType}}"
 					data-type="apparel"
-					title="Create item"
+					title="{{localize 'FALLOUT.UI.CreateItem'}}"
 				>
 					<i class="fas fa-plus"></i>
 					{{localize 'FALLOUT.UI.Add'}}
@@ -46,4 +47,5 @@
 			}}
 		{{/each}}
 	</ol>
+</section>
 {{/each}}

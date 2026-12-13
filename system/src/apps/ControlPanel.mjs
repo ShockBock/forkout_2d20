@@ -21,6 +21,7 @@ const MIN_SCALE = 0.1;
 const CHAT_GAP = 8;
 const WEAPON_ROWS = 4;
 const PRESS_MS = 500;
+const MACRO_PRESS_MS = 250; // macro keys spring back sooner
 
 // Pip-Boy light: bright to the end of Close range, dim to the end of Medium.
 // Zone width comes from the Foundout module's "Range zone width (hexes)"; a
@@ -72,8 +73,8 @@ export default class ControlPanel {
 
 	static registerSettings() {
 		game.settings.register(SYSTEM_ID, "pipBoyLightColor", {
-			name: "Pip-Boy light color",
-			hint: "Color of the light the control panel's red key switches on.",
+			name: "FALLOUT.SETTINGS.pipBoyLightColor.name",
+			hint: "FALLOUT.SETTINGS.pipBoyLightColor.hint",
 			scope: "world",
 			config: true,
 			type: new foundry.data.fields.ColorField({ nullable: false, initial: "#9effa8" }),
@@ -82,8 +83,8 @@ export default class ControlPanel {
 		// Foundry's Color Intensity: how strongly the light tints what it falls
 		// on. It changes nothing about what tokens can see.
 		game.settings.register(SYSTEM_ID, "pipBoyLightOpacity", {
-			name: "Pip-Boy light opacity",
-			hint: "How strongly the light tints what it falls on. Doesn't change what anyone sees.",
+			name: "FALLOUT.SETTINGS.pipBoyLightOpacity.name",
+			hint: "FALLOUT.SETTINGS.pipBoyLightOpacity.hint",
 			scope: "world",
 			config: true,
 			type: new foundry.data.fields.NumberField({
@@ -310,7 +311,7 @@ export default class ControlPanel {
 			<i class="fa-solid fa-left-right fa-rotate-by"></i>
 		</div>
 		<div class="cp-panel">
-			<div class="cp-screen"><ol class="cp-weapons"></ol><div class="cp-message"></div></div>
+			<div class="cp-screen"><div class="cp-who"></div><ol class="cp-weapons"></ol><div class="cp-message"></div></div>
 			${key("cp-weapon-up", "weapons", -1, "PreviousWeapons")}
 			${key("cp-weapon-down", "weapons", 1, "NextWeapons")}
 			<a class="cp-light" data-action="light" data-tooltip="${esc(loc("Light"))}">
@@ -522,6 +523,12 @@ export default class ControlPanel {
 			</a>
 		</li>`).join("");
 
+		// the GM sees whose weapons they are, above the list, while a token is selected
+		const selected = game.user.isGM ? canvas?.tokens?.controlled?.[0] : null;
+		const who = selected ? (selected.document.name || actor?.name || "") : "";
+		el.querySelector(".cp-who").textContent = who;
+		el.querySelector(".cp-screen").classList.toggle("named", !!who);
+
 		message.textContent = !actor ? loc("NoActor") : (weapons.length ? ""
 			: loc(this.showsAttacks ? "NoAttacks" : "NoWeapons"));
 		el.querySelector(".cp-weapon-up").classList.toggle("disabled", this.weaponPage <= 0);
@@ -662,15 +669,15 @@ export default class ControlPanel {
 
 
 	/** Show a key pressed in for a moment. */
-	static press(element) {
+	static press(element, ms = PRESS_MS) {
 		element.classList.add("pressed");
 		clearTimeout(element._cpPress);
-		element._cpPress = setTimeout(() => element.classList.remove("pressed"), PRESS_MS);
+		element._cpPress = setTimeout(() => element.classList.remove("pressed"), ms);
 	}
 
 
 	async #onMacro(slot) {
-		ControlPanel.press(slot);
+		ControlPanel.press(slot, MACRO_PRESS_MS);
 		const macro = game.macros.get(game.user.hotbar[slot.dataset.slot]);
 		if (macro) {
 			return macro.execute();

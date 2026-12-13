@@ -17,7 +17,7 @@
 				<div class="classic-stat">
 					<label {{#if levelUp}}class="level-up-label fa-beat"{{/if}}>
 						{{#if levelUp}}
-							<a data-action="levelUp" data-tooltip="Click to Level Up">
+							<a data-action="levelUp" data-tooltip="{{localize 'FALLOUT.UI.LevelUpClick'}}">
 								{{localize "FALLOUT.LEVEL.Level"}}
 							</a>
 						{{else}}
@@ -75,7 +75,7 @@
 			{{> actor/pc/tabs/weapons }}
 			{{> actor/pc/tabs/apparel }}
 			{{> actor/classic/tabs/pc-inventory }}
-			{{> actor/_shared-partials/data-tab }}
+			{{> actor/classic/tabs/pc-data }}
 		</div>
 		{{> actor/pc/partials/encumbrance }}
 		</div>

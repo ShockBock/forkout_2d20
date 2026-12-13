@@ -1,7 +1,7 @@
 /* ==========================================================================
    Classic actor sheets (character, NPC, creature, settlement): green CRT
    screens and a column of buttons on a metal backdrop.
-   The artwork is 1726 x 1063 px; all positions below are in artwork pixels
+   The artwork is 1756 x 1080 px; all positions below are in artwork pixels
    and the whole form is zoomed to the window by ClassicSheetMixin.
    ========================================================================== */
 
@@ -34,14 +34,14 @@
 .fallout.sheet.classic-actor div.classic-sheet {
 	position: relative;
 	flex: none;
-	width: 1726px;
-	height: 1063px;
+	width: 1756px;
+	height: 1080px;
 	zoom: var(--classic-scale, 1);
 	font-family: var(--crt-font);
 	font-size: 19px;
 	color: var(--crt);
 	overflow: hidden;
-	background: url("../assets/ui/classic/character_sheet.webp") 0 0 / 1726px 1063px no-repeat;
+	background: url("../assets/ui/classic/character_sheet.webp") 0 0 / 1756px 1080px no-repeat;
 }
 
 /* Shift+wheel zoom layer inside each screen (scale/offset set by
@@ -121,27 +121,27 @@
 }
 
 .classic-sheet .classic-screen-portrait {
-	left: 68px;
-	top: 172px;
-	width: 308px;
-	height: 348px;
+	left: 72px;
+	top: 189px;
+	width: 342px;
+	height: 342px;
 	--sweep-h: 360px;
 }
 
 .classic-sheet .classic-screen-info {
-	left: 50px;
-	top: 636px;
-	width: 718px;
-	height: 388px;
+	left: 52px;
+	top: 647px;
+	width: 740px;
+	height: 392px;
 	border-radius: 0 0 14px 14px;
 	--sweep-h: 400px;
 }
 
 .classic-sheet .classic-screen-main {
-	left: 860px;
+	left: 872px;
 	top: 66px;
-	width: 796px;
-	height: 958px;
+	width: 830px;
+	height: 963px;
 	border-radius: 0 0 14px 14px;
 	--sweep-h: 970px;
 }
@@ -247,7 +247,7 @@
 	filter: none !important;
 }
 
-/* Abilities: S.P.E.C.I.A.L. beside the skills, traits and perks below */
+/* Abilities: S.P.E.C.I.A.L. beside the skills; traits, then perks, below at full width */
 .classic-sheet .classic-screen-main .tab.abilities > .grid-6-columns {
 	grid-template-columns: auto 1fr !important;
 	row-gap: 14px;
@@ -257,10 +257,9 @@
 }
 .classic-sheet .classic-screen-main .tab.abilities > .grid-6-columns > .grid-colspan-3 {
 	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0 10px;
-	align-items: start;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
 }
 
 .classic-sheet .classic-screen-main .sheet-body > .tab {
@@ -287,11 +286,13 @@
 	overflow: hidden;
 }
 
+/* the screen is square: a portrait fills it, trimmed to a square from the
+   top (where faces are) */
 .classic-sheet .classic-portrait img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover; /* fill the height, trim the sides */
-	object-position: center;
+	object-fit: cover;
+	object-position: center top;
 	border: none;
 	cursor: pointer;
 }
@@ -417,44 +418,46 @@
 }
 
 /* --------------------------------------------------------------------------
-   Buttons: the six-plate artwork in the black panel, an 8 px black rim
-   (the gap between plates) all round; pressed plates go dark.
+   Buttons: six keys drawn over the bare metal plate, bevelled like the
+   control panel's macro keys; the active tab's key is pressed in.
    -------------------------------------------------------------------------- */
 
 .classic-sheet nav.classic-buttons {
+	--btn-lit: rgba(255, 255, 255, 0.3);
+	--btn-shade: rgba(0, 0, 0, 0.7);
 	position: absolute;
-	left: 442px;
-	top: 157px;
-	width: 362px;
-	height: 386px;
+	left: 476px;
+	top: 156px;
+	width: 348px;
+	height: 398px;
 	margin: 0;
 	padding: 0;
 	border: none;
-	display: block;
-	background: url("../assets/ui/classic/character_sheet_buttons.webp") 0 0 / 100% 100% no-repeat;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background: none;
 }
 
 .classic-sheet nav.classic-buttons .classic-btn {
-	position: absolute;
-	left: 0;
+	position: relative;
+	flex: none;
 	width: 100%;
+	height: 56px;
 	margin: 0;
 	padding: 0;
 	border: none;
-	border-radius: 5px;
-	background: none;
+	border-radius: 8px;
+	background: linear-gradient(225deg, rgba(120, 116, 100, 0.55), rgba(40, 38, 32, 0.65));
+	box-shadow:
+		inset -5px 5px 5px -2px var(--btn-lit),
+		inset 5px -5px 6px -2px var(--btn-shade),
+		0 0 0 3px rgba(0, 0, 0, 0.55);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: background-color 60ms, box-shadow 60ms;
 }
-.classic-sheet nav.classic-buttons .classic-btn-0 { top: 1px; height: 58px; }
-.classic-sheet nav.classic-buttons .classic-btn-1 { top: 67px; height: 57px; }
-.classic-sheet nav.classic-buttons .classic-btn-2 { top: 132px; height: 57px; }
-.classic-sheet nav.classic-buttons .classic-btn-3 { top: 197px; height: 58px; }
-.classic-sheet nav.classic-buttons .classic-btn-4 { top: 263px; height: 57px; }
-.classic-sheet nav.classic-buttons .classic-btn-5 { top: 327px; height: 58px; }
 
 .classic-sheet nav.classic-buttons .classic-btn > span {
 	color: var(--plate-ink);
@@ -463,31 +466,29 @@
 	line-height: 1;
 	letter-spacing: 2px;
 	text-transform: uppercase;
+	white-space: nowrap;
 	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
 	pointer-events: none;
 }
 
 .classic-sheet nav.classic-buttons .classic-btn:hover {
-	background: rgba(255, 240, 150, 0.06);
+	outline: 3px solid rgba(231, 223, 103, 0.5);
 }
 
 .classic-sheet nav.classic-buttons .classic-btn:active,
 .classic-sheet nav.classic-buttons .item.active {
-	/* pressed-in plate */
-	background: rgba(0, 0, 0, 0.42);
+	/* pressed into the housing: the lit top and right edges fall into
+	   shadow; the shaded edges stay as they were */
+	background: linear-gradient(225deg, rgba(78, 75, 64, 0.62), rgba(36, 34, 29, 0.68));
 	box-shadow:
-		inset 0 4px 8px rgba(0, 0, 0, 0.8),
-		inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+		inset -5px 5px 6px -2px rgba(0, 0, 0, 0.45),
+		inset 5px -5px 6px -2px var(--btn-shade),
+		0 0 0 3px rgba(0, 0, 0, 0.55);
 }
-.classic-sheet nav.classic-buttons .item.active > span {
-	transform: translateY(2px);
-	filter: brightness(0.75);
+.classic-sheet nav.classic-buttons :is(.classic-btn:active, .item.active) > span {
+	filter: brightness(0.8);
 }
-/* a blank plate only gives under the finger, then springs back */
-.classic-sheet nav.classic-buttons .classic-blank:active {
-	background: rgba(0, 0, 0, 0.2);
-	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
-}
+/* a blank key only gives under the finger, then springs back */
 
 /* --------------------------------------------------------------------------
    Main screen: recolour the original tab content to monochrome green
@@ -776,6 +777,208 @@
 	padding-right: 6px;
 }
 
+/* Big headings in Michroma: MISSIONS and CHARACTER BIO on the character
+   data tab, MISSIONS on the settlement's Missions tab */
+.classic-sheet .classic-screen-main .classic-heading {
+	flex: none;
+	margin: 4px 0 8px;
+	padding: 0 0 6px;
+	border: none;
+	border-bottom: 3px double var(--crt) !important;
+	font-family: "Forkout Michroma", var(--crt-font);
+	font-size: 24px;
+	font-weight: normal;
+	letter-spacing: 0.14em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+/* Character and robot data tab (classic/tabs/pc-data.hbs): Missions (one
+   folding block per settlement, headed like the gear lists) above the
+   Character bio, one scrolling column. While the bio is being edited it
+   takes the whole screen. */
+.classic-sheet .classic-screen-main .sheet-body > .tab.data.pc-data {
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-right: 6px;
+}
+.classic-sheet .classic-screen-main .tab.pc-data > section {
+	flex: none;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .pc-data-bio {
+	margin-top: 22px;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .classic-fold {
+	margin-bottom: 6px;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .mission-list > li.item {
+	display: flex;
+	gap: 8px;
+	padding: 3px 4px 3px 10px;
+	font-size: 18px;
+	line-height: 1.3;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .mission-list > li.mission::before {
+	content: "\25AA"; /* small square bullet */
+	flex: none;
+}
+
+/* mission text, both tabs */
+.classic-sheet .classic-screen-main .mission-text {
+	flex: 1 1 auto;
+	min-width: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.classic-sheet .classic-screen-main .mission.done .mission-text {
+	text-decoration: line-through;
+	opacity: 0.6;
+}
+.classic-sheet .classic-screen-main .mission-none {
+	margin: 2px 0;
+	font-size: 16px;
+	opacity: 0.6;
+}
+
+/* Settlement Missions tab (classic/tabs/settlement-missions.hbs) */
+.classic-sheet .classic-screen-main .tab.missions .mission-list {
+	margin: 0;
+	padding: 0 0 0 4px;
+	list-style: none;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-list > li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 0;
+	border-bottom: 1px dashed var(--crt-faint) !important;
+	font-size: 18px;
+	line-height: 1.3;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-list > li.mission:not(:has(a))::before {
+	content: "\25AA";
+	flex: none;
+}
+.classic-sheet .classic-screen-main .tab.missions textarea.mission-text {
+	field-sizing: content;
+	min-height: 1.3em;
+	height: auto;
+	margin: 0;
+	padding: 0 2px;
+	resize: none;
+	border: none !important;
+	border-bottom: 1px dashed transparent !important;
+	border-radius: 0;
+	background: transparent !important;
+	box-shadow: none;
+	font: inherit;
+	line-height: inherit;
+}
+.classic-sheet .classic-screen-main .tab.missions textarea.mission-text:hover {
+	border-bottom-color: var(--crt-dim) !important;
+}
+.classic-sheet .classic-screen-main .tab.missions textarea.mission-text:focus {
+	outline: none;
+	background: var(--crt-wash) !important;
+	border-bottom-color: var(--crt) !important;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-list a {
+	flex: none;
+	width: 1.2em;
+	text-align: center;
+	cursor: pointer;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-delete {
+	opacity: 0;
+}
+.classic-sheet .classic-screen-main .tab.missions li.mission:hover .mission-delete {
+	opacity: 0.7;
+}
+.classic-sheet .classic-screen-main .tab.missions li.mission .mission-delete:hover {
+	opacity: 1;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-add {
+	display: inline-block;
+	margin: 8px 0 2px 4px;
+	font-size: 17px;
+	cursor: pointer;
+	opacity: 0.8;
+}
+.classic-sheet .classic-screen-main .tab.missions .mission-add:hover {
+	opacity: 1;
+}
+
+/* Data tabs, every sheet: the bio's edit key sits top right and shows only
+   while the pointer is over the bio; while editing it is hidden (the
+   toolbar has its own save) */
+.classic-sheet .classic-screen-main .tab.data .editor {
+	position: relative;
+}
+.classic-sheet .classic-screen-main .tab.data .editor.inactive > .editor-content {
+	min-height: 4em;
+	padding-right: 34px;
+}
+.classic-sheet .classic-screen-main .tab.data .editor.inactive > button.toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	visibility: hidden;
+	width: 30px;
+	height: 30px;
+	margin: 0;
+	padding: 0;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--crt-dim) !important;
+	border-radius: 4px;
+	background: var(--crt-dark) !important;
+	box-shadow: none;
+	font-size: 16px;
+}
+.classic-sheet .classic-screen-main .tab.data .editor.inactive:hover > button.toggle {
+	visibility: visible;
+}
+.classic-sheet .classic-screen-main .tab.data .editor.inactive > button.toggle:hover {
+	border-color: var(--crt) !important;
+}
+.classic-sheet .classic-screen-main .tab.data .editor.active > button.toggle {
+	display: none;
+}
+
+/* character bio: grows with its text */
+.classic-sheet .classic-screen-main .tab.pc-data .pc-data-bio > .editor.inactive {
+	height: auto !important;
+	overflow: visible !important;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .pc-data-bio > .editor.inactive > .editor-content {
+	height: auto;
+	overflow: visible !important;
+}
+
+/* editing: the bio alone, filling the screen */
+.classic-sheet .classic-screen-main .sheet-body > .tab.data.pc-data:has(.editor .menu-container) {
+	overflow: hidden;
+}
+.classic-sheet .classic-screen-main .tab.pc-data:has(.editor .menu-container) > .pc-data-missions {
+	display: none;
+}
+.classic-sheet .classic-screen-main .tab.pc-data:has(.editor .menu-container) > .pc-data-bio {
+	flex: 1 1 auto;
+	min-height: 0;
+	margin-top: 0;
+	display: flex;
+	flex-direction: column;
+}
+.classic-sheet .classic-screen-main .tab.pc-data .pc-data-bio > .editor:has(.menu-container) {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden !important;
+}
+
 /* Green scroll bars everywhere on the main screen */
 .classic-sheet .classic-screen-main * {
 	scrollbar-color: var(--crt-dim) transparent;
@@ -859,11 +1062,45 @@
 	flex: 1.5;
 }
 
-/* While the biography editor is open it gets the whole screen */
-.classic-sheet .classic-screen-main:has(.tab.data.active .editor .menu-container) .encumbrance {
+/* Open dropdown lists: CRT green instead of the browser's blue highlight
+   (browsers without base-select keep their own list) */
+@supports (appearance: base-select) {
+	.classic-sheet .classic-screen-main select,
+	.classic-sheet .classic-screen-main select::picker(select) {
+		appearance: base-select;
+	}
+	.classic-sheet .classic-screen-main select {
+		min-block-size: 0;
+		line-height: normal;
+		align-items: center;
+	}
+	.classic-sheet .classic-screen-main select::picker-icon {
+		font-size: 0.7em;
+	}
+	.classic-sheet .classic-screen-main select::picker(select) {
+		border: 1px solid var(--crt-dim);
+		background: var(--crt-dark);
+		box-shadow: 0 0 8px rgba(93, 255, 134, 0.25);
+	}
+	.classic-sheet .classic-screen-main select option {
+		padding: 2px 8px;
+		background: transparent !important;
+	}
+	.classic-sheet .classic-screen-main select option:is(:hover, :focus-visible) {
+		background: var(--crt-dim) !important;
+		color: var(--crt-dark) !important;
+		text-shadow: none;
+	}
+	.classic-sheet .classic-screen-main select option::checkmark {
+		display: none;
+	}
+}
+
+/* No encumbrance bar on the data tabs */
+.classic-sheet .classic-screen-main:has(.tab.data.active) .encumbrance {
 	display: none;
 }
-.classic-sheet .classic-screen-main:has(.tab.data.active .editor .menu-container) .sheet-body {
+.classic-sheet .classic-screen-main .sheet-body:has(> .tab.data.active) {
 	--bottom: 14px;
 }
 
@@ -907,13 +1144,36 @@
 .classic-sheet.settlement .classic-screen-main .sheet-body:has(> .tab.status.active) { --z: 1.45; }
 .classic-sheet.settlement .classic-screen-main .sheet-body:has(> .tab.stockpile.active) { --z: 1.35; }
 
-/* Settlement stockpile: the materials column wide enough for its words */
-.classic-sheet .classic-screen-main .tab.stockpile > .grid-3-columns {
-	grid-template-columns: 1fr 1fr;
-	column-gap: 10px;
+/* Settlement status and stockpile: one column (stockpile, then materials;
+   leader, tallies and settlers, then structures) */
+.classic-sheet .classic-screen-main .tab.stockpile > .grid-3-columns,
+.classic-sheet.settlement .classic-screen-main .tab.status > .grid-1-columns > .grid-2-columns {
+	grid-template-columns: 1fr;
+	row-gap: 14px;
 }
 .classic-sheet .classic-screen-main .tab.stockpile > .grid-3-columns > .grid-colspan-2 {
 	grid-column: 1;
+}
+/* storage: "300 lb + [ 0 ] = MAX: 300 lb" on one line */
+.classic-sheet .classic-screen-main .tab.stockpile .box .flex-center {
+	flex: 2 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 6px;
+	white-space: nowrap;
+}
+.classic-sheet .classic-screen-main .tab.stockpile .box .flex-center > label {
+	flex: none;
+	white-space: nowrap;
+}
+.classic-sheet .classic-screen-main .tab.stockpile .box .flex-center > input {
+	flex: none;
+	width: 4em;
+}
+.classic-sheet .classic-screen-main .tab.stockpile .box .flex-center + div {
+	flex: none;
+	white-space: nowrap;
 }
 
 /* No script faces on the screens */
@@ -1012,15 +1272,17 @@
    Gear tab: one column, foldable sections
    -------------------------------------------------------------------------- */
 
-.classic-sheet .classic-screen-main .classic-gear .classic-fold {
+.classic-sheet .classic-screen-main :is(.classic-gear, .tab.items, .tab.apparel) .classic-fold {
 	margin-bottom: 6px;
 }
 .classic-sheet .classic-screen-main [data-fold] > .items-list > .items-header > .item-name,
+.classic-sheet .classic-screen-main :is(.items-list, .settlers-list)[data-fold] > :is(.items-header, .settlers-header) > :is(.item-name, .settler-name),
 .classic-sheet .classic-screen-main [data-fold] > .classic-divider {
 	cursor: pointer;
 	user-select: none;
 }
 .classic-sheet .classic-screen-main [data-fold] > .items-list > .items-header > .item-name::before,
+.classic-sheet .classic-screen-main :is(.items-list, .settlers-list)[data-fold] > :is(.items-header, .settlers-header) > :is(.item-name, .settler-name)::before,
 .classic-sheet .classic-screen-main [data-fold] > .classic-divider::before {
 	content: "\25BE"; /* open: down-pointing triangle */
 	display: inline-block;
@@ -1028,10 +1290,12 @@
 	flex: none;
 }
 .classic-sheet .classic-screen-main [data-fold].folded > .items-list > .items-header > .item-name::before,
+.classic-sheet .classic-screen-main :is(.items-list, .settlers-list)[data-fold].folded > :is(.items-header, .settlers-header) > :is(.item-name, .settler-name)::before,
 .classic-sheet .classic-screen-main [data-fold].folded > .classic-divider::before {
 	content: "\25B8"; /* folded: right-pointing triangle */
 }
 .classic-sheet .classic-screen-main [data-fold].folded > .items-list > li:not(.items-header),
+.classic-sheet .classic-screen-main :is(.items-list, .settlers-list)[data-fold].folded > li:not(.items-header, .settlers-header),
 .classic-sheet .classic-screen-main [data-fold].folded > .classic-fold-body {
 	display: none;
 }
@@ -1206,4 +1470,432 @@
 	gap: 4px;
 	line-height: 1;
 	font-size: 26px !important;
+}
+
+/* --------------------------------------------------------------------------
+   NPC gear: one column (inventory and weight, then materials)
+   -------------------------------------------------------------------------- */
+
+.classic-sheet .classic-screen-main .tab.gear > .flexrow {
+	flex-direction: column;
+	gap: 14px;
+}
+.classic-sheet .classic-screen-main .tab.gear > .flexrow > div {
+	padding-right: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Creature butchery / salvage: item, attribute, skill, difficulty, dice
+   -------------------------------------------------------------------------- */
+
+.classic-sheet.creature .classic-screen-main .sheet-body:has(> .tab.yield.active) { --z: 1.2; }
+.classic-sheet .classic-screen-main .tab.yield {
+	display: none;
+	flex-direction: column;
+	gap: 14px;
+}
+.classic-sheet .classic-screen-main .tab.yield.active {
+	display: flex;
+}
+.classic-sheet .classic-screen-main .tab.yield :is(.items-header, li.item > .flexrow) {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 6px;
+}
+.classic-sheet .classic-screen-main .tab.yield .item-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: normal;
+	word-break: normal;
+}
+.classic-sheet .classic-screen-main .tab.yield .yield-test {
+	flex: 0 0 3.4em;
+	width: 3.4em;
+	text-align: center;
+	white-space: nowrap;
+}
+.classic-sheet .classic-screen-main .tab.yield .yield-skill,
+.classic-sheet .classic-screen-main .tab.yield .yield-skill-head {
+	flex-basis: 7.5em;
+	width: 7.5em;
+}
+.classic-sheet .classic-screen-main .tab.yield .yield-diff {
+	flex-basis: 3em;
+	width: 3em;
+}
+.classic-sheet .classic-screen-main .tab.yield li.item :is(select, input).yield-test {
+	height: 1.6em;
+	padding: 0 2px;
+}
+.classic-sheet .classic-screen-main .tab.yield .item-controls {
+	flex: 0 0 5.2em;
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+	white-space: nowrap;
+}
+.classic-sheet .classic-screen-main .tab.yield .yield-roll {
+	color: var(--crt-bright);
+}
+
+/* --------------------------------------------------------------------------
+   Info screen clock (vehicles, scavenging locations): day, date, time large
+   -------------------------------------------------------------------------- */
+
+.classic-sheet .classic-clock {
+	position: absolute;
+	inset: 22px 30px 20px 30px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	text-align: center;
+	text-shadow: var(--crt-glow);
+	text-transform: uppercase;
+	cursor: default;
+	user-select: none;
+	white-space: nowrap;
+}
+.classic-sheet .classic-clock-day {
+	font-size: 52px;
+	line-height: 1;
+	letter-spacing: 0.12em;
+}
+.classic-sheet .classic-clock-date {
+	font-size: 40px;
+	line-height: 1;
+	color: var(--crt-dim);
+}
+.classic-sheet .classic-clock-time {
+	font-size: 130px;
+	line-height: 1;
+	color: var(--crt-bright);
+	letter-spacing: 0.06em;
+}
+
+/* settlement: date line above the tallies */
+.classic-sheet .classic-id-settlement .classic-date {
+	font-size: 34px;
+	line-height: 42px;
+	text-align: center;
+}
+
+/* vehicle and scavenging tabs start from the plate sheets' small text */
+.classic-sheet:is(.vehicle, .scavenging_location) .classic-screen-main .sheet-body { --z: 1.4; }
+
+/* scavenging location: details and found items in one column */
+.classic-sheet.scavenging_location .classic-screen-main .tab.details > .grid-2-columns,
+.classic-sheet.scavenging_location .classic-screen-main .tab.items > .grid-3-columns {
+	grid-template-columns: 1fr;
+	row-gap: 0;
+}
+.classic-sheet.scavenging_location .classic-screen-main .tab.items > .grid-3-columns > .grid-colspan-2 {
+	grid-column: 1;
+	margin-bottom: 14px;
+}
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table select {
+	width: 100%;
+	min-width: 6em;
+}
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table :is(td, th) {
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Vehicle Abilities: Vehicle Qualities under a Michroma heading with a rule
+   above; the qualities the vehicle has are lit, the rest dimmed
+   -------------------------------------------------------------------------- */
+
+.classic-sheet .classic-screen-main .vehicle-qualities > .classic-heading.classic-divider {
+	margin: 20px 0 8px;
+	padding: 10px 0 6px;
+	font-size: 24px;
+	border-top: 3px double var(--crt) !important;
+	border-bottom: none !important;
+}
+.classic-sheet .classic-screen-main .vehicle-qualities > .classic-fold-body {
+	padding-left: 0;
+	gap: 4px 10px;
+}
+.classic-sheet .classic-screen-main .vehicle-qualities .toggle-label {
+	align-items: center;
+	padding: 2px 6px;
+	border: 1px solid transparent;
+	border-color: transparent !important;
+	color: var(--crt-dim) !important;
+}
+.classic-sheet .classic-screen-main .vehicle-qualities .toggle-label label {
+	align-self: center;
+	color: inherit;
+}
+.classic-sheet .classic-screen-main .vehicle-qualities .toggle-label.active {
+	color: var(--crt-bright) !important;
+	background-color: rgba(93, 255, 134, 0.22) !important;
+	border-color: var(--crt-bright) !important;
+}
+.classic-sheet.scavenging_location .classic-screen-main .tab.items > .classic-fold + .classic-fold {
+	margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Settlement: each job dropdown as wide as its job's name; task icons
+   centred over their settler counts
+   -------------------------------------------------------------------------- */
+
+.classic-sheet.settlement .classic-screen-main .settler > .flexrow {
+	align-items: center;
+	flex-wrap: nowrap;
+}
+.classic-sheet.settlement .classic-screen-main .settler .settler-controls {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.classic-sheet.settlement .classic-screen-main .settler .settler-controls select {
+	field-sizing: content;
+	width: auto;
+	max-width: none;
+	min-width: 0;
+	white-space: nowrap;
+}
+.classic-sheet.settlement .classic-screen-main .tab.status .grid-8-columns > div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+.classic-sheet.settlement .classic-screen-main .tab.status .grid-8-columns > div > input {
+	width: 100%;
+	box-sizing: border-box;
+	text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Character and robot info screen: the four stats in one column, larger,
+   across the whole screen
+   -------------------------------------------------------------------------- */
+
+.classic-pc .classic-sheet .classic-id {
+	gap: 6px;
+}
+.classic-pc .classic-sheet .classic-id > .classic-date {
+	font-size: 28px;
+	line-height: 34px;
+}
+.classic-pc .classic-sheet .classic-id > .classic-stats {
+	grid-template-columns: 1fr;
+	gap: 8px;
+}
+.classic-pc .classic-sheet .classic-stat label {
+	font-size: 36px;
+	line-height: 44px;
+}
+.classic-pc .classic-sheet .classic-stat input {
+	width: 170px;
+	font-size: 38px;
+}
+
+/* --------------------------------------------------------------------------
+   Scavenging location info screen: the date along the top (as on the
+   settlement sheet), then the details in one column
+   -------------------------------------------------------------------------- */
+
+.classic-sheet .classic-id-scavenging {
+	gap: 8px;
+}
+.classic-sheet .classic-id-scavenging > .classic-date {
+	font-size: 30px;
+	line-height: 36px;
+	text-align: center;
+	padding-bottom: 6px;
+	border-bottom: 1px dashed var(--crt-dim);
+}
+.classic-sheet .classic-id-scavenging > .classic-stats {
+	margin: auto 0;
+	grid-template-columns: 1fr;
+	gap: 16px;
+}
+.classic-sheet .classic-id-scavenging .classic-stat {
+	align-items: center;
+}
+.classic-sheet .classic-id-scavenging .classic-stat label {
+	font-size: 32px;
+	line-height: 42px;
+}
+.classic-sheet .classic-id-scavenging .classic-stat :is(input, select) {
+	flex: none;
+	width: 330px;
+	font-size: 32px;
+	line-height: 40px;
+	text-align: left;
+}
+.classic-sheet .classic-id-scavenging .classic-stat input[type=number] {
+	text-align: right;
+}
+.classic-sheet .classic-id-scavenging > .scav-searched-out {
+	align-self: center;
+	padding: 2px 14px;
+	border: 2px solid var(--crt) !important;
+	font-size: 28px;
+	line-height: 34px;
+	text-transform: uppercase;
+}
+
+/* Scavenging Hazards tab: rows as on Butchery, plus kind, when and trap;
+   more columns, so a smaller zoom */
+.classic-sheet.scavenging_location .classic-screen-main .sheet-body:has(> .tab.hazards.active) { --z: 1.2; }
+.classic-sheet .classic-screen-main .tab.hazards .item-name {
+	flex: 1 1 0 !important;
+	width: 0 !important;
+	min-width: 5em;
+	white-space: nowrap;
+}
+.classic-sheet .classic-screen-main .tab.hazards input.item-name {
+	height: 1.6em;
+	font-size: 1em;
+	padding: 0 4px;
+	text-align: left;
+}
+
+/* Scavenging Inhabitants tab: head count, members */
+.classic-sheet .classic-screen-main .tab.hazards :is(.inhabitant-list, .inh-summary) .inh-off {
+	color: var(--crt-bright) !important;
+	text-decoration: underline dotted;
+}
+.classic-sheet .classic-screen-main .tab.hazards .inhabitant-list .inh-empty {
+	padding: 10px 4px;
+	opacity: 0.7;
+	font-style: italic;
+}
+.classic-sheet .classic-screen-main .tab.hazards .inhabitant-list .hz-check {
+	flex-basis: 3em;
+	width: 3em;
+	display: flex;
+	justify-content: center;
+}
+
+/* Scavenging: search summary under the date */
+.classic-sheet .classic-id-scavenging > .scav-summary {
+	text-align: center;
+	font-size: 22px;
+	line-height: 28px;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+
+/* Inhabitants: level, number and lead centred under their headings (fixed
+   widths: the header's text is smaller than the rows', so em widths differ) */
+.classic-sheet .classic-screen-main .tab.hazards .inhabitant-list .yield-diff {
+	flex: 0 0 70px !important;
+	width: 70px !important;
+	text-align: center !important;
+	justify-content: center;
+}
+.classic-sheet .classic-screen-main .tab.hazards .inhabitant-list .hz-check {
+	flex: 0 0 56px !important;
+	width: 56px !important;
+}
+.classic-sheet .classic-screen-main .tab.hazards .inhabitant-list .item-controls {
+	flex: 0 0 40px !important;
+	width: 40px !important;
+}
+
+/* Found Items: ADD above the category lists, Clear Results below */
+.classic-sheet .classic-screen-main .tab.items .found-tools {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+.classic-sheet .classic-screen-main .tab.items .found-count {
+	flex: 0 0 3em;
+	text-align: right;
+}
+.classic-sheet .classic-screen-main .tab.items #clearScavengingResults {
+	margin-top: 12px;
+	width: 100%;
+}
+
+/* Roll Tables: Search in Michroma */
+.classic-sheet .classic-screen-main .tab.details .scav-search {
+	font-family: "Forkout Michroma", sans-serif !important;
+}
+
+/* Hazards rows over two lines: name, kind, controls; then the test or damage */
+.classic-sheet .classic-screen-main .tab.hazards li.hz-row {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	padding: 6px 0;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-line2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 6px 12px;
+	padding-left: 0.6em;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-line2 label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	font-size: 0.85em;
+}
+.classic-sheet .classic-screen-main .tab.hazards :is(.hz-line2, .flexrow) :is(select, input:not([type=checkbox])) {
+	height: 1.6em;
+	padding: 0 4px;
+	font-size: 1em;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-line2 label :is(select, input:not([type=checkbox])) {
+	font-size: 1.15em;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-wide {
+	flex: 0 0 auto;
+	width: 6.6em;
+}
+.classic-sheet .classic-screen-main .tab.hazards li.hz-row > .flexrow {
+	width: 100%;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-num {
+	width: 3em;
+	text-align: center;
+}
+.classic-sheet .classic-screen-main .tab.hazards .hz-line2 input[type=checkbox] {
+	flex: 0 0 auto;
+	width: 1.1em;
+	height: 1.1em;
+	margin: 0;
+}
+.classic-sheet .classic-screen-main .tab.hazards select[data-key=when] {
+	width: 7.4em;
+}
+
+/* Roll Tables: a wider Category column for the weapon kinds */
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table {
+	table-layout: fixed;
+	width: 100%;
+}
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table th:nth-child(1) { width: 42%; }
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table th:nth-child(3),
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table th:nth-child(4) { width: 12%; }
+.classic-sheet.scavenging_location .classic-screen-main .tab.details table select {
+	min-width: 0;
+}
+
+/* Hazards etc.: the inhabitants' head count inside their folding list */
+.classic-sheet .classic-screen-main .tab.hazards > .inh-summary {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 4px;
+	text-transform: uppercase;
 }

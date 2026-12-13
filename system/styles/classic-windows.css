@@ -587,3 +587,223 @@
 	text-align: center;
 	white-space: nowrap;
 }
+
+/* --------------------------------------------------------------------------
+   Vehicle and scavenging location sheets: the name titled like an item's
+   (type icon at the left, name centred in Forkout Gothic, white)
+   -------------------------------------------------------------------------- */
+.fallout-sheet:is(.vehicle, .scavenging_location) .actor-title-header {
+	display: block;
+	flex: none;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+}
+.fallout-sheet:is(.vehicle, .scavenging_location) .actor-title-header .item-title {
+	--item-title-size: 40px;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 0 6px;
+	padding: 0 0 4px;
+	border-bottom: 1px solid rgb(181, 179, 164);
+}
+.fallout-sheet:is(.vehicle, .scavenging_location) .actor-title-header .profile-img {
+	position: absolute;
+	left: 0;
+	top: calc(50% - 2px);
+	transform: translateY(-50%);
+	width: var(--item-title-size);
+	height: var(--item-title-size);
+	margin: 0;
+	border: none;
+	object-fit: contain;
+	cursor: pointer;
+}
+body.game .fallout-sheet:is(.vehicle, .scavenging_location) .actor-title-header .item-title-name {
+	field-sizing: content;
+	min-width: 4ch;
+	max-width: calc(100% - (2 * var(--item-title-size)) - 16px);
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: #fff;
+	font-family: "Forkout Gothic", "Oswald", sans-serif;
+	font-size: var(--item-title-size);
+	line-height: 1.1;
+	text-align: center;
+	text-overflow: ellipsis;
+}
+body.game .fallout-sheet:is(.vehicle, .scavenging_location) .actor-title-header .item-title-name:is(:hover, :focus) {
+	outline: none;
+	box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Vehicle sheet: Abilities and Cargo in one column; Scale, Cover, Impact
+   and Passengers in four even cells, each value with its combat dice icon
+   (white) beside it
+   -------------------------------------------------------------------------- */
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities > .grid-2-columns {
+	grid-template-columns: 1fr;
+	row-gap: 10px;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	column-gap: 4px;
+	align-items: stretch;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child > .box {
+	display: flex;
+	flex-direction: column;
+	margin: 0 !important;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child > .box > .box-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2em;
+	margin: 0;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child > .box > div.text-center {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 4px 0;
+	font-size: 0; /* drops the &nbsp; between value and icon */
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child > .box > div.text-center > input {
+	flex: none;
+}
+.fallout-sheet.vehicle .tab.abilities .left-column > .resource-row:first-child > .box > div.text-center > input {
+	font-size: 1rem;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.abilities .left-column > .resource-row:first-child a {
+	display: flex;
+	align-items: center;
+	font-size: 22px;
+	line-height: 1;
+}
+.fallout-sheet.vehicle .fo-pip-boy.fo-blue {
+	background: none;
+	color: #fff;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.cargo > .flexrow {
+	flex-direction: column;
+	gap: 10px;
+}
+:is(.fallout-sheet, .classic-sheet).vehicle .tab.cargo > .flexrow > div {
+	padding-right: 0 !important;
+}
+
+/* Data and notes editors on these sheets: the edit button shows top right
+   while the pointer is over the text, and hides while editing so it never
+   covers the toolbar */
+.fallout-sheet .tab .editor {
+	position: relative;
+}
+.fallout-sheet .tab .editor.inactive > .editor-content {
+	padding-right: 34px;
+}
+.fallout-sheet .tab .editor.inactive > button.toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	visibility: hidden;
+	width: 30px;
+	height: 30px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	line-height: 28px;
+}
+.fallout-sheet .tab .editor.inactive:hover > button.toggle {
+	visibility: visible;
+}
+.fallout-sheet .tab .editor.active > button.toggle {
+	display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Old blue-and-yellow pieces brought into the new scheme
+   -------------------------------------------------------------------------- */
+
+/* .fallout-button (scavenging location, item type menu, party sleep ...):
+   cream like the other plate-window buttons, plaque yellow under the
+   pointer like the chat buttons */
+body.game .fallout-button {
+	background: rgba(255, 255, 240, 0.8);
+	border: 1px solid #b5b3a4;
+	border-radius: 3px;
+	color: #1d1b14;
+	box-shadow: none;
+}
+body.game .fallout-button:hover {
+	background: #ecdc62;
+	border-color: #a89a3a;
+	color: #1d1b14;
+	box-shadow: none;
+}
+
+/* combat dice icon: no blue-on-yellow badge anywhere */
+body.game .fo-blue {
+	background-color: transparent;
+	color: inherit;
+}
+
+/* Open dropdown lists: styled like their sheet instead of the browser's
+   blue highlight (browsers without base-select keep their own list) */
+@supports (appearance: base-select) {
+	body.game .fallout-sheet select,
+	body.game .fallout-sheet select::picker(select),
+	.application.fallout:not(.classic-actor) .window-content select,
+	.application.fallout:not(.classic-actor) .window-content select::picker(select) {
+		appearance: base-select;
+	}
+	body.game .fallout-sheet select,
+	.application.fallout:not(.classic-actor) .window-content select {
+		min-block-size: 0;
+		line-height: normal;
+		align-items: center;
+	}
+	body.game .fallout-sheet select::picker-icon,
+	.application.fallout:not(.classic-actor) .window-content select::picker-icon {
+		font-size: 0.7em;
+	}
+	body.game .fallout-sheet select::picker(select),
+	.application.fallout:not(.classic-actor) .window-content select::picker(select) {
+		border: 1px solid #b5b3a4;
+		border-radius: 3px;
+		background: #dad8cc;
+		color: #1d1b14;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+	}
+	body.game .fallout-sheet select option,
+	.application.fallout:not(.classic-actor) .window-content select option {
+		padding: 2px 8px;
+		background: transparent;
+		color: #1d1b14;
+	}
+	body.game .fallout-sheet select option:is(:hover, :focus-visible),
+	.application.fallout:not(.classic-actor) .window-content select option:is(:hover, :focus-visible) {
+		background: #ecdc62;
+		color: #1d1b14;
+	}
+	body.game .fallout-sheet select option:checked,
+	.application.fallout:not(.classic-actor) .window-content select option:checked {
+		font-weight: bold;
+	}
+	body.game .fallout-sheet select option::checkmark,
+	.application.fallout:not(.classic-actor) .window-content select option::checkmark {
+		display: none;
+	}
+}

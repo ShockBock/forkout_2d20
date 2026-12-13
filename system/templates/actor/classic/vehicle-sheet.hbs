@@ -1,0 +1,19 @@
+<div class="{{cssClass}} {{actor.type}} classic-sheet">
+
+	{{> actor/classic/partials/frame }}
+	{{> actor/classic/partials/clock-info }}
+
+	<section class="classic-screen classic-screen-main" data-screen="main">
+		<div class="classic-sweep" aria-hidden="true"></div>
+		<div class="classic-zoom">
+		<div class="sheet-body">
+			{{> actor/classic/tabs/vehicle-abilities }}
+			{{> actor/classic/tabs/vehicle-weapons }}
+			{{> actor/classic/tabs/vehicle-cargo }}
+			{{> actor/classic/tabs/pc-data }}
+		</div>
+		</div>
+	</section>
+
+	<div class="classic-scanlines" aria-hidden="true"></div>
+</div>

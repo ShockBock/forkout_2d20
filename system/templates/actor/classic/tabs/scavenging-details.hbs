@@ -1,0 +1,11 @@
+{{!-- Classic scavenging ROLL TABLES (tab "details"): each category's table
+      and rolls, and Search (the location's own details are on the info
+      screen; Clear Results is on Found Items) --}}
+<div class="tab details" data-group="primary" data-tab="details">
+	{{> actor/scavenging_location/partials/categories }}
+
+	<button class="fallout-button scav-search">
+		<i class="fas fa-dice-d20"></i>
+		{{localize "FALLOUT.UI.Search"}}
+	</button>
+</div>

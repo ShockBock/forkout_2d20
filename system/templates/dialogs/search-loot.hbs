@@ -1,0 +1,49 @@
+<div class="search-loot">
+	<p class="search-loot-result">
+		{{localize "FALLOUT.TEMPLATES.Successes"}}: {{successes}} / {{difficulty}}
+		{{#if complications}} &middot; {{localize "FALLOUT.TEMPLATES.Complications"}}: {{complications}}{{/if}}
+	</p>
+	{{#if passed}}
+		{{#if categories.length}}
+			<div class="search-loot-extra">
+				<span></span><b>{{localize "FALLOUT.UI.SearchMin"}}</b><b>{{localize "FALLOUT.UI.SearchExtra"}}</b>
+				{{#each categories}}
+					<span>{{label}}</span>
+					<span>{{min}}</span>
+					<span><input type="number" name="extra.{{key}}" value="0" min="0" max="{{room}}"> / {{room}}</span>
+				{{/each}}
+			</div>
+		{{/if}}
+		<label class="search-loot-row"><input type="checkbox" name="halve"> {{localize "FALLOUT.UI.SearchHalveTime"}}</label>
+		<p class="search-loot-row">{{localize "FALLOUT.UI.PartyAPLeft"}}: <b class="search-ap-left">{{ap}}</b></p>
+	{{else}}
+		<p>{{localize "FALLOUT.UI.SearchNothingFound"}}</p>
+	{{/if}}
+	{{#if complicationSlots.length}}
+		<div class="search-loot-complications">
+			<b>{{localize "FALLOUT.TEMPLATES.Complications"}}</b>
+			{{#each complicationSlots}}
+				<select name="complication.{{this}}">
+					<option value="">&mdash;</option>
+					{{selectOptions ../complicationChoices localize=true}}
+				</select>
+			{{/each}}
+		</div>
+	{{/if}}
+	{{#if hasFailHazards}}
+		<label class="search-loot-row">{{localize "FALLOUT.UI.FailHazard"}}
+			<select name="failHazard">
+				<option value="">&mdash;</option>
+				{{selectOptions failHazards}}
+			</select>
+		</label>
+	{{/if}}
+	<label class="search-loot-row">{{localize "FALLOUT.UI.SearchMinutes"}}
+		<input type="number" name="minutes" value="{{minutes}}" min="0"></label>
+	<p class="search-loot-row">{{localize "FALLOUT.UI.SearchTimeTaken"}}: <b class="search-time-total"></b></p>
+	{{#if ongoing}}
+		<label class="search-loot-row"><input type="checkbox" name="ongoing" checked>
+			{{localize "FALLOUT.UI.OngoingDamage"}}: {{ongoing}}</label>
+	{{/if}}
+	<label class="search-loot-row"><input type="checkbox" name="advance" checked> {{localize "FALLOUT.UI.AdvanceClock"}}</label>
+</div>

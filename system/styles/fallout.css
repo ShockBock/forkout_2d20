@@ -1427,7 +1427,7 @@
 .fallout .settlers-list .settler {
   align-items: center;
   padding: 0 5px;
-  border-bottom: 1px solid #637294;
+  border-bottom: 1px solid rgba(181, 179, 164, 0.35);
   background-color: rgba(0, 0, 0, 0.2);
 }
 .fallout .items-list .item:last-child,
@@ -1591,12 +1591,12 @@
   color: #999;
 }
 .fallout select {
-  color: rgb(238, 231, 135);
-  background-color: #293f5f;
+  color: #f4f6f8;
+  background-color: #2a2a22;
 }
 .fallout select option {
-  color: rgb(238, 231, 135);
-  background-color: #293f5f;
+  color: #f4f6f8;
+  background-color: #2a2a22;
   font-family: "Roboto", sans-serif;
 }
 .fallout .bodypart-row:nth-child(odd) {

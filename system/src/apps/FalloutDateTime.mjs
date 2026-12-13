@@ -17,18 +17,18 @@ const sliderToRate = v => clampRate(Math.exp((Number(v) / 1000) * Math.log(MAX_R
 function rateHint(r) {
 	const n = x => String(Number(x.toFixed(1)));
 	if (r === 1) {
-		return "×1, real time: a game minute takes a real minute.";
+		return game.i18n.localize("FALLOUT.Clock.RateReal");
 	}
 	if (r < 60) {
-		return `×${r}: a game minute takes ${n(60 / r)} real seconds.`;
+		return game.i18n.format("FALLOUT.Clock.RateMinute", { r, s: n(60 / r) });
 	}
-	return `×${r}: a game hour takes ${n(3600 / r)} real seconds.`;
+	return game.i18n.format("FALLOUT.Clock.RateHour", { r, s: n(3600 / r) });
 }
 
 const pad = n => String(n).padStart(2, "0");
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
-const interiorHint = scene => `${scene?.name ?? ""}: no global illumination, darkness not set by the clock.`;
+const interiorHint = scene => game.i18n.format("FALLOUT.Clock.InteriorHint", { scene: scene?.name ?? "" });
 
 /**
  * The game's date and time, and the clock speed (GM only). Opened from
@@ -39,7 +39,7 @@ export default class FalloutDateTime extends ApplicationV2 {
 		id: "fallout-date-time",
 		tag: "form",
 		classes: ["fallout-date-time", "standard-form"],
-		window: { title: "Date and Time", icon: "fa-solid fa-clock", resizable: true },
+		window: { title: "FALLOUT.SETTINGS.dateTime.name", icon: "fa-solid fa-clock", resizable: true },
 		position: { width: 560, height: "auto" },
 		form: { handler: FalloutDateTime.#onSubmit, submitOnChange: true, closeOnSubmit: false },
 		actions: { advance: FalloutDateTime.#onAdvance },
@@ -48,7 +48,7 @@ export default class FalloutDateTime extends ApplicationV2 {
 	/** Open the window (or bring it to the front). */
 	static open() {
 		if (!game.user.isGM) {
-			return ui.notifications.warn("Only a GM can set the date and time.");
+			return ui.notifications.warn("FALLOUT.Clock.GMOnly", { localize: true });
 		}
 		const app = foundry.applications.instances.get(this.DEFAULT_OPTIONS.id) ?? new this();
 		return app.render({ force: true });
@@ -108,68 +108,70 @@ export default class FalloutDateTime extends ApplicationV2 {
 			.map((m, i) => `<option value="${i}" ${i === d.month ? "selected" : ""}>${m}</option>`)
 			.join("");
 		const w = game.settings.get(SYSTEM_ID, "weather");
-		const weather = Object.entries({ normal: "Normal", hot: "Hot (above 32\u00b0C)", cold: "Cold (below 5\u00b0C)" })
-			.map(([k, v]) => `<option value="${k}" ${k === w ? "selected" : ""}>${v}</option>`)
+		const weather = Object.entries({ normal: "Normal", hot: "Hot", cold: "Cold" })
+			.map(([k, v]) => `<option value="${k}" ${k === w ? "selected" : ""}>${game.i18n.localize(`FALLOUT.Clock.Weather${v}`)}</option>`)
 			.join("");
 		const timePaused = game.settings.get(SYSTEM_ID, "clockPaused");
 		const skip = game.settings.get(SYSTEM_ID, "conditionsSkipMissingPlayers");
 		const skipHint = game.settings.settings.get(`${SYSTEM_ID}.conditionsSkipMissingPlayers`)?.hint ?? "";
+		const t = k => game.i18n.localize(`FALLOUT.Clock.${k}`);
+		const num = (k, n) => game.i18n.format(`FALLOUT.Clock.${k}`, { n });
 		const step = (sec, label) =>
 			`<button type="button" data-action="advance" data-seconds="${sec}">${label}</button>`;
 		return `
 			<fieldset class="fallout-time">
 				<div class="form-group">
-					<label for="fallout-dt-day">Day</label>
+					<label for="fallout-dt-day">${t("Day")}</label>
 					<div class="form-fields"><input type="number" id="fallout-dt-day" name="day" min="1" max="31" step="1" value="${d.day}"></div>
 				</div>
 				<div class="form-group">
-					<label for="fallout-dt-month">Month</label>
+					<label for="fallout-dt-month">${t("Month")}</label>
 					<div class="form-fields"><select id="fallout-dt-month" name="month">${months}</select></div>
 				</div>
 				<div class="form-group">
-					<label for="fallout-dt-year">Year</label>
+					<label for="fallout-dt-year">${t("Year")}</label>
 					<div class="form-fields"><input type="number" id="fallout-dt-year" name="year" min="1" max="9999" step="1" value="${d.year}"></div>
 				</div>
 				<div class="form-group">
-					<label for="fallout-dt-time">Time</label>
+					<label for="fallout-dt-time">${t("Time")}</label>
 					<div class="form-fields"><input type="time" id="fallout-dt-time" name="time" value="${pad(d.hour)}:${pad(d.minute)}" step="60"></div>
 				</div>
-				<div class="fallout-steps">${step(-3600, "&minus;1 h")}${step(600, "+10 min")}${step(3600, "+1 h")}${step(8 * 3600, "+8 h")}${step(86400, "+1 day")}</div>
+				<div class="fallout-steps">${step(-3600, `&minus;${num("Hours", 1)}`)}${step(600, `+${num("Minutes", 10)}`)}${step(3600, `+${num("Hours", 1)}`)}${step(8 * 3600, `+${num("Hours", 8)}`)}${step(86400, `+${num("Days", 1)}`)}</div>
 			</fieldset>
 			<fieldset class="fallout-rate">
 				<div class="form-group">
-					<label for="fallout-dt-rate">Clock speed</label>
+					<label for="fallout-dt-rate">${t("ClockSpeed")}</label>
 					<div class="form-fields">
-						<input type="range" id="fallout-dt-slider" min="0" max="1000" step="1" value="${rateToSlider(rate)}" aria-label="Clock speed">
+						<input type="range" id="fallout-dt-slider" min="0" max="1000" step="1" value="${rateToSlider(rate)}" aria-label="${t("ClockSpeed")}">
 						<input type="number" id="fallout-dt-rate" name="timeRate" min="1" max="${MAX_RATE}" step="1" value="${rate}">
 					</div>
 					<p class="hint fallout-rate-hint">${rateHint(rate)}</p>
 				</div>
 				<div class="form-group">
-					<label for="fallout-dt-paused">Pause In-game Time</label>
+					<label for="fallout-dt-paused">${game.i18n.localize("FALLOUT.SETTINGS.clockPaused.name")}</label>
 					<div class="form-fields"><input type="checkbox" id="fallout-dt-paused" name="clockPaused" ${timePaused ? "checked" : ""}></div>
 				</div>
-				<p class="hint">Runs while unpaused; stops in combat or when paused here.</p>
+				<p class="hint">${t("RunsHint")}</p>
 			</fieldset>
 			<fieldset class="fallout-interior" ${canvas?.scene ? "" : "hidden"}>
 				<div class="form-group">
-					<label for="fallout-dt-interior">Interior/Underground</label>
+					<label for="fallout-dt-interior">${t("Interior")}</label>
 					<div class="form-fields"><input type="checkbox" id="fallout-dt-interior" name="interior" ${isInterior(canvas?.scene) ? "checked" : ""}></div>
 					<p class="hint">${esc(interiorHint(canvas?.scene))}</p>
 				</div>
 			</fieldset>
 			<fieldset class="fallout-weather">
 				<div class="form-group">
-					<label for="fallout-dt-weather">Weather</label>
+					<label for="fallout-dt-weather">${t("Weather")}</label>
 					<div class="form-fields"><select id="fallout-dt-weather" name="weather">${weather}</select></div>
-					<p class="hint">Hot: thirst twice as fast. Cold: hunger twice as fast.</p>
+					<p class="hint">${t("WeatherHint")}</p>
 				</div>
 			</fieldset>
 			<fieldset class="fallout-conditions">
 				<div class="form-group">
-					<label for="fallout-dt-skip">Conditions Skip Missing Players</label>
+					<label for="fallout-dt-skip">${game.i18n.localize("FALLOUT.SETTINGS.conditionsSkipMissingPlayers.name")}</label>
 					<div class="form-fields"><input type="checkbox" id="fallout-dt-skip" name="conditionsSkipMissingPlayers" ${skip ? "checked" : ""}></div>
-					<p class="hint">${skipHint}</p>
+					<p class="hint">${game.i18n.localize(skipHint)}</p>
 				</div>
 			</fieldset>`;
 	}
