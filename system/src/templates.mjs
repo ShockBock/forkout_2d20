@@ -39,6 +39,7 @@ export default async function preloadHandlebarsTemplates() {
 		"systems/fallout/templates/actor/classic/tabs/scavenging-hazards.hbs",
 		"systems/fallout/templates/actor/classic/tabs/scavenging-inhabitants.hbs",
 		"systems/fallout/templates/dialogs/search-loot.hbs",
+		"systems/fallout/templates/dialogs/search-complications.hbs",
 		"systems/fallout/templates/chat/search-result.hbs",
 		"systems/fallout/templates/actor/classic/tabs/scavenging-items.hbs",
 		"systems/fallout/templates/actor/classic/tabs/vehicle-abilities.hbs",

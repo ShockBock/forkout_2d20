@@ -1,3 +1,5 @@
+import { partInjuryHtml } from "./system/FalloutInjuries.mjs";
+
 export default function registerHandlebarsHelpers() {
 	/* -------------------------------------------- */
 	/*  GENERAL HELPERS                             */
@@ -314,6 +316,11 @@ export default function registerHandlebarsHelpers() {
 
 	Handlebars.registerHelper("fromConfig", function(arg1, arg2) {
 		return CONFIG.FALLOUT[arg1][arg2] ? CONFIG.FALLOUT[arg1][arg2] : arg2;
+	});
+
+	// injury rules as tooltip HTML for an actor's body part (FalloutInjuries.mjs)
+	Handlebars.registerHelper("injuryTip", function(actor, part) {
+		return partInjuryHtml(actor, part);
 	});
 
 	Handlebars.registerHelper("fromSettings", function(arg1) {

@@ -119,7 +119,7 @@ FALLOUT.BodyTypes.robot.armR: Arm 2
 FALLOUT.BodyTypes.robot.head: Optics
 FALLOUT.BodyTypes.robot.label: Robot
 FALLOUT.BodyTypes.robot.legL: Arm 3
-FALLOUT.BodyTypes.robot.legR: Main Body
+FALLOUT.BodyTypes.robot.legR: Thruster
 FALLOUT.BodyTypes.robot.torso: Main Body
 FALLOUT.BodyTypes.vehicle.chassis: Chassis
 FALLOUT.BodyTypes.vehicle.engine: Engine
@@ -1088,3 +1088,13 @@ FALLOUT.WARN.NoneLeft: "You don't have any {name} left"
 FALLOUT.WARN.OwnedItemEffects: "Active effects can't be managed on an owned item yet."
 FALLOUT.WARN.OneModPerType: "Only one mod per type can be installed."
 FALLOUT.WARN.NoRollFormula: "No roll formula set on item {name}"
+FALLOUT.Injury.arm.name: "Arm Injury"
+FALLOUT.Injury.arm.text: "You drop any object held in that hand, and the arm is broken or otherwise unable to move. You cannot perform any actions using that arm, by itself or alongside your other arm."
+FALLOUT.Injury.leg.name: "Leg Injury"
+FALLOUT.Injury.leg.text: "You immediately fall prone as your leg gives out under your weight. You can no longer take the Sprint action, and the Move action is now a major action for you."
+FALLOUT.Injury.torso.name: "Torso Injury"
+FALLOUT.Injury.torso.text: "You begin bleeding heavily. At the end of each of your subsequent turns, you suffer 2CD physical damage, ignoring all your Damage Resistances."
+FALLOUT.Injury.head.name: "Head Injury"
+FALLOUT.Injury.head.text: "You are momentarily dazed and lose your normal actions in your next turn (though you may spend AP for extra actions as normal). Further, you cannot see clearly, and increase the difficulty of all tests which rely on vision by +2."
+FALLOUT.UI.Apply: "Apply"
+FALLOUT.UI.NeedGM: "A GM must be logged in to do that."

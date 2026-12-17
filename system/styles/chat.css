@@ -200,10 +200,23 @@
 /* Search result: what was found */
 .fallout-chat-message.search-result .content .search-result-list {
 	margin: 6px 0 0;
-	padding: 0 0 0 1.2em;
+	padding: 0 0 0 1.1em;
 	font-family: var(--font-body, var(--font-primary));
-	font-size: 14px;
-	line-height: 1.5;
+	font-size: 20px;
+	line-height: 1.25;
+}
+.fallout-chat-message.search-result .content .search-result-list li {
+	margin: 0 0 4px;
+}
+/* the time taken fills the card's width (Michroma, about 0.72em a character) */
+.fallout-chat-message.search-result .content .search-result-time {
+	margin: 2px 0 4px;
+	font-family: "Forkout Michroma", "Roboto", sans-serif;
+	font-size: min(56px, calc(94cqi / (var(--len, 8) * 0.72)));
+	line-height: 1.2;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
 }
 .fallout-chat-message.search-result .content .search-result-none {
 	margin-top: 6px;
@@ -219,4 +232,32 @@
 	font-family: "Forkout Michroma", "Roboto", sans-serif;
 	font-size: 11px;
 	line-height: 1.5;
+}
+
+/* Injury rules on hover (FalloutInjuries.mjs): sheets' injury boxes and
+   body parts, and a chat card's hit location */
+#tooltip.fallout-injury-tip,
+.locked-tooltip.fallout-injury-tip {
+	max-width: 22em;
+	text-align: left;
+}
+.fallout-injury-tip h4 {
+	margin: 0 0 2px;
+	border: none;
+	font-family: "Forkout Gothic", sans-serif;
+	font-size: var(--font-size-18);
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+}
+.fallout-injury-tip p {
+	margin: 0 0 6px;
+}
+.fallout-injury-tip p:last-child {
+	margin-bottom: 0;
+}
+
+/* attack card Hit Location: hover for the injury */
+.fallout-chat-message .content .hit-location-roll[data-tooltip-html] {
+	cursor: help;
 }

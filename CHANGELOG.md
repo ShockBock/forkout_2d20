@@ -1,3 +1,18 @@
+# v12.13.0 (17 December 2026)
+
+#### Enhancements
+- Injury rules on hover: a character or robot sheet's injury boxes, a body part on an NPC or creature's ABILITIES tab, and the Hit Location on an attack card (for everyone) show that injury's effect, titled in Gothic.
+- Scavenging is player-facing: the searching character's player rolls, re-rolls and takes the loot. The Take loot window is a classic riveted plate: no complications, minutes or clock box. Halve the time (2 AP) buzzes when the party has under 2 AP. Time taken follows the location's Scale, and the clock always advances by it (halved if ticked).
+- Scavenging: the GM settles complications from a new Complications button on the roll's card; a hazard set off rolls its damage, and ongoing hazards roll on Take loot.
+- Scavenging: re-rolls of one search share it, so only one of its cards can take the loot.
+- Scavenging results card: found items in larger type, one bullet each; the time taken fills the card's width. The Take loot window drops the Party AP left line (the control panel shows it).
+- New 2d20 roll panel artwork: the Attribute counter has two drums and goes up to 20.
+
+#### Fixes
+- A robot's sixth body part is labelled Thruster (was Main Body) in the Body Type labels.
+- Classic dialogs showed the Vault-Tec logo twice.
+- Attack cards with a weapon: the injury hover sits on the Hit Location line (it had landed on the Qualities block).
+
 # v12.12.0 (13 December 2026)
 
 #### Enhancements

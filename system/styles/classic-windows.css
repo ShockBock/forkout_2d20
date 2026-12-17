@@ -807,3 +807,9 @@ body.game .fo-blue {
 		display: none;
 	}
 }
+
+/* Dialogs: the window's contents and the form inside both end with the logo;
+   keep the window's one */
+.application.fallout.dialog:not(.classic-actor):not(.ap-tracker) .window-content > form::after {
+	content: none;
+}

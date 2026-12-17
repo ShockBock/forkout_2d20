@@ -1,3 +1,4 @@
+import { partInjuryHtml } from "../system/FalloutInjuries.mjs";
 import FalloutBaseActorSheet from "./FalloutBaseActorSheet.mjs";
 
 /**
@@ -88,6 +89,7 @@ export default class FalloutNpcSheet extends FalloutBaseActorSheet {
 				resistanceValues: bodyPartData[part].resistance,
 				injuryOpenCount: bodyPartData[part].injuryOpenCount ?? 0,
 				injuryTreatedCount: bodyPartData[part].injuryTreatedCount ?? 0,
+				injuryTip: this.actor.isVehicle ? "" : partInjuryHtml(this.actor, part),
 			});
 		}
 

@@ -1,0 +1,25 @@
+{{!-- The GM's Complications window for a search roll (FalloutScavenging.mjs) --}}
+<div class="search-loot">
+	<p class="search-loot-result">
+		{{localize "FALLOUT.TEMPLATES.Successes"}}: {{successes}} / {{difficulty}}
+		&middot; {{localize "FALLOUT.TEMPLATES.Complications"}}: {{complications}}
+	</p>
+	{{#if complicationSlots.length}}
+		<div class="search-loot-complications">
+			{{#each complicationSlots}}
+				<select name="complication.{{this}}">
+					<option value="">&mdash;</option>
+					{{selectOptions ../complicationChoices localize=true}}
+				</select>
+			{{/each}}
+		</div>
+	{{/if}}
+	{{#if hasFailHazards}}
+		<label class="search-loot-row">{{localize "FALLOUT.UI.FailHazard"}}
+			<select name="failHazard">
+				<option value="">&mdash;</option>
+				{{selectOptions failHazards}}
+			</select>
+		</label>
+	{{/if}}
+</div>

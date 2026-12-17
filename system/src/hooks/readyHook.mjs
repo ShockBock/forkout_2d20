@@ -1,4 +1,5 @@
 import FalloutMigrationRunner from "../migrations/FalloutMigrationRunner.mjs";
+import { initSearchRequests } from "../system/FalloutScavenging.mjs";
 
 export const readyHook = {
 	attach: () => {
@@ -12,6 +13,7 @@ export const readyHook = {
 			}
 
 			fallout.PartyAP.initialise();
+			initSearchRequests();
 			fallout.ControlPanel.initialise();
 			fallout.utils.showNewReleaseNotes();
 		});

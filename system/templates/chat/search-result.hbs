@@ -2,8 +2,9 @@
 	<div class="content">
 		<h2 class="yield-check-kind" style="--len: {{lens.kind}}">{{kind}}</h2>
 		<h2 class="yield-check-title" style="--len: {{lens.item}}">{{location}}</h2>
-		{{#if time}}<div class="yield-check-test">{{time}}</div>{{/if}}
-		{{#if lines.length}}
+		{{#if time}}<div class="search-result-time" style="--len: {{lens.time}}">{{time}}</div>{{/if}}
+		{{#if notesOnly}}
+		{{else if lines.length}}
 			<ul class="search-result-list">
 				{{#each lines}}<li>{{this}}</li>{{/each}}
 			</ul>

@@ -1,4 +1,5 @@
 import { activateYieldCheck } from "./FalloutYield.mjs";
+import { addHitLocationTooltip } from "./FalloutInjuries.mjs";
 import { activateSearchRoll } from "./FalloutScavenging.mjs";
 
 export default class FalloutChat {
@@ -75,6 +76,7 @@ export default class FalloutChat {
 
 		activateYieldCheck(message, html);
 		activateSearchRoll(message, html);
+		addHitLocationTooltip(message, html);
 
 		html.querySelectorAll(".reroll-button").forEach(element => {
 			element.addEventListener("click", async event => {

@@ -64,7 +64,7 @@
 		<div>
 			{{this.roll}}
 		</div>
-		<div>
+		<div {{#if this.injuryTip}}data-tooltip-html="{{this.injuryTip}}" data-tooltip-class="fallout-injury-tip"{{/if}}>
 			{{this.name}}
 		</div>
 		{{> bodyPartControl

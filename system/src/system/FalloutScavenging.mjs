@@ -7,11 +7,12 @@ import { hazardName, hazardsOf, obstaclesOf, ongoingDice, rollHazardDamage } fro
  * Search on a scavenging location's sheet posts a check card, like butchery:
  * the location, the searching character, PER + Survival against the
  * location's degree, and the time its scale takes. Its Roll skill opens the
- * 2d20 roll; that roll's card carries the search, and its Take loot button
- * (GM only) settles it: on a success the minimum rolls on each category's
- * table plus any bought with the party's AP (1 AP a roll, up to the
- * category's maximum; 2 AP halves the time), on a failure nothing. Either
- * way the game clock moves on by the time taken.
+ * 2d20 roll; that roll's card carries the search. Its Take loot button (the
+ * searcher's owners and the GM) settles it on the GM's game: on a success the
+ * minimum rolls on each category's table plus any bought with the party's AP
+ * (1 AP a roll, up to the category's maximum; 2 AP halves the time), on a
+ * failure nothing. Either way the game clock moves on by the time taken.
+ * Its Complications button (GM only) settles what complications mean.
  */
 
 /**
@@ -41,6 +42,8 @@ export function formatMinutes(minutes) {
 export function searchOf(location) {
 	const { degree, scale } = location.system;
 	return {
+		// one search: re-rolls carry it on, and only one of them can take the loot
+		id: foundry.utils.randomID(),
 		locationUuid: location.uuid,
 		difficulty: CONFIG.FALLOUT.SEARCHED_DEGREE_DIFFICULTY[degree] ?? 0,
 		minutes: CONFIG.FALLOUT.LOCATION_SEARCH_MINUTES[scale] ?? 30,
@@ -73,8 +76,10 @@ export async function postSearchCheck(location) {
  * Post what a search (or the GM's Roll loot) found at a location: lines of
  * "item ×n", or "Nothing found." time: how long it took, if it was a search.
  */
-export async function postSearchResult(location, lines = [], time = null, notes = []) {
-	const kind = game.i18n.localize("FALLOUT.UI.YieldScavenging");
+export async function postSearchResult(
+	location, lines = [], time = null, notes = [], notesOnly = false
+) {
+	const kind = game.i18n.localize(notesOnly ? "FALLOUT.TEMPLATES.Complications" : "FALLOUT.UI.YieldScavenging");
 	const content = await foundry.applications.handlebars.renderTemplate(
 		"systems/fallout/templates/chat/search-result.hbs",
 		{
@@ -83,7 +88,12 @@ export async function postSearchResult(location, lines = [], time = null, notes 
 			time,
 			lines,
 			notes,
-			lens: { kind: Math.max(6, kind.length), item: Math.max(6, location.name.length) },
+			notesOnly,
+			lens: {
+				kind: Math.max(6, kind.length),
+				item: Math.max(6, location.name.length),
+				time: Math.max(6, String(time ?? "").length),
+			},
 		}
 	);
 	return ChatMessage.create({
@@ -153,46 +163,28 @@ function rollResult(message) {
 	};
 }
 
-/** The loot window's fields as an object (also while it's open). */
-const readForm = root => new foundry.applications.ux.FormDataExtended(
-	root.querySelector("form") ?? root
-).object;
+/** The buzz of a key that won't go down (the classic sheets' blank key). */
+const BUZZ = "systems/fallout/assets/sounds/classic/iisxxxx1.ogg";
+const buzz = () => foundry.audio.AudioHelper.play(
+	{ src: BUZZ, volume: 0.8, loop: false, channel: "interface" }, false
+);
 
-/** The complications the GM picked (blank choices left out). */
-const complicationsOf = form => Object.entries(foundry.utils.flattenObject(form))
-	.filter(([k, v]) => k.startsWith("complication.") && v)
-	.map(([, v]) => v);
+/** Whether a search (on any of its roll cards, re-rolls included) is taken. */
+const searchTaken = message => {
+	const id = message.flags.falloutroll.search.id;
+	return message.getFlag(SYSTEM_ID, "searchTaken") || (!!id && game.messages.some(m =>
+		(m.flags?.falloutroll?.search?.id === id) && m.getFlag(SYSTEM_ID, "searchTaken")));
+};
 
-/**
- * Minutes the search took: the minutes given, plus half the original per
- * "took longer", then halved if 2 AP were spent on it (a success only).
- */
-function searchMinutes(form, passed = true) {
-	const base = Math.max(0, parseInt(form.minutes) || 0);
-	const longer = complicationsOf(form).filter(c => c === "longer").length;
-	let minutes = base + (longer * Math.round(base / 2));
-	if (passed && form.halve) {
-		minutes = Math.round(minutes / 2);
-	}
-	return minutes;
-}
+/** The searching character of a search roll's card. */
+const searcherOf = message => game.actors.get(message.speaker?.actor) ?? null;
 
-/** The GM's Take loot window: extra rolls, halved time, complications, clock. */
-async function takeLoot(message) {
-	const search = message.flags.falloutroll.search;
-	const location = await fromUuid(search.locationUuid);
-	if (!location) {
-		return ui.notifications.warn(game.i18n.localize("FALLOUT.UI.SearchLocationGone"));
-	}
-	const { successes, complications } = rollResult(message);
-	const passed = successes >= search.difficulty;
-	const ap = game.settings.get(SYSTEM_ID, "partyAP");
-	const hazards = hazardsOf(location);
-	const occasional = hazards.filter(h => h.when === "occasional");
-	const ongoing = hazards.filter(h => Number(h.when) > 0);
-	const hazardLabel = h =>
-		game.i18n.format("FALLOUT.UI.HazardChoice", { name: hazardName(h) });
-	const categories = Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)
+/** Whether this user may take the loot: the GM, or an owner of the searcher. */
+const mayTakeLoot = message => game.user.isGM || !!searcherOf(message)?.isOwner;
+
+/** The categories a search can buy extra rolls in (max above min). */
+function extraCategories(location) {
+	return Object.keys(CONFIG.FALLOUT.SCAVENGING_ITEM_TYPES)
 		.map(key => [key, location.system.item_types[key]])
 		.filter(([, c]) => (c?.max ?? 0) > (c?.min ?? 0))
 		.map(([key, c]) => ({
@@ -201,36 +193,38 @@ async function takeLoot(message) {
 			min: c.min,
 			room: c.max - c.min,
 		}));
+}
+
+/** Minutes a search takes: the location's, halved for 2 AP on a success. */
+const searchMinutes = (search, passed, halve) =>
+	((passed && halve) ? Math.round(search.minutes / 2) : search.minutes);
+
+/**
+ * Take loot (the searcher's owners and the GM): extra rolls bought with party
+ * AP, Halve the time for 2 AP, and the time taken, which the scale sets.
+ * The GM's game carries it out (players can't change the location, the
+ * party's AP or the clock).
+ */
+async function takeLoot(message) {
+	const search = message.flags.falloutroll.search;
+	const location = await fromUuid(search.locationUuid);
+	if (!location) {
+		return ui.notifications.warn(game.i18n.localize("FALLOUT.UI.SearchLocationGone"));
+	}
+	const { successes } = rollResult(message);
+	const passed = successes >= search.difficulty;
+	const ap = game.settings.get(SYSTEM_ID, "partyAP");
+	const categories = passed ? extraCategories(location) : [];
 
 	const content = await foundry.applications.handlebars.renderTemplate(
 		"systems/fallout/templates/dialogs/search-loot.hbs",
-		{
-			passed,
-			successes,
-			difficulty: search.difficulty,
-			complications,
-			ap,
-			categories,
-			minutes: search.minutes,
-			// one choice per complication rolled
-			complicationSlots: Array.from({ length: complications }, (_, i) => i),
-			// "hazard" names each of the location's occasional hazards, if it has any
-			complicationChoices: Object.fromEntries(COMPLICATIONS
-				.filter(c => passed || c !== "locked")
-				.flatMap(c => ((c === "hazard") && occasional.length
-					? occasional.map(h => [`hazard:${h.id}`, hazardLabel(h)])
-					: [[c, `FALLOUT.UI.Complication.${c}`]]))),
-			// a failed search may set off an occasional hazard
-			failHazards: Object.fromEntries(occasional.map(h => [h.id, hazardName(h)])),
-			hasFailHazards: !passed && occasional.length > 0,
-			ongoing: ongoing.map(hazardName).join(", "),
-		}
+		{ passed, successes, difficulty: search.difficulty, ap, categories }
 	);
 
 	const form = await foundry.applications.api.DialogV2.prompt({
 		window: { title: location.name },
-		classes: ["search-loot-dialog"],
-		position: { width: 400 },
+		classes: ["fallout", "search-loot-dialog"],
+		position: { width: 420 },
 		content,
 		ok: {
 			label: game.i18n.localize(passed ? "FALLOUT.UI.TakeLoot" : "FALLOUT.UI.SpendTime"),
@@ -239,26 +233,22 @@ async function takeLoot(message) {
 		},
 		rejectClose: false,
 		render: (event, dialog) => {
-			// AP left and the time taken follow the choices
+			// the time taken follows the choices
 			const root = dialog.element;
-			const left = root.querySelector(".search-ap-left");
 			const total = root.querySelector(".search-time-total");
+			const halve = root.querySelector("input[name=halve]");
+			const extraCost = () => [...root.querySelectorAll("input[name^=extra]")]
+				.reduce((n, input) => n + Math.max(0, parseInt(input.value) || 0), 0);
 			const update = () => {
-				if (total) {
-					total.textContent = formatMinutes(searchMinutes(readForm(root)));
-				}
-				let cost = 0;
-				for (const input of root.querySelectorAll("input[name^=extra]")) {
-					cost += Math.max(0, parseInt(input.value) || 0);
-				}
-				if (root.querySelector("input[name=halve]")?.checked) {
-					cost += 2;
-				}
-				if (left) {
-					left.textContent = ap - cost;
-					left.classList.toggle("search-ap-short", cost > ap);
-				}
+				total.textContent = formatMinutes(searchMinutes(search, passed, halve?.checked));
 			};
+			// Halve the time only with 2 AP to spare
+			halve?.addEventListener("click", event => {
+				if (halve.checked && (ap - extraCost() < 2)) {
+					event.preventDefault();
+					buzz();
+				}
+			});
 			root.addEventListener("input", update);
 			root.addEventListener("change", update);
 			update();
@@ -268,23 +258,142 @@ async function takeLoot(message) {
 		return;
 	}
 
-	let cost = 0;
 	const spend = {};
+	let cost = 0;
+	for (const c of categories) {
+		const n = Math.min(c.room, Math.max(0, parseInt(form[`extra.${c.key}`] ?? form.extra?.[c.key]) || 0));
+		spend[c.key] = n;
+		cost += n;
+	}
+	const halve = passed && !!form.halve;
+	cost += halve ? 2 : 0;
+	if (cost > ap) {
+		buzz();
+		return ui.notifications.warn(game.i18n.format("FALLOUT.UI.SearchNotEnoughAP", { ap }));
+	}
+	return requestAsGM("searchTakeLoot", { messageId: message.id, spend, halve });
+}
+
+/**
+ * Carry out a search (the GM's game): spend the AP, roll the loot (or post
+ * that nothing was found), roll ongoing hazards for the time, move the clock.
+ */
+async function settleSearch(message, { spend = {}, halve = false } = {}) {
+	if (!message || searchTaken(message)) {
+		return;
+	}
+	const search = message.flags.falloutroll.search;
+	const location = await fromUuid(search.locationUuid);
+	if (!location) {
+		return;
+	}
+	const { successes } = rollResult(message);
+	const passed = successes >= search.difficulty;
+	const ap = game.settings.get(SYSTEM_ID, "partyAP");
+	let cost = 0;
+	const rolls = {};
 	if (passed) {
-		for (const c of categories) {
-			const n = Math.min(c.room, Math.max(0, parseInt(form[`extra.${c.key}`] ?? form.extra?.[c.key]) || 0));
-			spend[c.key] = n;
-			cost += n;
-		}
-		if (form.halve) {
-			cost += 2;
-		}
-		if (cost > ap) {
-			return ui.notifications.warn(game.i18n.format("FALLOUT.UI.SearchNotEnoughAP", { ap }));
+		for (const c of extraCategories(location)) {
+			rolls[c.key] = Math.min(c.room, Math.max(0, parseInt(spend[c.key]) || 0));
+			cost += rolls[c.key];
 		}
 	}
-	const minutes = searchMinutes(form, passed);
-	const chosen = complicationsOf(form);
+	halve = passed && halve;
+	cost += halve ? 2 : 0;
+	if (cost > ap) {
+		return ui.notifications.warn(game.i18n.format("FALLOUT.UI.SearchNotEnoughAP", { ap }));
+	}
+	// marked first, so a second click can't take it twice
+	await message.setFlag(SYSTEM_ID, "searchTaken", true);
+	// the search's other roll cards (before a re-roll) show it taken too
+	for (const m of game.messages.filter(m => m !== message
+		&& search.id && m.flags?.falloutroll?.search?.id === search.id)) {
+		await m.setFlag(SYSTEM_ID, "searchTaken", true);
+	}
+	const minutes = searchMinutes(search, passed, halve);
+	await message.setFlag(SYSTEM_ID, "searchMinutes", minutes);
+	if (cost) {
+		await fallout.PartyAP.adjustAP("partyAP", -cost);
+	}
+	if (passed) {
+		await location.sheet._scavengeLocation({ spend: rolls, time: formatMinutes(minutes) });
+	}
+	else {
+		await postSearchResult(location, [], formatMinutes(minutes));
+	}
+	for (const h of hazardsOf(location).filter(h => Number(h.when) > 0)) {
+		const dice = ongoingDice(h, minutes);
+		if (dice) {
+			await rollHazardDamage(location, h, dice);
+		}
+	}
+	if (minutes) {
+		await game.time.advance(minutes * 60);
+	}
+}
+
+/** Whether a search roll leaves the GM something to decide. */
+function hasComplications(message, location) {
+	const { successes, complications } = rollResult(message);
+	const passed = successes >= message.flags.falloutroll.search.difficulty;
+	return complications > 0
+		|| (!passed && hazardsOf(location).some(h => h.when === "occasional"));
+}
+
+/**
+ * The GM's Complications window: what each complication rolled means, and on
+ * a failed search which occasional hazard (if any) goes off. Posts the notes
+ * and carries them out: fewer supplies marks the location searched out, took
+ * longer moves the clock on by half the time each, hazards roll their damage.
+ */
+async function resolveComplications(message) {
+	const search = message.flags.falloutroll.search;
+	const location = await fromUuid(search.locationUuid);
+	if (!location) {
+		return ui.notifications.warn(game.i18n.localize("FALLOUT.UI.SearchLocationGone"));
+	}
+	const { successes, complications } = rollResult(message);
+	const passed = successes >= search.difficulty;
+	const hazards = hazardsOf(location);
+	const occasional = hazards.filter(h => h.when === "occasional");
+	const hazardLabel = h => game.i18n.format("FALLOUT.UI.HazardChoice", { name: hazardName(h) });
+
+	const content = await foundry.applications.handlebars.renderTemplate(
+		"systems/fallout/templates/dialogs/search-complications.hbs",
+		{
+			passed,
+			successes,
+			difficulty: search.difficulty,
+			complications,
+			complicationSlots: Array.from({ length: complications }, (_, i) => i),
+			// "hazard" names each of the location's occasional hazards, if it has any
+			complicationChoices: Object.fromEntries(COMPLICATIONS
+				.filter(c => passed || c !== "locked")
+				.flatMap(c => ((c === "hazard") && occasional.length
+					? occasional.map(h => [`hazard:${h.id}`, hazardLabel(h)])
+					: [[c, `FALLOUT.UI.Complication.${c}`]]))),
+			failHazards: Object.fromEntries(occasional.map(h => [h.id, hazardName(h)])),
+			hasFailHazards: !passed && occasional.length > 0,
+		}
+	);
+	const form = await foundry.applications.api.DialogV2.prompt({
+		window: { title: `${location.name}: ${game.i18n.localize("FALLOUT.TEMPLATES.Complications")}` },
+		classes: ["fallout", "search-loot-dialog"],
+		position: { width: 420 },
+		content,
+		ok: {
+			label: game.i18n.localize("FALLOUT.UI.Apply"),
+			callback: (event, button) =>
+				new foundry.applications.ux.FormDataExtended(button.form).object,
+		},
+		rejectClose: false,
+	});
+	if (!form) {
+		return;
+	}
+	const chosen = Object.entries(foundry.utils.flattenObject(form))
+		.filter(([k, v]) => k.startsWith("complication.") && v)
+		.map(([, v]) => v);
 	const byId = id => hazards.find(h => h.id === id);
 	const notes = chosen.map(c => (c.startsWith("hazard:")
 		? game.i18n.format("FALLOUT.UI.HazardNote", { name: hazardName(byId(c.slice(7)) ?? {}) })
@@ -294,50 +403,102 @@ async function takeLoot(message) {
 		setOff.push(byId(form.failHazard));
 		notes.push(game.i18n.format("FALLOUT.UI.HazardNote", { name: hazardName(byId(form.failHazard)) }));
 	}
-
-	if (cost) {
-		await fallout.PartyAP.adjustAP("partyAP", -cost);
-	}
-	if (passed) {
-		await location.sheet._scavengeLocation({ spend, time: formatMinutes(minutes), notes });
-	}
-	else {
-		await postSearchResult(location, [], formatMinutes(minutes), notes);
-	}
-	// hazard damage: ongoing ones for the time spent, then any set off
-	if (form.ongoing) {
-		for (const h of ongoing) {
-			const dice = ongoingDice(h, minutes);
-			if (dice) {
-				await rollHazardDamage(location, h, dice);
-			}
-		}
+	await message.setFlag(SYSTEM_ID, "complicationsDone", true);
+	if (notes.length) {
+		await postSearchResult(location, [], null, notes, true);
 	}
 	for (const h of setOff.filter(Boolean)) {
 		await rollHazardDamage(location, h);
 	}
-	if (form.advance && minutes) {
-		await game.time.advance(minutes * 60);
+	// half the time taken (or the location's time, before the loot is taken) per "took longer"
+	const longer = chosen.filter(c => c === "longer").length;
+	const base = message.getFlag(SYSTEM_ID, "searchMinutes") ?? search.minutes;
+	if (longer && base) {
+		await game.time.advance(longer * Math.round(base / 2) * 60);
 	}
 	if (chosen.includes("fewer")) {
 		await location.setFlag(SYSTEM_ID, "searchedOut", true);
 	}
-	await message.setFlag(SYSTEM_ID, "searchTaken", true);
 }
 
-/** Chat hook: Take loot on a search roll's card, for the GM, once. */
+/* --------------------------------- GM requests --------------------------------- */
+
+const socketName = () => `system.${SYSTEM_ID}`;
+
+/** Run a search operation on the active GM's game (here, if this is it). */
+function requestAsGM(operation, data) {
+	if (game.users.activeGM?.isSelf) {
+		return handleRequest({ operation, data });
+	}
+	if (!game.users.activeGM) {
+		return ui.notifications.warn(game.i18n.localize("FALLOUT.UI.NeedGM"));
+	}
+	game.socket.emit(socketName(), { operation, data, userId: game.user.id });
+}
+
+async function handleRequest({ operation, data, userId = game.user.id }) {
+	if (operation !== "searchTakeLoot") {
+		return;
+	}
+	const message = game.messages.get(data.messageId);
+	const user = game.users.get(userId);
+	const searcher = message && searcherOf(message);
+	// only the GM or the searcher's owners may take it
+	if (!message?.flags?.falloutroll?.search || !(user?.isGM || searcher?.testUserPermission(user, "OWNER"))) {
+		return;
+	}
+	return settleSearch(message, data);
+}
+
+/** Listen for players' Take loot (once, at ready). */
+export function initSearchRequests() {
+	game.socket.on(socketName(), ev => {
+		if (ev?.operation === "searchTakeLoot" && game.users.activeGM?.isSelf) {
+			handleRequest(ev);
+		}
+	});
+}
+
+/* ------------------------------------ chat ------------------------------------ */
+
+/**
+ * Chat hook on a search roll's card: Take loot for the searcher's owners and
+ * the GM, once; Complications for the GM, once, when there are any.
+ */
 export function activateSearchRoll(message, html) {
 	const button = html.querySelector(".search-loot-button");
 	if (!button) {
 		return;
 	}
-	if (!game.user.isGM) {
+	const search = message.flags.falloutroll.search;
+	const { successes } = rollResult(message);
+	const passed = successes >= search.difficulty;
+
+	if (game.user.isGM) {
+		const location = fromUuidSync(search.locationUuid);
+		if (location && hasComplications(message, location)) {
+			const comp = document.createElement("button");
+			comp.type = "button";
+			comp.className = "search-loot-button search-complications-button";
+			comp.textContent = game.i18n.localize("FALLOUT.TEMPLATES.Complications");
+			if (message.getFlag(SYSTEM_ID, "complicationsDone")) {
+				comp.disabled = true;
+			}
+			else {
+				comp.addEventListener("click", event => {
+					event.preventDefault();
+					resolveComplications(message);
+				});
+			}
+			button.after(comp);
+		}
+	}
+
+	if (!mayTakeLoot(message)) {
 		button.remove();
 		return;
 	}
-	const { successes } = rollResult(message);
-	const passed = successes >= message.flags.falloutroll.search.difficulty;
-	if (message.getFlag(SYSTEM_ID, "searchTaken")) {
+	if (searchTaken(message)) {
 		button.disabled = true;
 		button.textContent = game.i18n.localize(passed ? "FALLOUT.UI.LootTaken" : "FALLOUT.UI.TimeSpent");
 		return;

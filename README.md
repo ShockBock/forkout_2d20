@@ -64,16 +64,16 @@ Scavenging location sheets show the day, date and time large on their info scree
 #### Searching
 
 - **Search** (ROLL TABLES tab) posts a check card for the selected character (GM) or the player's own: PER + Survival, difficulty by Degree (Untouched 0 to Heavily Searched 3), time by Scale (Tiny 1 minute, Small 10, Average 30, Large 2 hours). Roll skill opens the 2d20 roll.
-- On that roll's card the GM's **Take loot** settles the search once: a success gives each category's minimum rolls, plus extra rolls bought with party AP (1 AP each, up to the category's maximum) and 2 AP to halve the time; a failure finds nothing.
-- The minutes can be changed, and Advance the clock moves the game clock on, which also runs the party's Hunger, Thirst and Sleep.
-- The search posts a card listing what was found.
+- The searching character's player (or the GM) rolls, re-rolls, and settles the search once with **Take loot** on the roll's card (**Spend the time** on a failure). A success gives each category's minimum rolls, plus extra rolls bought with party AP (1 AP each, up to the category's maximum); **Halve the time** costs 2 AP and can't be ticked with less left. A failure finds nothing.
+- The time taken is set by the Scale. Take loot moves the game clock on by it (halved if ticked), which also runs the party's Hunger, Thirst and Sleep. A GM must be logged in.
+- The search posts a card listing what was found. Re-rolls of one search share it: once one card takes the loot, all of them show it taken.
 
 #### Complications
 
-Each complication rolled gets a choice in the Take loot window:
+The GM's **Complications** button on the roll's card (GM only) gives each complication rolled a choice, and posts a card naming them:
 
 - **Fewer supplies** marks the location SEARCHED OUT on its small screen; Search refuses until the GM clicks that notice.
-- **Took longer** adds half the time each.
+- **Took longer** moves the clock on by half the search's time each.
 - **Inhabitants interrupt**, **Hazard triggered** and **Item locked away** are noted on the result card for the GM to play out.
 
 #### Hazards, obstacles and inhabitants
@@ -83,7 +83,7 @@ The HAZARDS ETC. tab lists the location's inhabitants (GM only), obstacles and h
 - **Inhabitants**: drop NPCs or creatures on the tab (dropping one again adds one to its count), and tick Lead for a leader. A line above them shows the location's scale, its capacity (the usual number for that scale: Small 1-3, Average 3-6, Large 5-10, none at Tiny; halved if the first with a size ability is Big, doubled if Little) and how many are present. The list flags any level outside the location's range: up to two below it, or up to two above for a leader.
 - **Obstacles** (Lock: PER + Lockpick, Terminal: INT + Science, Collapse: PER + Survival, or Other) post their check from the dice and take ten minutes per point of difficulty. Tick Done once one is overcome: Search refuses until all are.
 - **Hazards** deal their CD of the chosen damage type per minute, per 10 minutes, or occasionally; the burst rolls it. Choosing a Trap skill makes one a trap with a Disarm check (AGI + that skill, difficulty 2).
-- On Take loot, ongoing hazards roll their damage for the time spent (untick to skip), and a Hazard complication or a failed search names which occasional hazard goes off.
+- On Take loot, ongoing hazards roll their damage for the time spent. In the Complications window, a Hazard complication or a failed search picks which occasional hazard goes off, and its damage is rolled.
 
 ### Game clock and daylight
 
@@ -105,9 +105,10 @@ The HAZARDS ETC. tab lists the location's inhabitants (GM only), obstacles and h
 ### Rolls and combat
 
 - Roll panels built on control-panel artwork:
-	* 2d20 rolls: rotary counters for Attribute, Skill and Complication, a lit Tag switch, and d20 hexagons.
+	* 2d20 rolls: rotary counters for Attribute (two drums, up to 20), Skill and Complication, a lit Tag switch, and d20 hexagons.
 	* Damage for weapons with a Fire Rate: a two-drum damage counter, Fire Rate limited by the ammunition carried, and extra dice. Only fire-rate shots spend ammo.
 - Chat roll reports restyled; attack cards have a Roll Damage button; combat dice are spelled CD throughout.
+- Injuries: hover an injury box on a character or robot sheet, a body part on an NPC or creature's ABILITIES tab, or an attack card's Hit Location to read what that injury does. A robot's arms, and a quadruped's or flying insect's limbs, take the matching arm or leg injury; the attack card lists each body type's where they differ.
 - Combat sounds from Fallout 2, on every scene: one sound when combat starts, one each time a combatant's turn ends, another when the last turn of a round ends, and one when a started combat is deleted.
 	* Each client plays them itself on Foundry's Interface channel, so every player's own Interface volume (in the Playlists sidebar) still applies. Nothing is broadcast.
 	* The GM sets the overall level under Game Settings > Forkout 2d20 > Combat > Combat Sound Volume (default 80%; 0% turns them off). Moving the slider plays the turn sound once at the new level, for the GM who moved it.

@@ -2,7 +2,7 @@
 
 /* --------------------------------------------------------------------------
    2d20 roll dialog: the control-panel artwork with live controls and
-   lettering over it. Positions are in 1748 x 969 px (the artwork is drawn
+   lettering over it. Positions are in 1748 x 946 px (the artwork is drawn
    to that size); the panel is scaled by --s.
    -------------------------------------------------------------------------- */
 
@@ -26,7 +26,7 @@
 .forkout-roller {
 	--s: 0.3661;
 	width: calc(1748px * var(--s));
-	height: calc(969px * var(--s));
+	height: calc(946px * var(--s));
 	overflow: hidden;
 	margin: 0;
 }
@@ -34,7 +34,7 @@
 .forkout-roller .fr-panel {
 	position: relative;
 	width: 1748px;
-	height: 969px;
+	height: 946px;
 	transform: scale(var(--s));
 	transform-origin: 0 0;
 	background: url("../assets/ui/2d20_roller.webp") 0 0 / 100% 100% no-repeat;
@@ -55,16 +55,17 @@
 .forkout-roller .fr-dial {
 	--cell: 150px;
 	position: absolute;
-	top: 214px;
-	width: 124px;
-	height: 197px;
+	top: 208px;
+	width: 120px;
+	height: 191px;
 	overflow: hidden;
 	cursor: ns-resize;
 }
-.forkout-roller .fr-attribute { left: 98px; }
-.forkout-roller .fr-skill { left: 518px; }
-.forkout-roller .fr-comp-tens { left: 1240px; width: 122px; }
-.forkout-roller .fr-comp-units { left: 1375px; width: 122px; }
+.forkout-roller .fr-attribute-tens { left: 55px; width: 119px; }
+.forkout-roller .fr-attribute-units { left: 187px; width: 119px; }
+.forkout-roller .fr-skill { left: 584px; width: 122px; }
+.forkout-roller .fr-comp-tens { left: 1290px; width: 117px; }
+.forkout-roller .fr-comp-units { left: 1420px; width: 119px; }
 
 .forkout-roller .fr-strip {
 	position: absolute;
@@ -112,19 +113,19 @@
 
 /* ---- plus / minus keys ---- */
 .forkout-roller .fr-key {
-	width: 113px;
-	height: 84px;
+	width: 108px;
+	height: 82px;
 	border-radius: 8px;
 }
 .forkout-roller .fr-attribute-up,
 .forkout-roller .fr-skill-up,
-.forkout-roller .fr-comp-up { top: 217px; }
+.forkout-roller .fr-comp-up { top: 210px; }
 .forkout-roller .fr-attribute-down,
 .forkout-roller .fr-skill-down,
-.forkout-roller .fr-comp-down { top: 325px; }
-.forkout-roller .fr-attribute-up, .forkout-roller .fr-attribute-down { left: 267px; }
-.forkout-roller .fr-skill-up, .forkout-roller .fr-skill-down { left: 687px; }
-.forkout-roller .fr-comp-up, .forkout-roller .fr-comp-down { left: 1529px; }
+.forkout-roller .fr-comp-down { top: 318px; }
+.forkout-roller .fr-attribute-up, .forkout-roller .fr-attribute-down { left: 341px; }
+.forkout-roller .fr-skill-up, .forkout-roller .fr-skill-down { left: 749px; }
+.forkout-roller .fr-comp-up, .forkout-roller .fr-comp-down { left: 1572px; }
 
 .forkout-roller .fr-key:hover,
 .forkout-roller .fr-roll:hover {
@@ -137,8 +138,8 @@
 
 /* ---- tag switch ---- */
 .forkout-roller .fr-tag {
-	left: 942px;
-	top: 245px;
+	left: 998px;
+	top: 238px;
 	width: 180px;
 	height: 120px;
 	border-radius: 6px;
@@ -162,18 +163,18 @@
 
 /* ---- number of d20s ---- */
 .forkout-roller .fr-hex {
-	top: 490px;
-	width: 172px;
-	height: 196px;
+	top: 479px;
+	width: 166px;
+	height: 191px;
 	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 	transition: background 150ms;
 }
-.forkout-roller .fr-hex-1 { left: 92px; }
-.forkout-roller .fr-hex-2 { left: 371px; }
-.forkout-roller .fr-hex-3 { left: 650px; }
+.forkout-roller .fr-hex-1 { left: 110px; }
+.forkout-roller .fr-hex-2 { left: 383px; }
+.forkout-roller .fr-hex-3 { left: 656px; }
 .forkout-roller .fr-hex-4 { left: 929px; }
-.forkout-roller .fr-hex-5 { left: 1208px; }
-.forkout-roller .fr-hex-6 { left: 1487px; }
+.forkout-roller .fr-hex-5 { left: 1203px; }
+.forkout-roller .fr-hex-6 { left: 1475px; }
 
 /* unchosen hexes recede a little, the chosen one is lit from within */
 .forkout-roller .fr-hex:not(.marked) {
@@ -192,10 +193,10 @@
 
 /* ---- roll bar ---- */
 .forkout-roller .fr-roll {
-	left: 100px;
-	top: 745px;
-	width: 1535px;
-	height: 180px;
+	left: 104px;
+	top: 727px;
+	width: 1533px;
+	height: 176px;
 	border-radius: 6px;
 }
 
@@ -406,16 +407,16 @@
 }
 .forkout-2d20-roller .fr-label {
 	position: absolute;
-	top: 96px;
+	top: 92px;
 	height: 100px;
 	font-size: 88px;
 	letter-spacing: 0.03em;
 	pointer-events: none;
 }
-.forkout-2d20-roller .fr-attribute-label { left: 48px; width: 380px; }
-.forkout-2d20-roller .fr-skill-label { left: 464px; width: 384px; }
-.forkout-2d20-roller .fr-tag-label { left: 895px; width: 273px; }
-.forkout-2d20-roller .fr-comp-label { left: 1202px; width: 488px; }
+.forkout-2d20-roller .fr-attribute-label { left: 41px; width: 430px; }
+.forkout-2d20-roller .fr-skill-label { left: 531px; width: 384px; }
+.forkout-2d20-roller .fr-tag-label { left: 949px; width: 273px; }
+.forkout-2d20-roller .fr-comp-label { left: 1244px; width: 488px; }
 .forkout-2d20-roller .fr-key {
 	font-size: 104px;
 	font-weight: 700;

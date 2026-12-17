@@ -1,6 +1,6 @@
 <div class="fallout-dialog forkout-roller forkout-2d20-roller">
 	{{!-- The roll panel: the artwork with controls and lettering laid over it,
-	      positioned in 1748 x 969 px and scaled to the window by CSS. --}}
+	      positioned in 1748 x 946 px and scaled to the window by CSS. --}}
 	<div class="fr-panel">
 		<input type="hidden" name="attribute" value="{{attribute}}">
 		<input type="hidden" name="skill" value="{{skill}}">
@@ -14,7 +14,9 @@
 		<div class="fr-label fr-comp-label">{{localize "FALLOUT.TEMPLATES.Complication"}}</div>
 
 		{{!-- Rotary counters (strips filled in by Dialog2d20) --}}
-		<div class="fr-dial fr-attribute" data-field="attribute" data-place="all"
+		<div class="fr-dial fr-attribute-tens" data-field="attribute" data-place="tens"
+			data-tooltip="{{localize 'FALLOUT.TEMPLATES.Attribute'}}"></div>
+		<div class="fr-dial fr-attribute-units" data-field="attribute" data-place="units"
 			data-tooltip="{{localize 'FALLOUT.TEMPLATES.Attribute'}}"></div>
 		<div class="fr-dial fr-skill" data-field="skill" data-place="all"
 			data-tooltip="{{localize 'TYPES.Item.skill'}}"></div>

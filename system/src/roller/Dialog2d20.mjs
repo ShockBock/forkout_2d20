@@ -2,7 +2,7 @@ import { RollerPanel } from "./RollerPanel.mjs";
 
 /** Value limits of the roll panel's counters. */
 const LIMITS = {
-	attribute: [0, 9],
+	attribute: [0, 20],
 	skill: [0, 9],
 	complication: [1, 20],
 };
